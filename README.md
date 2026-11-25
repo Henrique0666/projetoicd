@@ -27,7 +27,9 @@ O dataset original (`UCMF(5).xls`) contém **17 873 registos clínicos** anonimi
     │   ├── imc_sandra.pdf                       # Circular Normativa da DGS (Curvas de crescimento e IMC)
     │   ├── blood_pressure_children.pdf          # Tabelas pediátricas de tensão arterial (PAS/PAD)
     │   ├── fluxoConsultaCardiologica.pdf        # Fluxograma médico de diagnóstico cardiológico
-    │   └── Então vamos começar - Felipe Mourato.pdf # Guia prático de interpretação de percentis clínicos
+    │   ├── Então vamos começar - Felipe Mourato.pdf # Guia prático de interpretação de percentis clínicos
+    │   ├── papers/                              # Artigos de referência (Paper #2: CBMS 2013, mesmo dataset)
+    │   └── aulas/                               # Slides e exercícios das aulas teóricas (Moodle)
     ├── notebooks/
     │   └── projeto_icd_cardiopatias.ipynb       # Notebook principal (Relatório + Código executável)
     ├── .gitignore                               # Exclusão do venv e ficheiros temporários
