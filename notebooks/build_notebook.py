@@ -1,4 +1,4 @@
-"""Gera notebooks/projeto_icd_cardiopatias.ipynb a partir das células definidas aqui.
+"""Gera notebooks/rascunho_seccao1_goncalo.ipynb a partir das células definidas aqui.
 
 Uso: venv/bin/python notebooks/build_notebook.py
 Editar o conteúdo aqui (ou diretamente no notebook, depois de gerado).
@@ -554,6 +554,6 @@ nb["metadata"] = {
     "kernelspec": {"display_name": "Python 3 (venv)", "language": "python", "name": "python3"},
     "language_info": {"name": "python"},
 }
-out = Path(__file__).with_name("projeto_icd_cardiopatias.ipynb")
+out = Path(__file__).with_name("rascunho_seccao1_goncalo.ipynb")
 nbf.write(nb, out)
 print(f"Notebook escrito em {out} ({len(cells)} células)")
