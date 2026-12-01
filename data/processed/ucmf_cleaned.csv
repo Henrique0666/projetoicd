@@ -1665,7 +1665,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 19.0,117.0,13.879757469501062,6.97,SB,Normais,,,Não Calculado,Normal,Normal,Ausente,112.0,,M,7 - outro,Outro,Escolar (6-11a),Normal (P5-P85),,,,SB
 37.5,134.0,20.88438404989975,9.88,GS,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,70.0,Dor precordial,M,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,30.0,70.0,GS
 34.0,,,11.69,,Normais,100.0,70.0,Não Calculado,Anormal,Normal,Sistólico,76.0,Dispneia,M,5 - parecer cardiológico,,Escolar (6-11a),,,30.0,80.0,
-48.0,157.0,19.473406629072173,12.0,MEDIAL,Normais,90.0,50.0,Normal,Normal,Normal,Ausente,72.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,63.333333333333336,MEDIAL
+48.0,157.0,19.473406629072173,12.0,MEDIAL,Normais,90.0,50.0,Normal,Normal,Normal,Ausente,72.0,Assintomático,M,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,63.333333333333336,MEDIAL
 20.0,124.0,13.007284079084286,9.9,UR,Normais,110.0,65.0,Normal,Normal,Normal,Ausente,90.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Baixo Peso (<P5),Normal,45.0,80.0,UR
 38.4,155.0,15.98335067637877,12.89,,Normais,95.0,60.0,Normal,Normal,Normal,Ausente,100.0,Assintomático,M,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,35.0,71.66666666666667,
 25.0,110.0,20.661157024793386,5.4,CAMED,Normais,105.0,60.0,Normal,Normal,Normal,Ausente,90.0,,M,6 - suspeita de cardiopatia,1 - cardiopatia adquirida,Pre-escolar (2-5a),Obesidade (>P95),Normal,45.0,75.0,CAMED
@@ -2508,7 +2508,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 44.0,160.0,17.187499999999996,11.74,UR,Normais,100.0,70.0,Normal,Normal,Normal,Ausente,80.0,Dispneia,M,2 - check-up,,Escolar (6-11a),Normal (P5-P85),Normal,30.0,80.0,UR
 32.0,132.0,18.365472910927455,10.8,SULAMERICA,Normais,110.0,65.0,Normal,Normal,Normal,Ausente,96.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,45.0,80.0,OUTRO
 23.7,117.0,17.31317115932501,7.11,REAL SAUDE,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,100.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,REAL SAUDE
-65.0,162.0,24.76756591982929,17.67,,Normais,120.0,75.0,,Anormal,Hiperfonética,Ausente,80.0,,F,,,Adolescente (12-20a),Normal (P5-P85),Pré-Hipertensão,45.0,90.0,
+65.0,162.0,24.76756591982929,17.67,,Normais,120.0,75.0,,Anormal,Hiperfonética,Ausente,80.0,,F,,,Adolescente (12-20a),Normal (P5-P85),Normal,45.0,90.0,
 32.0,,,12.35,,Normais,100.0,65.0,Não Calculado,Normal,Normal,Ausente,75.0,Assintomático,F,5 - parecer cardiológico,,Adolescente (12-20a),,,35.0,76.66666666666667,
 60.0,168.0,21.258503401360546,15.39,SA,Normais,95.0,75.0,Normal,Normal,Normal,Ausente,,Palpitacao,F,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,20.0,81.66666666666667,SA
 ,,,4.67,GS,Normais,,,Não Calculado,Normal,Normal,Ausente,72.0,Assintomático,F,6 - suspeita de cardiopatia,1 - cardiopatia adquirida,Pre-escolar (2-5a),,,,,GS
@@ -2535,7 +2535,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 23.0,118.0,16.518241884515945,6.78,MEDIAL,Normais,,,Não Calculado,Normal,Normal,Ausente,90.0,Assintomático,M,2 - check-up,,Escolar (6-11a),Normal (P5-P85),,,,MEDIAL
 ,,,10.03,GS,Normais,,,Não Calculado,Anormal,Desdob fixo,Sistólico,80.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),,,,,GS
 41.7,138.0,21.896660365469444,9.46,GS,Normais,110.0,60.0,Normal,Anormal,Normal,Ausente,96.0,Desmaio/tontura,M,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Obesidade (>P95),Normal,50.0,76.66666666666667,GS
-51.0,146.0,23.925689622818542,12.0,GS,Normais,95.0,60.0,Normal,Anormal,Normal,Ausente,88.0,Assintomático,M,2 - check-up,,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,35.0,71.66666666666667,GS
+51.0,146.0,23.925689622818542,12.0,GS,Normais,95.0,60.0,Normal,Anormal,Normal,Ausente,88.0,Assintomático,M,2 - check-up,,Adolescente (12-20a),Excesso de Peso (P85-P95),Normal,35.0,71.66666666666667,GS
 ,,,2.7,REAL SAUDE,Normais,,,Não Calculado,Anormal,Normal,Ausente,92.0,,M,6 - suspeita de cardiopatia,6 - dor precordial,Pre-escolar (2-5a),,,,,REAL SAUDE
 ,,,3.03,,Normais,120.0,60.0,Não Calculado,Normal,Normal,Ausente,120.0,,F,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Pre-escolar (2-5a),,,60.0,80.0,
 44.0,150.0,19.555555555555557,13.82,,Normais,120.0,80.0,Pre-Hipertensão PAD,Normal,Normal,Ausente,100.0,,F,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Adolescente (12-20a),Normal (P5-P85),Pré-Hipertensão,40.0,93.33333333333333,
@@ -2571,7 +2571,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 ,,,6.92,GS,Normais,90.0,60.0,Não Calculado,Normal,Normal,Ausente,72.0,,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),,,30.0,70.0,GS
 38.0,119.0,26.834263117011513,11.64,SB,Normais,,,Não Calculado,Normal,Normal,Ausente,96.0,Palpitacao,F,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Obesidade (>P95),,,,SB
 26.0,,,9.69,GS,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,92.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),,,40.0,73.33333333333333,GS
-,,,12.0,GRUPO,Normais,110.0,70.0,Não Calculado,Normal,Normal,Ausente,96.0,Assintomático,F,5 - parecer cardiológico,,Escolar (6-11a),,,40.0,83.33333333333333,GRUPO
+,,,12.0,GRUPO,Normais,110.0,70.0,Não Calculado,Normal,Normal,Ausente,96.0,Assintomático,F,5 - parecer cardiológico,,Adolescente (12-20a),,,40.0,83.33333333333333,GRUPO
 42.0,150.0,18.666666666666668,12.98,SB,Normais,100.0,70.0,Normal,Normal,Normal,Ausente,80.0,,F,6 - suspeita de cardiopatia,6 - dor precordial,Adolescente (12-20a),Normal (P5-P85),Normal,30.0,80.0,SB
 16.0,109.0,13.46687989226496,6.02,SAME,Normais,100.0,65.0,Normal,Normal,Normal,Ausente,100.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,35.0,76.66666666666667,OUTRO
 38.0,147.0,17.58526539867648,11.8,GS,Normais,100.0,50.0,Normal,Normal,Normal,Ausente,90.0,Dor precordial,F,6 - suspeita de cardiopatia,6 - dor precordial,Escolar (6-11a),Normal (P5-P85),Normal,50.0,66.66666666666667,GS
@@ -2872,7 +2872,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 23.5,122.0,15.788766460628864,6.26,,Normais,100.0,73.0,Pre-Hipertensão PAD,Normal,Normal,Ausente,80.0,,F,2 - check-up,,Escolar (6-11a),Normal (P5-P85),Pré-Hipertensão,27.0,82.0,
 59.0,159.0,23.337684427040067,10.49,UR,Normais,110.0,70.0,Normal,Normal,Normal,Ausente,100.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,83.33333333333333,UR
 81.0,167.0,29.043708989207214,14.45,UG,Normais,140.0,100.0,HAS-2 PAS,Normal,Normal,Ausente,80.0,Outro,F,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Adolescente (12-20a),Obesidade (>P95),HAS-2,40.0,113.33333333333333,UG
-71.0,170.0,24.56747404844291,17.8,UR,Normais,120.0,70.0,,Normal,Normal,Ausente,70.0,Assintomático,F,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Pré-Hipertensão,50.0,86.66666666666667,UR
+71.0,170.0,24.56747404844291,17.8,UR,Normais,120.0,70.0,,Normal,Normal,Ausente,70.0,Assintomático,F,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,50.0,86.66666666666667,UR
 18.0,114.0,13.850415512465375,7.76,SEMEPE,Normais,105.0,65.0,Normal,Normal,Normal,Ausente,80.0,,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,40.0,78.33333333333333,SEMEPE
 17.0,103.0,16.024130455273824,4.11,SA,Normais,,,Não Calculado,Normal,Normal,Ausente,88.0,Assintomático,F,2 - check-up,,Pre-escolar (2-5a),Normal (P5-P85),,,,SA
 21.0,117.0,15.340784571553804,6.3,UG,Normais,90.0,50.0,Normal,Anormal,Normal,Sistólico,80.0,Dor precordial,F,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),Normal,40.0,63.333333333333336,UG
@@ -3390,7 +3390,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 82.9,163.0,31.201776506454895,12.49,SB,Normais,115.0,70.0,Normal,Normal,Normal,Ausente,80.0,,M,,,Adolescente (12-20a),Obesidade (>P95),Normal,45.0,85.0,SB
 ,,,12.85,GS,Normais,110.0,70.0,Não Calculado,Anormal,Normal,Sistólico,80.0,Assintomático,M,5 - parecer cardiológico,,Adolescente (12-20a),,,40.0,83.33333333333333,GS
 12.0,,,2.09,GS,Normais,,,Não Calculado,Anormal,Normal,Sistólico,100.0,Assintomático,M,6 - suspeita de cardiopatia,Outro,Pre-escolar (2-5a),,,,,GS
-50.0,164.0,18.590124925639504,17.6,MEDIAL,Normais,120.0,80.0,,Normal,Normal,Ausente,90.0,,F,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Adolescente (12-20a),Normal (P5-P85),Pré-Hipertensão,40.0,93.33333333333333,MEDIAL
+50.0,164.0,18.590124925639504,17.6,MEDIAL,Normais,120.0,80.0,,Normal,Normal,Ausente,90.0,,F,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,93.33333333333333,MEDIAL
 50.0,143.0,24.451073402122358,10.27,GS,Normais,105.0,60.0,Normal,Normal,Normal,Ausente,84.0,Dispneia,M,6 - suspeita de cardiopatia,6 - dispnéia,Escolar (6-11a),Obesidade (>P95),Normal,45.0,75.0,GS
 ,,,11.28,GS,Normais,100.0,70.0,Não Calculado,Anormal,Normal,Sistólico,60.0,Cianose,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),,,30.0,80.0,GS
 ,110.0,,,,Normais,90.0,60.0,,Normal,Normal,Ausente,90.0,Assintomático,,5 - parecer cardiológico,5 - cirurgia,,,,30.0,70.0,
@@ -3418,7 +3418,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 16.0,,,5.2,,Normais,,,Não Calculado,Normal,Normal,Ausente,120.0,Assintomático,M,5 - parecer cardiológico,,Pre-escolar (2-5a),,,,,
 18.0,,,3.45,,Normais,,,Não Calculado,Normal,Normal,Ausente,,,M,6 - suspeita de cardiopatia,Outro,Pre-escolar (2-5a),,,,,
 45.0,164.0,16.731112433075552,14.14,MEDIAL,Normais,90.0,50.0,Normal,Normal,Normal,Ausente,72.0,Assintomático,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,63.333333333333336,MEDIAL
-52.0,151.0,22.806017279943863,12.0,BL,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,100.0,Ganho de peso,M,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,OUTRO
+52.0,151.0,22.806017279943863,12.0,BL,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,100.0,Ganho de peso,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,OUTRO
 ,139.0,,7.68,UR,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,88.0,Ganho de peso,M,2 - check-up,,Escolar (6-11a),,Normal,40.0,73.33333333333333,UR
 28.0,139.0,14.492003519486572,10.34,CASSI,Normais,,,Não Calculado,Normal,Normal,Ausente,96.0,Dor precordial,M,6 - suspeita de cardiopatia,6 - dor precordial,Escolar (6-11a),Normal (P5-P85),,,,OUTRO
 17.0,104.0,15.717455621301774,4.3,,Normais,,,Não Calculado,Normal,Normal,Ausente,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,
@@ -3512,7 +3512,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 13.3,96.0,14.431423611111112,3.32,,Normais,,,Não Calculado,Normal,Normal,Ausente,80.0,,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,
 35.0,151.0,15.350203938423753,13.34,SB,Normais,100.0,70.0,Normal,Normal,Normal,Ausente,72.0,,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),Baixo Peso (<P5),Normal,30.0,80.0,SB
 ,,,6.81,SB,Normais,,,Não Calculado,Normal,Normal,Ausente,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),,,,,SB
-35.5,140.0,18.112244897959187,12.0,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,78.0,Dor precordial,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,
+35.5,140.0,18.112244897959187,12.0,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,78.0,Dor precordial,M,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,73.33333333333333,
 62.8,175.0,20.506122448979593,16.61,UR,Normais,110.0,60.0,Normal,Anormal,Normal,Sistólico,96.0,Assintomático,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Adolescente (12-20a),Normal (P5-P85),Normal,50.0,76.66666666666667,UR
 ,,,13.48,GS,Normais,105.0,55.0,Não Calculado,Anormal,Normal,Sistólico,90.0,,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),,,50.0,71.66666666666667,GS
 46.9,136.0,25.356833910034595,11.49,SUL AM,Normais,130.0,85.0,HAS-2 PAS,Anormal,Normal,Sistólico,100.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Obesidade (>P95),HAS-2,45.0,100.0,OUTRO
@@ -3571,7 +3571,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 17.5,93.0,20.23355301190889,2.75,REAL SAUDE,Normais,,,Não Calculado,Anormal,Normal,Ausente,92.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),,,,REAL SAUDE
 46.2,140.0,23.571428571428577,11.34,UR,Normais,95.0,55.0,Normal,Normal,Normal,Ausente,110.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Obesidade (>P95),Normal,40.0,68.33333333333333,UR
 41.0,123.0,27.100271002710027,7.43,UNIBANCO,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,80.0,,M,6 - suspeita de cardiopatia,6 - dor precordial,Escolar (6-11a),Obesidade (>P95),Normal,40.0,73.33333333333333,OUTRO
-17.5,110.0,14.46280991735537,6.0,MEDIAL,Normais,100.0,70.0,Normal,Anormal,Normal,Sistólico,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),Normal,30.0,80.0,MEDIAL
+17.5,110.0,14.46280991735537,6.0,MEDIAL,Normais,100.0,70.0,Normal,Anormal,Normal,Sistólico,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,30.0,80.0,MEDIAL
 87.0,174.0,28.735632183908045,19.616700889801507,CAMED,Normais,120.0,80.0,,Normal,Normal,Ausente,72.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Excesso de Peso (P85-P95),Pré-Hipertensão,40.0,93.33333333333333,CAMED
 21.0,115.0,15.879017013232517,6.64,UR,Normais,90.0,45.0,Normal,Normal,Normal,Ausente,98.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,45.0,60.0,UR
 14.5,89.0,18.30576947355132,2.48,CAMED,Normais,,,Não Calculado,Anormal,Normal,Ausente,104.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Excesso de Peso (P85-P95),,,,CAMED
@@ -3935,7 +3935,6 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 16.5,102.0,15.859284890426759,4.26,,Normais,,,Não Calculado,Normal,Normal,Ausente,92.0,Assintomático,M,2 - check-up,,Pre-escolar (2-5a),Normal (P5-P85),,,,
 15.0,102.0,14.417531718569782,4.34,SUL AMERICA,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,96.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),Normal,30.0,70.0,SUL AMERICA
 12.0,88.0,15.495867768595042,2.22,GS,Normais,90.0,60.0,Pre-Hipertensão PAD,Normal,Normal,Sistólico,110.0,,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Pre-escolar (2-5a),Normal (P5-P85),Pré-Hipertensão,30.0,70.0,GS
-,,,,,Normais,90.0,60.0,,Anormal,Normal,Sistólico,100.0,,M,,,,,,30.0,70.0,
 17.0,102.0,16.33986928104575,3.96,CAMED,Normais,90.0,60.0,Normal,Anormal,Normal,Ausente,100.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),Normal,30.0,70.0,CAMED
 15.0,93.0,17.343045438779047,3.61,,Normais,90.0,60.0,Normal,Anormal,Normal,Sistólico,100.0,,M,2 - check-up,,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,30.0,70.0,
 12.0,87.0,15.854141894569956,2.33,SB,Normais,,,Não Calculado,Normal,Normal,Ausente,94.0,Palpitacao,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Pre-escolar (2-5a),Normal (P5-P85),,,,SB
@@ -4075,7 +4074,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 23.2,121.0,15.84591216446964,6.43,GS,Normais,100.0,60.0,Normal,Anormal,Normal,Ausente,90.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,GS
 38.9,159.0,15.387049562912857,14.32,GOLDEN CROSS,Normais,105.0,60.0,Normal,Anormal,Normal,Sistólico,90.0,Assintomático,M,6 - suspeita de cardiopatia,1 - cardiopatia adquirida,Adolescente (12-20a),Baixo Peso (<P5),Normal,45.0,75.0,OUTRO
 24.2,106.0,21.5379138483446,4.86,,Normais,90.0,50.0,Normal,Normal,Normal,Ausente,84.0,Dor precordial,M,5 - parecer cardiológico,,Pre-escolar (2-5a),Obesidade (>P95),Normal,40.0,63.333333333333336,
-17.0,97.0,18.067807418429165,6.0,UR,Normais,90.0,50.0,Normal,Normal,Normal,Ausente,90.0,,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,63.333333333333336,UR
+17.0,97.0,18.067807418429165,6.0,UR,Normais,90.0,50.0,Normal,Normal,Normal,Ausente,90.0,,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,63.333333333333336,UR
 17.0,104.0,15.717455621301774,3.43,GS,Normais,90.0,50.0,Normal,Anormal,Normal,Sistólico,100.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,63.333333333333336,GS
 ,,,,,Normais,100.0,60.0,,Normal,Normal,Ausente,88.0,Dor precordial,F,5 - parecer cardiológico,,,,,40.0,73.33333333333333,
 52.0,,,9.48,GS,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,80.0,,M,2 - check-up,,Escolar (6-11a),,,40.0,73.33333333333333,GS
@@ -4598,7 +4597,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 14.0,95.0,15.51246537396122,2.98,CASSI,Normais,,,Não Calculado,Anormal,Normal,Ausente,100.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,OUTRO
 33.0,140.0,16.836734693877553,10.77,,Normais,,,Não Calculado,Anormal,Normal,Sistólico,78.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),,,,
 32.0,117.0,23.37643363284389,5.89,AS,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,100.0,Ganho de peso,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),Normal,40.0,73.33333333333333,AS
-27.0,121.0,18.44136329485691,6.0,SUL AMERICA,Normais,90.0,45.0,Normal,Normal,Normal,Ausente,96.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),Normal,45.0,60.0,SUL AMERICA
+27.0,121.0,18.44136329485691,6.0,SUL AMERICA,Normais,90.0,45.0,Normal,Normal,Normal,Ausente,96.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Obesidade (>P95),Normal,45.0,60.0,SUL AMERICA
 17.0,104.0,15.717455621301774,3.66,S.AMERICA,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,70.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,73.33333333333333,OUTRO
 19.0,106.0,16.909932360270556,5.04,SB,Normais,,,Não Calculado,Anormal,Normal,Sistólico,100.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Excesso de Peso (P85-P95),,,,SB
 14.5,94.0,16.410140334993212,2.89,SUL AMERICA,Normais,,,Não Calculado,Normal,Normal,Ausente,96.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,SUL AMERICA
@@ -4832,7 +4831,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 44.0,154.0,18.55287569573284,13.93,SA,Normais,90.0,50.0,Normal,Normal,Normal,Ausente,72.0,,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,63.333333333333336,SA
 42.0,143.0,20.53890165778278,9.26,,Normais,100.0,70.0,Normal,Normal,Normal,Ausente,90.0,Assintomático,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,30.0,80.0,
 24.5,125.0,15.68,5.42,NORCLINICAS,Normais,105.0,60.0,Normal,Anormal,Normal,Sistólico,85.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Normal,45.0,75.0,NORCLINICAS
-66.0,157.0,26.775934114974238,12.0,SB,Normais,120.0,70.0,Normal,Normal,Normal,Ausente,68.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Obesidade (>P95),Normal,50.0,86.66666666666667,SB
+66.0,157.0,26.775934114974238,12.0,SB,Normais,120.0,70.0,Normal,Normal,Normal,Ausente,68.0,Assintomático,M,5 - parecer cardiológico,,Adolescente (12-20a),Obesidade (>P95),Normal,50.0,86.66666666666667,SB
 30.0,140.0,15.306122448979593,12.8,,Normais,100.0,55.0,Normal,Normal,Normal,Ausente,70.0,Assintomático,M,5 - parecer cardiológico,,Adolescente (12-20a),Baixo Peso (<P5),Normal,45.0,70.0,
 43.3,148.0,19.76807888970051,10.85,UR,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,90.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,UR
 26.0,115.0,19.65973534971645,6.81,REAL SAUDE,Normais,,,Não Calculado,Normal,Normal,Ausente,,,M,2 - check-up,,Escolar (6-11a),Obesidade (>P95),,,,REAL SAUDE
@@ -4942,7 +4941,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 24.0,121.0,16.392322928761697,5.59,NORCLINICAS,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,100.0,Assintomático,F,5 - parecer cardiológico,,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,73.33333333333333,NORCLINICAS
 13.0,90.0,16.049382716049383,3.07,MEDIAL,Normais,,,Não Calculado,Anormal,Normal,Ausente,100.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,MEDIAL
 23.0,122.0,15.452835259338888,8.58,NORCLÍNICA,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,80.0,,F,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,OUTRO
-31.0,136.0,16.760380622837367,12.0,GRUPO,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,78.0,Assintomático,F,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,GRUPO
+31.0,136.0,16.760380622837367,12.0,GRUPO,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,78.0,Assintomático,F,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,73.33333333333333,GRUPO
 13.6,89.0,17.169549299330892,2.57,NORCLINICAS,Normais,,,Não Calculado,Normal,Normal,Ausente,92.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,NORCLINICAS
 42.0,143.0,20.53890165778278,10.32,UR,Normais,110.0,70.0,Normal,Anormal,Normal,Sistólico,80.0,Assintomático,F,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,83.33333333333333,UR
 21.0,108.0,18.004115226337447,5.36,UR,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,96.0,Outro,F,1 - cardiopatia já estabelecida,6 - has/dislipidemia/obesidade,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,UR
@@ -5820,7 +5819,6 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 ,,,7.62,GS,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,132.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),,,40.0,73.33333333333333,GS
 46.0,,,9.22,,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,82.0,Outro,M,5 - parecer cardiológico,,Escolar (6-11a),,,40.0,73.33333333333333,
 65.0,168.0,23.030045351473927,16.14,UR,Normais,140.0,75.0,HAS-2 PAS,Anormal,Normal,Sistólico,96.0,,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Adolescente (12-20a),Normal (P5-P85),HAS-2,65.0,96.66666666666667,UR
-,,,,,Normais,,,,Anormal,Normal,Sistólico,,,M,6 - suspeita de cardiopatia,6 - sopro,,,,,,
 22.0,110.0,18.18181818181818,4.24,UR,Normais,140.0,90.0,HAS-2 PAS,Normal,Normal,Ausente,70.0,Assintomático,M,5 - parecer cardiológico,,Pre-escolar (2-5a),Obesidade (>P95),HAS-2,50.0,106.66666666666667,UR
 ,,,17.01,GRUPO,Normais,130.0,70.0,Não Calculado,Anormal,Normal,Sistólico,70.0,Assintomático,F,6 - suspeita de cardiopatia,1 - cardiopatia adquirida,Adolescente (12-20a),,,60.0,90.0,GRUPO
 40.0,153.0,17.087444999786406,14.73,GRUPO,Normais,110.0,70.0,Normal,Anormal,Normal,Sistólico,80.0,Assintomático,F,1 - cardiopatia já estabelecida,1 - cardiopatia adquirida,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,83.33333333333333,GRUPO
@@ -5884,7 +5882,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 14.5,91.0,17.509962564907617,2.06,CAMED,Normais,,,Não Calculado,Normal,Normal,Ausente,100.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,CAMED
 45.0,166.0,16.330381768036002,15.05,UR,Normais,110.0,75.0,Normal,Normal,Normal,Ausente,70.0,Desmaio/tontura,M,6 - suspeita de cardiopatia,Outro,Adolescente (12-20a),Baixo Peso (<P5),Normal,35.0,86.66666666666667,UR
 12.0,83.0,17.419073885905068,2.17,GS,Normais,,,Não Calculado,Normal,Normal,Ausente,100.0,,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,GS
-,,,17.5,GS,Normais,110.0,90.0,Não Calculado,Normal,Normal,Ausente,76.0,Assintomático,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),,HAS-1,20.0,96.66666666666667,GS
+,,,17.5,GS,Normais,110.0,90.0,Não Calculado,Normal,Normal,Ausente,76.0,Assintomático,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),,,20.0,96.66666666666667,GS
 49.0,158.0,19.62826470116968,13.87,MEDIAL,Normais,105.0,65.0,Normal,Anormal,Normal,Sistólico,64.0,Dor precordial,M,6 - suspeita de cardiopatia,Outro,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,78.33333333333333,MEDIAL
 ,,,10.96,CHESF,Normais,,,Não Calculado,Anormal,Única,Sistólico,130.0,Assintomático,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Escolar (6-11a),,,,,OUTRO
 17.1,103.0,16.1183900461872,3.91,NORCL,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,80.0,,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,73.33333333333333,OUTRO
@@ -5913,7 +5911,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 77.0,172.0,26.027582477014604,2.94,,Normais,125.0,80.0,HAS-2 PAS,Normal,Normal,Ausente,75.0,,M,2 - check-up,,Pre-escolar (2-5a),Obesidade (>P95),HAS-2,45.0,95.0,
 ,132.0,,8.89,GC,Normais,100.0,65.0,Normal,Normal,Normal,Ausente,80.0,,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),,Normal,35.0,76.66666666666667,OUTRO
 33.0,148.0,15.065741417092768,14.07,,Normais,110.0,75.0,Normal,Normal,Normal,Ausente,80.0,,M,6 - suspeita de cardiopatia,1 - cardiopatia adquirida,Adolescente (12-20a),Baixo Peso (<P5),Normal,35.0,86.66666666666667,
-,,,6.0,SUS,Normais,,,Não Calculado,Anormal,Hiperfonética,Sistólico,100.0,Dispneia,M,1 - cardiopatia já estabelecida,Outro,Pre-escolar (2-5a),,,,,OUTRO
+,,,6.0,SUS,Normais,,,Não Calculado,Anormal,Hiperfonética,Sistólico,100.0,Dispneia,M,1 - cardiopatia já estabelecida,Outro,Escolar (6-11a),,,,,OUTRO
 18.0,,,3.81,,Normais,90.0,50.0,Não Calculado,Normal,Normal,Ausente,80.0,Palpitacao,M,5 - parecer cardiológico,,Pre-escolar (2-5a),,,40.0,63.333333333333336,
 22.5,124.0,14.633194588969822,6.93,GS,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,80.0,Outro,M,1 - cardiopatia já estabelecida,1 - cardiopatia adquirida,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,GS
 15.0,96.0,16.276041666666668,3.19,CAMED,Normais,90.0,50.0,Normal,Anormal,Normal,Sistólico,110.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,63.333333333333336,CAMED
@@ -6685,7 +6683,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 30.0,,,5.0,GS,Normais,90.0,50.0,Não Calculado,Normal,Normal,Ausente,94.0,Dor precordial,F,2 - check-up,,Pre-escolar (2-5a),,,40.0,63.333333333333336,GS
 23.2,114.0,17.851646660510927,6.06,UR,Normais,100.0,65.0,Normal,Normal,Normal,Ausente,96.0,Dispneia,F,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,35.0,76.66666666666667,UR
 57.0,153.0,24.34960912469563,14.21,CASSI,Normais,120.0,80.0,Pre-Hipertensão PAD,Normal,Normal,Ausente,80.0,Dor precordial,F,6 - suspeita de cardiopatia,6 - dor precordial,Adolescente (12-20a),Excesso de Peso (P85-P95),Pré-Hipertensão,40.0,93.33333333333333,OUTRO
-20.0,,,6.0,,Normais,90.0,60.0,Não Calculado,Normal,Normal,Ausente,88.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,,30.0,70.0,
+20.0,,,6.0,,Normais,90.0,60.0,Não Calculado,Normal,Normal,Ausente,88.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),,,30.0,70.0,
 52.2,157.0,21.177329709115988,13.53,NORCLINICAS,Normais,110.0,70.0,Normal,Normal,Normal,Ausente,56.0,Dor precordial,F,6 - suspeita de cardiopatia,6 - dor precordial,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,83.33333333333333,NORCLINICAS
 25.0,,,5.34,,Normais,,,Não Calculado,Normal,Normal,Ausente,90.0,Assintomático,F,5 - parecer cardiológico,,Pre-escolar (2-5a),,,,,
 ,,,12.11,UR,Normais,100.0,60.0,Não Calculado,Anormal,Normal,Sistólico,90.0,Desmaio/tontura,F,5 - parecer cardiológico,,Adolescente (12-20a),,,40.0,73.33333333333333,UR
@@ -6844,7 +6842,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 26.0,133.0,14.698400135677538,9.97,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,80.0,Dor precordial,F,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,
 20.0,115.0,15.12287334593573,6.42,ASSEFAZ,Normais,100.0,50.0,Normal,Anormal,Normal,Sistólico,90.0,,F,6 - suspeita de cardiopatia,6 - dor precordial,Escolar (6-11a),Normal (P5-P85),Normal,50.0,66.66666666666667,OUTRO
 47.0,160.0,18.359374999999996,12.29,SA,Normais,120.0,70.0,Normal,Anormal,Normal,Sistólico,100.0,Assintomático,F,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,50.0,86.66666666666667,SA
-,,,17.67,GS,Normais,120.0,80.0,Não Calculado,Normal,Normal,Ausente,60.0,Assintomático,M,7 - outro,Outro,Adolescente (12-20a),,Pré-Hipertensão,40.0,93.33333333333333,GS
+,,,17.67,GS,Normais,120.0,80.0,Não Calculado,Normal,Normal,Ausente,60.0,Assintomático,M,7 - outro,Outro,Adolescente (12-20a),,,40.0,93.33333333333333,GS
 23.0,118.0,16.518241884515945,5.03,CAMED,Normais,90.0,50.0,Normal,Anormal,Normal,Sistólico,88.0,,M,6 - suspeita de cardiopatia,6 - dispnéia,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,63.333333333333336,CAMED
 12.0,87.0,15.854141894569956,2.4,GS,Normais,95.0,55.0,Normal,Normal,Normal,Ausente,92.0,Assintomático,F,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,68.33333333333333,GS
 17.8,98.0,18.53394418992087,3.46,,Normais,,,Não Calculado,Normal,Normal,Ausente,78.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),,,,
@@ -6888,7 +6886,6 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 19.0,,,6.21,GS,Normais,,,Não Calculado,Normal,Normal,Ausente,80.0,Palpitacao,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Escolar (6-11a),,,,,GS
 38.0,145.0,18.07372175980975,13.26,,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,,Dispneia,M,6 - suspeita de cardiopatia,6 - dor precordial,Adolescente (12-20a),Normal (P5-P85),Normal,30.0,70.0,
 ,,,8.44,GS,Normais,80.0,50.0,Não Calculado,Normal,Normal,Ausente,88.0,,M,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),,,30.0,60.0,GS
-40.0,170.0,13.84083044982699,17.93,CIRCULO,Diminuídos,90.0,60.0,,Anormal,Hiperfonética,Sistólico,,Dispneia,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Adolescente (12-20a),Baixo Peso (<P5),Normal,30.0,70.0,OUTRO
 40.0,170.0,13.84083044982699,17.93,CIRCULO,Diminuídos,90.0,60.0,,Anormal,Hiperfonética,Sistólico,,Dispneia,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Adolescente (12-20a),Baixo Peso (<P5),Normal,30.0,70.0,OUTRO
 21.0,120.0,14.583333333333334,7.43,MEDIAL,Normais,90.0,45.0,Normal,Normal,Normal,Ausente,82.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),Normal,45.0,60.0,MEDIAL
 29.0,133.0,16.39436938210187,8.37,,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,
@@ -7797,7 +7794,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 19.3,104.0,17.843934911242602,5.76,GS,Normais,100.0,65.0,Normal,Anormal,Normal,Sistólico,90.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,35.0,76.66666666666667,GS
 25.0,120.0,17.36111111111111,5.93,SB,Normais,100.0,70.0,Normal,Anormal,Normal,Sistólico,88.0,Assintomático,M,5 - parecer cardiológico,,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,30.0,80.0,SB
 25.5,126.0,16.061980347694632,7.8,UG,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,88.0,Assintomático,M,,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,UG
-41.0,148.0,18.718042366691016,12.0,UR,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,92.0,Assintomático,M,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,UR
+41.0,148.0,18.718042366691016,12.0,UR,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,92.0,Assintomático,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,73.33333333333333,UR
 13.0,87.0,17.17532038578412,2.51,,Normais,,,Não Calculado,Anormal,Normal,Sistólico,96.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),,,,
 51.0,153.0,21.78649237472767,11.89,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,78.0,Dor precordial,M,5 - parecer cardiológico,,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,
 12.0,90.0,14.814814814814813,2.77,CAMED,Normais,,,Não Calculado,Normal,Normal,Ausente,80.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,CAMED
@@ -8484,7 +8481,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 46.0,135.0,25.240054869684496,8.15,UR,Normais,120.0,80.0,HAS-1 PAS,Normal,Normal,Ausente,90.0,Assintomático,F,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Obesidade (>P95),HAS-1,40.0,93.33333333333333,UR
 ,,,13.27,AMÉRICA S.,Normais,100.0,60.0,Não Calculado,Anormal,Única,Sistólico,72.0,,,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Adolescente (12-20a),,,40.0,73.33333333333333,OUTRO
 32.0,,,8.16,,Normais,100.0,60.0,Não Calculado,Anormal,Normal,Sistólico,82.0,Assintomático,F,5 - parecer cardiológico,,Escolar (6-11a),,,40.0,73.33333333333333,
-51.0,151.0,22.367440024560327,12.0,MEDISERVICE,Normais,140.0,90.0,HAS-2 PAS,Normal,Normal,Ausente,100.0,,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Excesso de Peso (P85-P95),HAS-2,50.0,106.66666666666667,OUTRO
+51.0,151.0,22.367440024560327,12.0,MEDISERVICE,Normais,140.0,90.0,HAS-2 PAS,Normal,Normal,Ausente,100.0,,F,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Excesso de Peso (P85-P95),HAS-2,50.0,106.66666666666667,OUTRO
 13.0,95.0,14.40443213296399,2.66,,Normais,,,Não Calculado,Anormal,Normal,Sistólico,100.0,Assintomático,F,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),,,,
 20.0,110.0,16.52892561983471,6.55,GS,Normais,80.0,50.0,Normal,Normal,Normal,Ausente,72.0,Dor precordial,F,6 - suspeita de cardiopatia,6 - dor precordial,Escolar (6-11a),Normal (P5-P85),Normal,30.0,60.0,GS
 20.0,109.0,16.8335998653312,4.24,SA,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,88.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,SA
@@ -8682,7 +8679,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 25.9,118.0,18.600976730824478,6.25,,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,130.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,30.0,70.0,
 36.5,147.0,16.891110185570827,12.27,SA,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,72.0,Assintomático,F,2 - check-up,,Adolescente (12-20a),Normal (P5-P85),Normal,30.0,70.0,SA
 36.0,130.0,21.301775147928993,6.72,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,80.0,Assintomático,F,5 - parecer cardiológico,,Escolar (6-11a),Obesidade (>P95),Normal,40.0,73.33333333333333,
-28.0,120.0,19.444444444444446,6.0,UR,Normais,80.0,50.0,Normal,Anormal,Desdob fixo,Sistólico,100.0,Assintomático,F,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Pre-escolar (2-5a),Obesidade (>P95),Normal,30.0,60.0,UR
+28.0,120.0,19.444444444444446,6.0,UR,Normais,80.0,50.0,Normal,Anormal,Desdob fixo,Sistólico,100.0,Assintomático,F,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Escolar (6-11a),Obesidade (>P95),Normal,30.0,60.0,UR
 20.9,114.0,16.081871345029242,6.38,UR,Normais,100.0,70.0,Pre-Hipertensão PAD,Normal,Normal,Ausente,80.0,Assintomático,F,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),Normal (P5-P85),Pré-Hipertensão,30.0,80.0,UR
 32.0,154.0,13.493000505987519,11.14,GS,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,100.0,Assintomático,F,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),Baixo Peso (<P5),Normal,30.0,70.0,GS
 20.0,,,5.5,NORCLINICAS,Normais,,,Não Calculado,Normal,Normal,Ausente,88.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,,,,NORCLINICAS
@@ -9540,7 +9537,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 39.5,137.0,21.045340721402308,9.3,GRUPO,Normais,,,Não Calculado,Normal,Normal,Ausente,80.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Excesso de Peso (P85-P95),,,,GRUPO
 18.0,113.0,14.09664030072833,,GS,Normais,95.0,65.0,,Anormal,Normal,Sistólico,90.0,Assintomático,F,5 - parecer cardiológico,5 - atividade física,,,,30.0,75.0,GS
 16.0,105.0,14.512471655328797,4.07,UR,Normais,,,Não Calculado,Normal,Normal,Ausente,102.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,UR
-,146.0,,12.0,UR,Normais,100.0,65.0,Normal,Normal,Normal,Ausente,66.0,Dispneia,M,6 - suspeita de cardiopatia,6 - cansaço,Escolar (6-11a),,Normal,35.0,76.66666666666667,UR
+,146.0,,12.0,UR,Normais,100.0,65.0,Normal,Normal,Normal,Ausente,66.0,Dispneia,M,6 - suspeita de cardiopatia,6 - cansaço,Adolescente (12-20a),,Normal,35.0,76.66666666666667,UR
 46.5,140.0,23.72448979591837,9.39,,Normais,105.0,70.0,Normal,Normal,Normal,Ausente,90.0,,M,2 - check-up,,Escolar (6-11a),Obesidade (>P95),Normal,35.0,81.66666666666667,
 21.0,121.0,14.343282562666484,6.71,GS,Normais,90.0,60.0,Normal,Anormal,Normal,Sistólico,90.0,,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,GS
 19.0,110.0,15.702479338842974,6.03,NORCLINICAS,Normais,80.0,50.0,Normal,Normal,Normal,Ausente,96.0,Assintomático,M,5 - parecer cardiológico,Outro,Escolar (6-11a),Normal (P5-P85),Normal,30.0,60.0,NORCLINICAS
@@ -9593,7 +9590,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 ,,,3.17,FACHESF,Normais,120.0,80.0,Não Calculado,Normal,Normal,Ausente,80.0,,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),,,40.0,93.33333333333333,OUTRO
 47.6,137.0,25.360967552879746,9.27,,Normais,120.0,80.0,Pre-Hipertensão PAS,Normal,Normal,Ausente,96.0,Assintomático,M,2 - check-up,,Escolar (6-11a),Obesidade (>P95),Pré-Hipertensão,40.0,93.33333333333333,
 56.4,165.0,20.716253443526174,15.34,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,78.0,Dispneia,F,5 - parecer cardiológico,,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,73.33333333333333,
-69.0,167.0,24.740937287102444,17.79,NORCL,Normais,120.0,80.0,,Normal,Normal,Ausente,92.0,Palpitacao,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Adolescente (12-20a),Normal (P5-P85),Pré-Hipertensão,40.0,93.33333333333333,OUTRO
+69.0,167.0,24.740937287102444,17.79,NORCL,Normais,120.0,80.0,,Normal,Normal,Ausente,92.0,Palpitacao,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,93.33333333333333,OUTRO
 35.5,132.0,20.374196510560147,9.32,NORCLINICAS,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,76.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,NORCLINICAS
 24.0,115.0,18.147448015122876,6.2,UR,Normais,110.0,70.0,Normal,Normal,Normal,Ausente,92.0,Assintomático,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,83.33333333333333,UR
 64.0,158.0,25.63691716071142,13.48,SA,Normais,110.0,60.0,Normal,Normal,Normal,Ausente,60.0,,M,6 - suspeita de cardiopatia,6 - dispnéia,Adolescente (12-20a),Obesidade (>P95),Normal,50.0,76.66666666666667,SA
@@ -9917,7 +9914,6 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 18.0,116.0,13.376932223543403,,,Normais,90.0,65.0,,Normal,Normal,Ausente,95.0,Assintomático,M,5 - parecer cardiológico,,,,,25.0,73.33333333333333,
 20.0,,,4.36,,Normais,,,Não Calculado,Normal,Normal,Ausente,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,,,,
 12.0,91.0,14.491003501992513,3.26,MEDIAL,Normais,,,Não Calculado,Anormal,Normal,Sistólico,92.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),,,,MEDIAL
-,,,,,Normais,,,,Normal,Normal,Ausente,96.0,,M,,,,,,,,
 23.0,,,7.04,,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,110.0,Palpitacao,M,5 - parecer cardiológico,,Escolar (6-11a),,,40.0,73.33333333333333,
 30.0,137.0,15.983803079546059,9.64,NORCLINICAS,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,76.0,Dor precordial,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,NORCLINICAS
 16.0,95.0,17.72853185595568,2.6,UR,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,72.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,UR
@@ -10067,7 +10063,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 39.0,136.0,21.0856401384083,10.31,GS,Normais,,,Não Calculado,Anormal,Normal,Sistólico,73.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Excesso de Peso (P85-P95),,,,GS
 17.0,110.0,14.049586776859503,6.42,SB,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,110.0,Palpitacao,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,SB
 20.5,119.0,14.476378786808842,7.01,MEDIAL,Normais,90.0,50.0,Normal,Anormal,Normal,Sistólico,90.0,,M,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Normal (P5-P85),Normal,40.0,63.333333333333336,MEDIAL
-67.0,183.0,20.00656932126967,17.97,GS,Normais,120.0,70.0,,Anormal,Outro,Ausente,76.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Normal (P5-P85),Pré-Hipertensão,50.0,86.66666666666667,GS
+67.0,183.0,20.00656932126967,17.97,GS,Normais,120.0,70.0,,Anormal,Outro,Ausente,76.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Normal (P5-P85),Normal,50.0,86.66666666666667,GS
 19.2,110.0,15.86776859504132,6.24,FUSEX,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,96.0,Dispneia,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,FUSEX
 26.0,111.0,21.102183264345424,5.39,GS,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,90.0,Cianose,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),Normal,40.0,73.33333333333333,GS
 23.0,105.0,20.861678004535147,4.63,GS,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,88.0,,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),Normal,40.0,73.33333333333333,GS
@@ -10636,7 +10632,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 21.8,117.0,15.925195412374903,7.33,SAUDE RECIFE,Normais,95.0,60.0,Normal,Normal,Normal,Ausente,90.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,35.0,71.66666666666667,OUTRO
 16.0,90.0,19.753086419753085,3.36,,Normais,,,Não Calculado,Normal,Normal,Ausente,80.0,Assintomático,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Pre-escolar (2-5a),Obesidade (>P95),,,,
 12.0,88.0,15.495867768595042,3.19,MEDIAL,Normais,80.0,50.0,Normal,Anormal,Normal,Sistólico,98.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Normal,30.0,60.0,MEDIAL
-21.0,114.0,16.15881809787627,6.0,NORCLÍN,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,80.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),Normal,30.0,70.0,OUTRO
+21.0,114.0,16.15881809787627,6.0,NORCLÍN,Normais,90.0,60.0,Normal,Normal,Normal,Ausente,80.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,OUTRO
 ,,,5.22,UR,Normais,100.0,70.0,Normal,Anormal,Normal,Sistólico,90.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),,Normal,30.0,80.0,UR
 22.6,120.0,15.694444444444446,7.3,GRUPO,Normais,90.0,40.0,Normal,Normal,Normal,Ausente,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,50.0,56.66666666666667,GRUPO
 14.0,,,2.18,,Normais,100.0,70.0,Não Calculado,Normal,Normal,Ausente,80.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,,30.0,80.0,
@@ -10706,7 +10702,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 22.5,106.0,20.024919900320395,5.74,UR,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,92.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),Normal,40.0,73.33333333333333,UR
 28.0,128.0,17.08984375,7.83,GS,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,96.0,Palpitacao,F,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,GS
 51.0,158.0,20.429418362441915,15.76,SUL AMERICA,Normais,,,Não Calculado,Normal,Normal,Ausente,80.0,Assintomático,F,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Adolescente (12-20a),Normal (P5-P85),,,,SUL AMERICA
-79.0,165.0,29.017447199265384,17.79,SANTA HELENA,Normais,120.0,80.0,,Normal,Normal,Ausente,72.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Excesso de Peso (P85-P95),Pré-Hipertensão,40.0,93.33333333333333,OUTRO
+79.0,165.0,29.017447199265384,17.79,SANTA HELENA,Normais,120.0,80.0,,Normal,Normal,Ausente,72.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Excesso de Peso (P85-P95),Normal,40.0,93.33333333333333,OUTRO
 33.0,145.0,15.695600475624257,11.39,UR,Normais,98.0,55.0,Normal,Normal,Normal,Ausente,68.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,43.0,69.33333333333333,UR
 ,,,5.96,REAL SAUDE,Normais,,,Não Calculado,Anormal,Normal,Sistólico,132.0,Assintomático,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Pre-escolar (2-5a),,,,,REAL SAUDE
 ,,,,,Normais,,,,Anormal,Normal,Sistólico,135.0,Assintomático,,5 - parecer cardiológico,,,,,,,
@@ -10841,7 +10837,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 51.0,150.0,22.666666666666668,11.74,FACHES,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,92.0,Palpitacao,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,OUTRO
 47.5,140.0,24.234693877551024,9.53,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,82.0,Dor precordial,M,5 - parecer cardiológico,,Escolar (6-11a),Obesidade (>P95),Normal,40.0,73.33333333333333,
 19.5,112.0,15.545280612244897,5.45,SAME,Normais,100.0,65.0,Normal,Anormal,Normal,Sistólico,80.0,Assintomático,M,6 - suspeita de cardiopatia,Outro,Pre-escolar (2-5a),Normal (P5-P85),Normal,35.0,76.66666666666667,OUTRO
-51.0,157.0,20.690494543389182,12.0,GS,Normais,110.0,70.0,Normal,Normal,Normal,Ausente,,Assintomático,M,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Normal (P5-P85),Normal,40.0,83.33333333333333,GS
+51.0,157.0,20.690494543389182,12.0,GS,Normais,110.0,70.0,Normal,Normal,Normal,Ausente,,Assintomático,M,6 - suspeita de cardiopatia,Outro,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,83.33333333333333,GS
 13.4,93.0,15.493120591975948,2.49,CASSI,Normais,,,Não Calculado,Normal,Normal,Ausente,94.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,OUTRO
 ,,,11.84,,Normais,,,Não Calculado,Anormal,Normal,Sistólico,80.0,Dor precordial,M,5 - parecer cardiológico,,Escolar (6-11a),,,,,
 22.8,101.0,22.350749926477796,3.07,SB,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,104.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),Normal,40.0,73.33333333333333,SB
@@ -11666,7 +11662,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 ,146.0,,11.6,GS,Normais,115.0,75.0,Normal,Normal,Normal,Ausente,80.0,Assintomático,M,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),,Normal,40.0,88.33333333333333,GS
 45.0,161.0,17.360441340997646,12.23,UNIMED R,Normais,120.0,70.0,Normal,Normal,Normal,Ausente,,,M,5 - parecer cardiológico,5 - atividade física,Adolescente (12-20a),Normal (P5-P85),Normal,50.0,86.66666666666667,OUTRO
 16.0,104.0,14.792899408284022,3.97,,Normais,80.0,45.0,Normal,Normal,Normal,Ausente,82.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),Normal,35.0,56.666666666666664,
-16.0,112.0,12.755102040816325,6.0,OAB,Normais,90.0,60.0,Normal,Anormal,Normal,Ausente,104.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Baixo Peso (<P5),Normal,30.0,70.0,OUTRO
+16.0,112.0,12.755102040816325,6.0,OAB,Normais,90.0,60.0,Normal,Anormal,Normal,Ausente,104.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Baixo Peso (<P5),Normal,30.0,70.0,OUTRO
 34.4,131.0,20.045451896742613,7.46,,Normais,100.0,60.0,Normal,Normal,Normal,Ausente,100.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Obesidade (>P95),Normal,40.0,73.33333333333333,
 27.5,139.0,14.233217742352883,12.4,SB,Outro,105.0,50.0,Normal,Anormal,Hiperfonética,Sistólico,88.0,Outro,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Adolescente (12-20a),Baixo Peso (<P5),Normal,55.0,68.33333333333333,SB
 18.2,108.0,15.603566529492454,4.58,,Normais,90.0,57.0,Normal,Normal,Normal,Ausente,90.0,,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Pre-escolar (2-5a),Normal (P5-P85),Normal,33.0,68.0,
@@ -11757,7 +11753,6 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 15.0,89.0,18.93700290367378,2.31,,Normais,,,Não Calculado,Normal,Normal,Ausente,,Dispneia,M,1 - cardiopatia já estabelecida,Outro,Pre-escolar (2-5a),Excesso de Peso (P85-P95),,,,
 24.0,144.0,11.574074074074074,10.31,,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,,Assintomático,F,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Baixo Peso (<P5),Normal,40.0,73.33333333333333,
 37.0,146.0,17.357853255770316,12.39,GS,Normais,100.0,60.0,Normal,Anormal,Normal,Ausente,130.0,Assintomático,F,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,73.33333333333333,GS
-,,,,,Normais,90.0,60.0,,Anormal,Normal,Sistólico,100.0,,M,,,,,,30.0,70.0,
 13.0,90.0,16.049382716049383,2.84,UR,Normais,90.0,50.0,Normal,Anormal,Normal,Sistólico,110.0,Cianose,F,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,63.333333333333336,UR
 ,,,,,Normais,,,,Anormal,Única,Sistólico,,Cianose,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,,,,,,
 40.0,150.0,17.77777777777778,9.26,GS,Normais,100.0,60.0,Normal,Anormal,Normal,Sistólico,100.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,GS
@@ -11877,7 +11872,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 16.9,107.0,14.761114507817275,6.2,NORCLI,Normais,,,Não Calculado,Normal,Normal,Ausente,92.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),,,,OUTRO
 29.0,136.0,15.679065743944633,11.48,GS,Normais,110.0,60.0,Não Calculado,Anormal,Normal,Sistólico,80.0,Assintomático,M,2 - check-up,,Escolar (6-11a),Normal (P5-P85),Normal,50.0,76.66666666666667,GS
 21.0,116.0,15.606420927467301,,UNIMED REC,Normais,100.0,60.0,,Anormal,Normal,Sistólico,80.0,Assintomático,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,,,,40.0,73.33333333333333,OUTRO
-23.5,125.0,15.04,8.56,MEDIAL,Normais,110.0,60.0,Não Calculado,Anormal,Normal,Sistólico,84.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),Pré-Hipertensão,50.0,76.66666666666667,MEDIAL
+23.5,125.0,15.04,8.56,MEDIAL,Normais,110.0,60.0,Não Calculado,Anormal,Normal,Sistólico,84.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Normal (P5-P85),Normal,50.0,76.66666666666667,MEDIAL
 30.0,141.0,15.089784216085711,10.03,REAL SAUDE,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,70.0,Dor precordial,M,2 - check-up,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,REAL SAUDE
 31.6,114.0,24.31517389966144,4.61,GS,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,90.0,,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Obesidade (>P95),Normal,40.0,73.33333333333333,GS
 28.0,131.0,16.31606549734864,8.09,,Normais,95.0,65.0,Não Calculado,Anormal,Normal,Sistólico,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,30.0,75.0,
@@ -11989,11 +11984,11 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 10.0,78.0,16.43655489809336,2.02,SAME,Normais,90.0,50.0,Não Calculado,Anormal,Normal,Sistólico,,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),Normal,40.0,63.333333333333336,OUTRO
 45.0,138.0,23.629489603024577,11.36,,Normais,100.0,70.0,Não Calculado,Normal,Normal,Ausente,72.0,Dor precordial,M,2 - check-up,,Escolar (6-11a),Obesidade (>P95),Normal,30.0,80.0,
 36.5,140.0,18.62244897959184,11.76,CAMED,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,70.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,CAMED
-22.0,117.0,16.071298122580178,6.58,MEDIAL S.,Normais,110.0,60.0,Não Calculado,Normal,Normal,Ausente,72.0,,M,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Normal (P5-P85),Pré-Hipertensão,50.0,76.66666666666667,OUTRO
+22.0,117.0,16.071298122580178,6.58,MEDIAL S.,Normais,110.0,60.0,Não Calculado,Normal,Normal,Ausente,72.0,,M,6 - suspeita de cardiopatia,Outro,Escolar (6-11a),Normal (P5-P85),Normal,50.0,76.66666666666667,OUTRO
 79.9,158.0,32.006088767825666,14.28,MEDIAL,Normais,120.0,80.0,Não Calculado,Normal,Normal,Ausente,90.0,Palpitacao,M,6 - suspeita de cardiopatia,6 - palpitação/taquicardia/arritmia,Adolescente (12-20a),Obesidade (>P95),Pré-Hipertensão,40.0,93.33333333333333,MEDIAL
 17.8,102.0,17.10880430603614,3.75,GS,Normais,90.0,50.0,Não Calculado,Normal,Normal,Ausente,,,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,63.333333333333336,GS
 15.0,102.0,14.417531718569782,4.28,,Normais,90.0,60.0,Não Calculado,Anormal,Normal,Sistólico,90.0,Assintomático,M,2 - check-up,,Pre-escolar (2-5a),Normal (P5-P85),Normal,30.0,70.0,
-60.0,173.0,20.04744562130375,17.54,SUL AMERICA,Normais,120.0,60.0,Não Calculado,Normal,Normal,Ausente,80.0,,M,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Normal (P5-P85),Pré-Hipertensão,60.0,80.0,SUL AMERICA
+60.0,173.0,20.04744562130375,17.54,SUL AMERICA,Normais,120.0,60.0,Não Calculado,Normal,Normal,Ausente,80.0,,M,5 - parecer cardiológico,5 - cirurgia,Adolescente (12-20a),Normal (P5-P85),Normal,60.0,80.0,SUL AMERICA
 31.0,,,10.4,GS,Normais,90.0,70.0,Não Calculado,Normal,Normal,Ausente,100.0,Dispneia,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),,,20.0,76.66666666666667,GS
 ,,,4.64,SA,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,88.0,,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,,40.0,73.33333333333333,SA
 21.5,113.0,16.837653692536616,6.3,CAMED,Normais,80.0,40.0,Não Calculado,Normal,Normal,Ausente,80.0,Dispneia,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,53.333333333333336,CAMED
@@ -12094,7 +12089,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 ,,,5.73,,Normais,,,Não Calculado,Anormal,Normal,Sistólico,90.0,Assintomático,M,5 - parecer cardiológico,,Pre-escolar (2-5a),,,,,
 40.0,138.0,21.003990758244072,9.61,GS,Normais,130.0,90.0,Não Calculado,Normal,Normal,Ausente,90.0,Palpitacao,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Escolar (6-11a),Excesso de Peso (P85-P95),HAS-2,40.0,103.33333333333333,GS
 23.0,123.0,15.202591050300748,6.49,SUL AMERICA,Normais,80.0,45.0,Não Calculado,Anormal,Normal,Sistólico,92.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,35.0,56.666666666666664,SUL AMERICA
-14.0,92.0,16.5406427221172,2.65,AS,Normais,90.0,60.0,Não Calculado,Anormal,Normal,Sistólico,100.0,Assintomático,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Pre-escolar (2-5a),Normal (P5-P85),Normal,30.0,70.0,AS
+14.0,92.0,16.5406427221172,2.65,AS,Normais,90.0,60.0,Não Calculado,Anormal,Normal,Sistólico,100.0,Assintomático,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Pre-escolar (2-5a),Normal (P5-P85),Pré-Hipertensão,30.0,70.0,AS
 67.0,169.0,23.458562375266975,15.97,UG,Normais,110.0,60.0,Não Calculado,Normal,Normal,Ausente,,Outro,M,6 - suspeita de cardiopatia,6 - dispnéia,Adolescente (12-20a),Normal (P5-P85),Normal,50.0,76.66666666666667,UG
 28.0,,,6.39,GRUPO,Normais,105.0,50.0,Não Calculado,Anormal,Normal,Ausente,85.0,Outro,M,2 - check-up,,Escolar (6-11a),,,55.0,68.33333333333333,GRUPO
 27.2,125.0,17.408,7.78,,Normais,90.0,50.0,Não Calculado,Normal,Normal,Ausente,82.0,Dor precordial,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,40.0,63.333333333333336,
@@ -12114,11 +12109,10 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 45.0,140.0,22.95918367346939,11.05,UR,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,80.0,,M,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,UR
 21.0,112.0,16.741071428571427,5.14,CAMED,Normais,,,Não Calculado,Anormal,Normal,Sistólico,88.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,CAMED
 58.0,145.0,27.586206896551722,10.06,REAL SAUDE,Normais,120.0,90.0,Não Calculado,Normal,Normal,Ausente,100.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Obesidade (>P95),HAS-2,30.0,100.0,REAL SAUDE
-,,,,,Normais,100.0,70.0,,Anormal,Normal,Sistólico,90.0,,M,6 - suspeita de cardiopatia,6 - sopro,,,,30.0,80.0,
 41.2,126.0,25.951121189216426,,IDEAL,Normais,100.0,70.0,,Normal,Normal,Ausente,110.0,Dor precordial,M,2 - check-up,,,,,30.0,80.0,IDEAL
 ,106.0,,5.14,SA,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,Normal,40.0,73.33333333333333,SA
 21.0,116.0,15.606420927467301,,UR,Normais,100.0,60.0,,Anormal,Normal,Sistólico,90.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,,,,40.0,73.33333333333333,UR
-20.0,108.0,17.146776406035663,3.94,GRUPO,Normais,100.0,70.0,Não Calculado,Normal,Normal,Ausente,104.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Pré-Hipertensão,30.0,80.0,GRUPO
+20.0,108.0,17.146776406035663,3.94,GRUPO,Normais,100.0,70.0,Não Calculado,Normal,Normal,Ausente,104.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Excesso de Peso (P85-P95),HAS-1,30.0,80.0,GRUPO
 ,109.0,,4.22,UR,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,96.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,Normal,40.0,73.33333333333333,UR
 24.0,130.0,14.20118343195266,7.84,UR,Normais,100.0,70.0,Não Calculado,Anormal,Normal,Sistólico,,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Normal (P5-P85),Normal,30.0,80.0,UR
 30.0,,,10.01,GS,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,,,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),,,40.0,73.33333333333333,GS
@@ -12148,7 +12142,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 13.0,,,3.33,MEDSERVICE,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,88.0,,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),,,40.0,73.33333333333333,OUTRO
 54.0,162.0,20.576131687242793,13.9,CC,Femorais diminuidos,110.0,60.0,Não Calculado,Anormal,Hiperfonética,Sistólico,90.0,,M,1 - cardiopatia já estabelecida,1 - cardiopatia congenica,Adolescente (12-20a),Normal (P5-P85),Normal,50.0,76.66666666666667,OUTRO
 16.7,99.0,17.03907764513825,4.54,MEDIAL,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,90.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,MEDIAL
-14.0,95.0,15.51246537396122,2.9,,Normais,95.0,60.0,Não Calculado,Anormal,Normal,Sistólico,90.0,,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Normal,35.0,71.66666666666667,
+14.0,95.0,15.51246537396122,2.9,,Normais,95.0,60.0,Não Calculado,Anormal,Normal,Sistólico,90.0,,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Normal (P5-P85),Pré-Hipertensão,35.0,71.66666666666667,
 29.0,130.0,17.159763313609467,6.44,UR,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,90.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,40.0,73.33333333333333,UR
 28.5,126.0,17.951625094482235,10.18,BANCO CENTRAL,Normais,90.0,60.0,Não Calculado,Normal,Normal,Ausente,90.0,Desmaio/tontura,M,7 - outro,Outro,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,OUTRO
 18.0,106.0,16.019935920256316,3.88,GRUPO,Normais,,,Não Calculado,Normal,Normal,Ausente,92.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),,,,GRUPO
@@ -12290,7 +12284,7 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 ,,,9.98,GS,Normais,100.0,70.0,Não Calculado,Normal,Normal,Ausente,,Dor precordial,M,6 - suspeita de cardiopatia,6 - dor precordial,Escolar (6-11a),,,30.0,80.0,GS
 17.0,101.0,16.665032839917654,2.81,,Normais,100.0,70.0,Não Calculado,Normal,Normal,Ausente,90.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Pre-escolar (2-5a),Normal (P5-P85),HAS-1,30.0,80.0,
 ,,,11.51,MEDIAL S.,Normais,100.0,70.0,Não Calculado,Normal,Normal,Ausente,80.0,,M,2 - check-up,,Escolar (6-11a),,,30.0,80.0,OUTRO
-36.0,135.0,19.753086419753085,8.56,,Normais,105.0,75.0,Não Calculado,Anormal,Normal,Sistólico,90.0,Assintomático,M,,,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,30.0,85.0,
+36.0,135.0,19.753086419753085,8.56,,Normais,105.0,75.0,Não Calculado,Anormal,Normal,Sistólico,90.0,Assintomático,M,,,Escolar (6-11a),Excesso de Peso (P85-P95),Pré-Hipertensão,30.0,85.0,
 35.0,129.0,21.03238988041584,8.61,IDEAL,Normais,100.0,80.0,Não Calculado,Normal,Normal,Ausente,90.0,Cianose,M,5 - parecer cardiológico,5 - atividade física,Escolar (6-11a),Obesidade (>P95),HAS-1,20.0,86.66666666666667,IDEAL
 23.2,120.0,16.11111111111111,,,Normais,90.0,50.0,,Anormal,Normal,Sistólico,88.0,Dor precordial,M,5 - parecer cardiológico,,,,,40.0,63.333333333333336,
 20.0,106.0,17.799928800284796,4.48,,Normais,100.0,60.0,Não Calculado,Anormal,Normal,Sistólico,90.0,Assintomático,M,2 - check-up,,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,
@@ -12381,11 +12375,11 @@ Peso,Altura,IMC,IDADE,Convenio,PULSOS,PA SISTOLICA,PA DIASTOLICA,PPA,NORMAL X AN
 27.5,136.0,14.868079584775083,10.36,MEDIAL,Normais,90.0,60.0,Não Calculado,Anormal,Normal,Sistólico,100.0,Palpitacao,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Normal (P5-P85),Normal,30.0,70.0,MEDIAL
 ,,,,,,,,,Anormal,,,,,,,,,,,,,
 22.0,112.0,17.538265306122447,5.18,,Normais,90.0,50.0,Não Calculado,Anormal,Normal,Sistólico,86.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Excesso de Peso (P85-P95),Normal,40.0,63.333333333333336,
-35.0,124.0,22.7627471383975,8.62,AS,Normais,110.0,65.0,Não Calculado,Anormal,Normal,Ausente,80.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Obesidade (>P95),Pré-Hipertensão,45.0,80.0,AS
+35.0,124.0,22.7627471383975,8.62,AS,Normais,110.0,65.0,Não Calculado,Anormal,Normal,Ausente,80.0,Assintomático,M,5 - parecer cardiológico,5 - cirurgia,Escolar (6-11a),Obesidade (>P95),Normal,45.0,80.0,AS
 39.0,140.0,19.89795918367347,7.52,,Normais,100.0,60.0,Não Calculado,Normal,Normal,Sistólico,78.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Obesidade (>P95),Normal,40.0,73.33333333333333,
 36.9,149.0,16.620872933651636,12.53,GS,Normais,100.0,60.0,Não Calculado,Anormal,Normal,Ausente,,,M,6 - suspeita de cardiopatia,6 - dor precordial,Adolescente (12-20a),Normal (P5-P85),Normal,40.0,73.33333333333333,GS
 24.4,134.0,13.58877255513477,9.42,,Normais,100.0,60.0,Não Calculado,Normal,Normal,Ausente,80.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Escolar (6-11a),Baixo Peso (<P5),Normal,40.0,73.33333333333333,
-68.0,175.0,22.20408163265306,14.74,GS,Normais,140.0,80.0,Não Calculado,Anormal,Normal,Ausente,75.0,Assintomático,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Adolescente (12-20a),Normal (P5-P85),HAS-1,60.0,100.0,GS
+68.0,175.0,22.20408163265306,14.74,GS,Normais,140.0,80.0,Não Calculado,Anormal,Normal,Ausente,75.0,Assintomático,M,6 - suspeita de cardiopatia,6 - has/dislipidemia/obesidade,Adolescente (12-20a),Normal (P5-P85),HAS-2,60.0,100.0,GS
 28.0,125.0,17.92,6.42,GRUPO,Normais,100.0,60.0,Não Calculado,Normal,Normal,Sistólico,80.0,Assintomático,M,5 - parecer cardiológico,,Escolar (6-11a),Excesso de Peso (P85-P95),Normal,40.0,73.33333333333333,GRUPO
 12.0,,,3.24,GS,Normais,90.0,50.0,Não Calculado,Anormal,Normal,Ausente,100.0,Assintomático,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),,,40.0,63.333333333333336,GS
 21.0,107.0,18.342213293737444,4.04,UR,Normais,90.0,60.0,Não Calculado,Normal,Normal,Sistólico,96.0,,M,6 - suspeita de cardiopatia,6 - sopro,Pre-escolar (2-5a),Obesidade (>P95),Normal,30.0,70.0,UR
