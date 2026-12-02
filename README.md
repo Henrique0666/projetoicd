@@ -1,77 +1,70 @@
 # Predicting Cardiac Diseases in Children — ICD
 
-Projeto prático desenvolvido no âmbito da unidade curricular de **Introdução à Ciência de Dados (ICD)** — Mestrado em Inteligência Artificial (FCUP/FEUP, Universidade do Porto).
+Projeto prático da unidade curricular de **Introdução à Ciência de Dados (ICD)**, Mestrado em Inteligência Artificial (FCUP/FEUP, Universidade do Porto).
 
-**Data de Apresentação:** 16 de dezembro de 2026
-
----
-
-## 🎯 Objetivo
-
-O objetivo principal deste trabalho é aplicar técnicas de análise exploratória, pré-processamento orientado ao domínio clínico e métodos de *feature importance* para identificar os atributos mais preditivos de patologias cardíacas em crianças (`NORMAL X ANORMAL`), bem como treinar e comparar modelos de aprendizagem automática supervisionada.
-
-O dataset original (`UCMF(5).xls`) contém **17 873 registos clínicos** anonimizados de pacientes entre os 0 e os 19 anos, recolhidos no Real Hospital Português (Brasil).
+**Grupo G:** Gonçalo Bexiga, Henrique Oliveira · **Entrega:** 15 de dezembro de 2026 · **Apresentação:** 16 de dezembro de 2026
 
 ---
 
-## 📁 Estrutura do Repositório
+## Objetivo
 
-    projeto_icd/
+Identificar as variáveis mais importantes para distinguir crianças com patologia cardíaca (`NORMAL X ANORMAL`) e comparar modelos de classificação (árvore de decisão, SVM, redes bayesianas e outros), a partir de 17 873 registos de consultas de cardiologia pediátrica do Real Hospital Português (Recife, Brasil).
+
+## Principais resultados
+
+* Depois do pré-processamento ficam **11 974 registos de crianças dos 2 aos 20 anos** (35,6% anormais).
+* O **sopro** explica 61% da incerteza do diagnóstico (informação mútua normalizada 0,61, igual ao Paper #2); sozinho dá AUC 0,91.
+* Seguem-se a **frequência cardíaca**, a **2.ª bulha (B2)** e o **motivo da consulta**. **Sem sopro, a B2 é o sinal mais importante.**
+* A importância aparente do peso e da altura é sobretudo um **efeito da idade**; sexo, IMC e tensão arterial quase não interessam.
+* Melhor AUC (validação cruzada aninhada): **0,948** com todas as variáveis (Random Forest / Gradient Boosting; regressão logística 0,943, sem diferença detetada) e **≈ 0,72** nas crianças sem sopro. Os resultados da SVM do Paper #2 são reproduzidos (93% de acerto, sensibilidade 0,85, especificidade 0,98).
+
+## Estrutura do repositório
+
+    projetoicd/
     ├── data/
-    │   ├── raw/
-    │   │   └── UCMF(5).xls                      # Dataset original intacto
-    │   └── processed/                           # Dados limpos e transformados exportados pelo notebook
-    ├── docs/
-    │   ├── t1-V1.pdf                            # Enunciado e requisitos do relatório
-    │   ├── DataAnalysis_GoodPractices.pdf       # Guia metodológico de análise de dados
-    │   ├── imc_sandra.pdf                       # Circular Normativa da DGS (Curvas de crescimento e IMC)
-    │   ├── blood_pressure_children.pdf          # Tabelas pediátricas de tensão arterial (PAS/PAD)
-    │   ├── fluxoConsultaCardiologica.pdf        # Fluxograma médico de diagnóstico cardiológico
-    │   ├── Então vamos começar - Felipe Mourato.pdf # Guia prático de interpretação de percentis clínicos
-    │   ├── papers/                              # Artigos de referência (Paper #2: CBMS 2013, mesmo dataset)
-    │   └── aulas/                               # Slides e exercícios das aulas teóricas (Moodle)
+    │   ├── raw/UCMF(5).xls                      # dados originais (nunca alterados)
+    │   ├── processed/ucmf_cleaned.csv           # dados limpos (2-20 anos), exportados pela Secção 2
+    │   ├── processed/ucmf_menores2_cleaned.csv  # grupo < 2 anos (análise de sensibilidade)
+    │   └── cache/                               # cache da validação cruzada (não versionada)
     ├── notebooks/
-    │   └── projeto_icd_cardiopatias.ipynb       # Notebook principal (Relatório + Código executável)
-    ├── .gitignore                               # Exclusão do venv e ficheiros temporários
-    ├── requirements.txt                         # Dependências Python do projeto
-    └── README.md                                # Documentação do repositório
+    │   └── projeto_icd_cardiopatias.ipynb       # RELATÓRIO: código + explicações + resultados
+    ├── apresentacao/
+    │   ├── slides.html                          # diapositivos (fonte)
+    │   ├── gerar_figuras.py                     # gera as figuras dos diapositivos
+    │   └── figuras/
+    ├── entrega/                                 # ficheiros a submeter no Moodle
+    │   ├── projeto_icd_cardiopatias.ipynb / .html
+    │   ├── apresentacao_grupoG.pdf
+    │   └── grupoG_entrega.zip
+    ├── docs/
+    │   ├── t1-V1.pdf                            # enunciado
+    │   ├── imc_sandra.pdf, blood_pressure_children.pdf, fluxoConsultaCardiologica.pdf, ...
+    │   ├── papers/                              # Paper #2 (CBMS 2013) e artigo sobre qualidade de dados clínicos
+    │   ├── aulas/                               # slides e exercícios das aulas
+    │   └── explicacao/                          # documento interno: todas as decisões, alternativas e porquês (PDF)
+    ├── AGENTS.md
+    ├── requirements.txt
+    └── README.md
 
----
+## Como executar
 
-## ⚙️ Configuração e Execução
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+    jupyter nbconvert --to notebook --execute --inplace notebooks/projeto_icd_cardiopatias.ipynb
 
-Para reproduzir os resultados localmente (Linux/macOS):
+* A **primeira execução demora ~25 minutos** (validação cruzada aninhada das SVM); os resultados ficam em `data/cache/` e as execuções seguintes demoram ~4 minutos.
+* As figuras da apresentação geram-se depois de executar o notebook: `python apresentacao/gerar_figuras.py`.
+* Os PDFs (apresentação e documento explicativo) foram gerados a partir do HTML com o Chrome em modo *headless* (`--print-to-pdf`).
 
-1. **Clonar o repositório:**
+## Estrutura do relatório
 
-       git clone <URL_DO_TEU_REPOSITORIO>
-       cd projeto_icd
+1. **Dados em bruto** — tipos de variáveis (escala de medida), auditoria de qualidade (omissos e o seu mecanismo, erro sistemático da IDADE, valores impossíveis, categorias inconsistentes, duplicados) e lista de alterações.
+2. **Pré-processamento** — idade recalculada pelas datas, critério de inclusão (≥ 2 anos), faixas etárias do Paper #2, limpeza fisiológica (limites + regra 3×IQR por idade), IMC por percentis da DGS e tensão arterial pelo *Fourth Report*.
+3. **Descrição dos dados limpos** — distribuições por classe, confundimento pela idade, correlações, grupo excluído.
+4. **Análise** — bivariada (testes e medidas de efeito), informação mútua (univariada e mRMR), *clustering* com distância de Gower, seleção de atributos (filtro, *embedded*, *wrapper*, consenso, *odds ratios*), modelos preditivos com validação cruzada aninhada, interpretação (árvore, rede bayesiana, SHAP, limiar de decisão).
+5. **Discussão e conclusões** — comparação com o fluxograma clínico e com o Paper #2, escolha do modelo, limitações e referências.
 
-2. **Criar e ativar o ambiente virtual (`venv`):**
+## Organização do trabalho no git
 
-       python3 -m venv venv
-       source venv/bin/activate
-
-3. **Instalar as dependências:**
-
-       pip install -r requirements.txt
-
-4. **Abrir e executar o notebook:**
-   Abrir `notebooks/projeto_icd_cardiopatias.ipynb` no VS Code (selecionando o kernel `venv`) ou iniciar via terminal:
-
-       jupyter notebook notebooks/projeto_icd_cardiopatias.ipynb
-
----
-
-## 📊 Estrutura do Relatório (Notebook)
-
-O notebook está organizado sequencialmente de acordo com as diretrizes do enunciado (`docs/t1-V1.pdf`):
-
-1. **Dados em Bruto (*Raw Data*):** Classificação estatística das 21 variáveis, análise exploratória inicial (sumários, histogramas, boxplots) e levantamento de inconsistências (duplicados, valores omissos, erros `#VALUE!`, registos fisiologicamente impossíveis).
-2. **Pré-processamento (*Preprocessed Data*):** Remoção de atributos irrelevantes/omissos (`ID`, `HDA2`), tratamento de duplicados, normalização de categorias, imputação/filtragem de outliers e engenharia de atributos clínicos (faixas etárias pediátricas e percentis de IMC/tensão arterial).
-3. **Descrição Básica Pós-Limpeza:** Comparação estatística e visual das distribuições após o tratamento dos dados.
-4. **Análise e Modelação:**
-   * **Análise Bivariada e Multivariada:** Correlações, Informação Mútua (*Mutual Information*) e *Clustering* para identificação de perfis clínicos.
-   * **Feature Selection / Importance:** Ranking de atributos por métodos de Filtro, *Wrapper* e *Embedded*.
-   * **Modelos Preditivos:** Treino, validação cruzada e comparação de *Decision Trees*, *Support Vector Machines (SVM)*, *Bayesian Networks* e *Random Forest*.
-5. **Discussão e Conclusões:** Interpretação clínica das variáveis mais relevantes face ao fluxograma cardiológico e análise comparativa de desempenho.
+Cada secção foi desenvolvida num *branch* próprio (`seccao1`, `correcoes-seccao2`, `seccao3`, `seccao4-*`, `seccao5`, `revisao`, `apresentacao`, `documentacao`) e integrada no `main` com *merge* explícito.
