@@ -2,4 +2,6 @@ venv/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-.DS_Storevenv
+.DS_Store
+# cache dos resultados da validação cruzada (recalculado automaticamente)
+data/cache/
