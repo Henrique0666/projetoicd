@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Previsão de Cardiopatias em Crianças — Grupo G</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; color: #1d2433; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in 0.45in 0.7in; position: relative; page-break-after: always; overflow: hidden; background: #ffffff; }
+  .slide:last-child { page-break-after: auto; }
+  h1 { font-size: 30pt; margin: 0 0 0.12in 0; color: #14213d; letter-spacing: -0.3pt; }
+  h2 { font-size: 24pt; margin: 0 0 0.22in 0; color: #14213d; letter-spacing: -0.2pt; }
+  .kicker { font-size: 11pt; text-transform: uppercase; letter-spacing: 1.5pt; color: #c44e52; font-weight: bold; margin-bottom: 0.06in; }
+  p, li { font-size: 15pt; line-height: 1.38; }
+  ul { margin: 0.05in 0 0 0; padding-left: 0.3in; }
+  li { margin: 0.07in 0; }
+  b { color: #14213d; }
+  .rodape { position: absolute; bottom: 0.2in; left: 0.7in; right: 0.7in; font-size: 9.5pt; color: #8a92a3; display: flex; justify-content: space-between; border-top: 1px solid #e3e7ee; padding-top: 0.06in; }
+  .cols { display: flex; gap: 0.45in; align-items: flex-start; }
+  .cols > div { flex: 1; }
+  img { max-width: 100%; display: block; }
+  .destaque { background: #f3f6fb; border-left: 5px solid #4c72b0; padding: 0.12in 0.2in; font-size: 15pt; line-height: 1.38; margin-top: 0.15in; }
+  .alerta { background: #fcf3f3; border-left: 5px solid #c44e52; padding: 0.12in 0.2in; font-size: 15pt; line-height: 1.38; margin-top: 0.15in; }
+  table { border-collapse: collapse; width: 100%; font-size: 13pt; }
+  th { background: #23395d; color: #fff; text-align: left; padding: 0.06in 0.1in; font-weight: bold; }
+  td { border-bottom: 1px solid #dde2ea; padding: 0.06in 0.1in; }
+  tr:nth-child(even) td { background: #f6f8fb; }
+  .num { font-size: 40pt; font-weight: bold; color: #c44e52; line-height: 1; }
+  .numlbl { font-size: 12.5pt; color: #4a5468; margin-top: 0.05in; }
+  .kpis { display: flex; gap: 0.3in; margin: 0.2in 0 0.15in 0; }
+  .kpi { flex: 1; background: #f6f8fb; border-radius: 6pt; padding: 0.16in 0.2in; }
+  .capa { background: #14213d; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .capa h1 { color: #fff; font-size: 40pt; }
+  .capa .sub { font-size: 18pt; color: #c9d3e6; margin-bottom: 0.5in; }
+  .capa .info { font-size: 14pt; color: #c9d3e6; line-height: 1.7; }
+  .capa .barra { width: 1.2in; height: 6px; background: #c44e52; margin-bottom: 0.3in; }
+  .funil td:first-child { width: 62%; }
+  .funil td:last-child { text-align: right; font-weight: bold; }
+  .pequeno { font-size: 12pt; color: #4a5468; }
+  .rank { display: flex; flex-direction: column; gap: 0.08in; }
+  .rank div { font-size: 15pt; padding: 0.07in 0.15in; border-radius: 4pt; background: #f3f6fb; }
+  .rank div span { display: inline-block; width: 0.4in; font-weight: bold; color: #c44e52; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="slide capa">
+  <div class="barra"></div>
+  <h1>Previsão de Cardiopatias em Crianças</h1>
+  <div class="sub">Que variáveis distinguem as crianças com patologia cardíaca?</div>
+  <div class="info">Grupo G — Gonçalo Bexiga · Henrique Oliveira<br>
+  Introdução à Ciência de Dados · Mestrado em Inteligência Artificial · FCUP<br>16 de dezembro de 2026</div>
+</div>
+
+<!-- 2 -->
+<div class="slide">
+  <div class="kicker">O problema</div>
+  <h2>17 873 consultas de cardiologia pediátrica</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Real Hospital Português (Recife), 2003–2010, crianças dos 0 aos 19 anos</li>
+        <li>21 variáveis: antropometria, sinais vitais, exame cardíaco (sopro, 2.ª bulha, pulsos), sintomas e motivo da consulta</li>
+        <li>Alvo: <b>NORMAL X ANORMAL</b> (≈ 40% anormais)</li>
+        <li>Referência: <b>Paper #2</b> (Ferreira et al., CBMS 2013) — mesmo hospital, 7 199 crianças</li>
+      </ul>
+    </div>
+    <div>
+      <div class="destaque"><b>Objetivo principal:</b> ordenar as variáveis pela sua importância para o diagnóstico — <b>com e sem o sopro</b>, que é o sinal dominante.</div>
+      <div class="destaque"><b>Objetivo secundário:</b> comparar árvores de decisão, SVM, redes bayesianas e outros modelos com o mesmo protocolo de validação.</div>
+    </div>
+  </div>
+  <div class="rodape"><span>Grupo G · ICD 2026/27</span><span>2</span></div>
+</div>
+
+<!-- 3 -->
+<div class="slide">
+  <div class="kicker">1 · Dados em bruto</div>
+  <h2>Os dados escondiam erros que mudam os resultados</h2>
+  <div class="cols">
+    <div style="flex:1.1">
+      <table>
+        <tr><th>Problema</th><th>Evidência</th></tr>
+        <tr><td>Zeros = "não medido"</td><td>4 460 alturas e 2 610 pesos ≤ 0</td></tr>
+        <tr><td>Valores impossíveis</td><td>PAS 990 mmHg, FC 9 288 bpm, peso −40 kg</td></tr>
+        <tr><td>Datas em 2 formatos</td><td>texto <i>dd/mm/aa</i> + série do Excel</td></tr>
+        <tr><td>Omissos dependentes da idade (MAR)</td><td>PA falta em 95% dos bebés, &lt; 10% acima dos 10 anos</td></tr>
+        <tr><td>Categorias inconsistentes</td><td>M / Masculino / masculino; Normal / Normais</td></tr>
+        <tr><td>Duplicados e registos sem alvo</td><td>1 020 e 1 168</td></tr>
+      </table>
+    </div>
+    <div style="flex:0.9">
+      <img src="figuras/01_idade.png" style="height:4.3in; margin:auto">
+    </div>
+  </div>
+  <div class="rodape"><span>A IDADE do Excel tem um erro de fórmula: é sempre 1,0377 × a idade real → recalculada pelas datas</span><span>3</span></div>
+</div>
+
+<!-- 4 -->
+<div class="slide">
+  <div class="kicker">2 · Pré-processamento</div>
+  <h2>De 17 873 registos para 11 974 crianças dos 2 aos 20 anos</h2>
+  <div class="cols">
+    <div>
+      <table class="funil">
+        <tr><th>Passo</th><th>Restantes</th></tr>
+        <tr><td>Dados em bruto</td><td>17 873</td></tr>
+        <tr><td>− sem variável alvo</td><td>16 705</td></tr>
+        <tr><td>− duplicados (após uniformizar categorias)</td><td>16 430</td></tr>
+        <tr><td>− sem idade válida</td><td>15 655</td></tr>
+        <tr><td>− menores de 2 anos (guardados à parte)</td><td>11 974</td></tr>
+      </table>
+      <p class="pequeno" style="margin-top:0.15in">64,4% Normal · 35,6% Anormal</p>
+    </div>
+    <div>
+      <ul>
+        <li><b>Idade</b> sempre recalculada pelas datas</li>
+        <li><b>Intervalos pediátricos:</b> 4 faixas do Paper #2; IMC por percentis DGS; tensão arterial pelas tabelas do <i>Fourth Report</i> (recalculada para todos)</li>
+        <li><b>Limpeza fisiológica:</b> limites largos + regra 3×IQR <i>por idade</i> (ex.: 150 cm aos 4 anos)</li>
+        <li><b>Sem imputação</b> aqui: só dentro do <i>pipeline</i> de treino (sem <i>data leakage</i>)</li>
+        <li>&lt; 2 anos: sem IMC por percentil e PA omissa em 93% → excluídos, mas usados numa <b>análise de sensibilidade</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape"><span>Cada decisão foi comparada com as alternativas — ver documento de decisões</span><span>4</span></div>
+</div>
+
+<!-- 5 -->
+<div class="slide">
+  <div class="kicker">3 · Descrição dos dados limpos</div>
+  <h2>Cuidado: os doentes parecem mais pequenos só porque são mais novos</h2>
+  <img src="figuras/03_confundimento_idade.png" style="height:3.9in; margin:auto">
+  <div class="destaque" style="margin-top:0.12in">Comparando crianças <b>da mesma idade</b>, altura e peso não diferem (z = 0,00 e −0,08). A <b>frequência cardíaca</b> mantém-se mais alta nos doentes (z = +0,18): é um efeito próprio.</div>
+  <div class="rodape"><span>Confundimento pela idade · correlação ≠ causalidade</span><span>5</span></div>
+</div>
+
+<!-- 6 -->
+<div class="slide">
+  <div class="kicker">4.1 · Análise bivariada</div>
+  <h2>O exame cardíaco é o que separa as classes</h2>
+  <div class="cols">
+    <div style="flex:1.25"><img src="figuras/02_exame_fisico.png" style="height:5.2in"></div>
+    <div style="flex:0.75">
+      <ul>
+        <li><b>Sopro:</b> V de Cramér = 0,85</li>
+        <li><b>B2</b> e <b>pulsos</b> alterados: raros (3% e 0,5%) mas quase sempre patológicos</li>
+        <li>Sexo, IMC e tensão arterial: associação desprezável</li>
+        <li class="pequeno">Mann–Whitney, χ² (com Bonferroni), V de Cramér, ponto-bisserial; ordenado pelo <b>efeito</b>, não pelo valor-p (n ≈ 12 000)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape"><span>Categorias raras não foram agrupadas: são as mais informativas</span><span>6</span></div>
+</div>
+
+<!-- 7 -->
+<div class="slide">
+  <div class="kicker">4.2 · Informação mútua</div>
+  <h2>O sopro explica 61% da incerteza do diagnóstico — igual ao Paper #2</h2>
+  <img src="figuras/04_informacao_mutua.png" style="height:4.4in; margin:auto">
+  <div class="destaque" style="margin-top:0.1in"><b>Sem sopro</b>, a <b>2.ª bulha (B2)</b> passa a ser a variável mais informativa, seguida do motivo da consulta e da FC.</div>
+  <div class="rodape"><span>MI normalizada por H(alvo); numéricas em decis; omissos como categoria; muito acima da MI ao acaso (≤ 0,001)</span><span>7</span></div>
+</div>
+
+<!-- 8 -->
+<div class="slide">
+  <div class="kicker">4.2 · Clustering (sem usar o alvo)</div>
+  <h2>Os grupos naturais redescobrem o sopro — e nada mais</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Dados mistos e com omissos → <b>distância de Gower</b> (ignora pares omissos, sem imputar)</li>
+        <li>Comparados: hierárquico (<i>average</i>, <i>complete</i>), <b>k-medoides</b>, k-means e Ward sobre FAMD</li>
+        <li>Hopkins 0,95, mas silhuetas ≈ 0,27: grupos <b>sobrepostos</b></li>
+        <li><i>Average linkage</i> degenerado (1 cluster com 99%)</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>k-medoides Gower, k = 4</th><th>% crianças</th><th>% anormais</th></tr>
+        <tr><td><b>Sopro sistólico + suspeita</b></td><td>19%</td><td><b>89%</b></td></tr>
+        <tr><td>Parecer pré-cirúrgico, pequenos</td><td>30%</td><td>25%</td></tr>
+        <tr><td>Check-up/parecer, mais velhos</td><td>33%</td><td>23%</td></tr>
+        <tr><td>Queixas (dor precordial…)</td><td>19%</td><td>21%</td></tr>
+      </table>
+      <div class="alerta">Sem sopro e sem motivo: os clusters separam <b>rapazes de raparigas</b> — ARI com o diagnóstico = 0,00.</div>
+    </div>
+  </div>
+  <div class="rodape"><span>Referência: o sopro sozinho tem ARI 0,72 com o diagnóstico; nenhum clustering chega perto</span><span>8</span></div>
+</div>
+
+<!-- 9 -->
+<div class="slide">
+  <div class="kicker">4.3 · Seleção e importância de atributos</div>
+  <h2 style="margin-bottom:0.12in">Seis métodos, o mesmo topo</h2>
+  <div class="cols">
+    <div>
+      <p class="pequeno">Filtro (MI, efeito bivariado) · Embedded (Lasso, RF Gini, RF permutação) · Wrapper (<i>forward</i>) → posição média</p>
+      <div class="rank">
+        <div><span>1</span><b>Sopro</b> — 1.º em todos os métodos</div>
+        <div><span>2</span><b>Frequência cardíaca</b></div>
+        <div><span>3</span><b>2.ª bulha (B2)</b> — 1.ª sem sopro</div>
+        <div><span>4</span><b>Motivo da consulta</b></div>
+        <div><span>…</span>idade, altura, peso (redundantes entre si)</div>
+        <div><span>—</span>sexo, IMC, tensão arterial: sem importância</div>
+      </div>
+    </div>
+    <div>
+      <ul>
+        <li><b>Wrapper:</b> 4 variáveis (sopro, FC, motivo, B2) dão AUC 0,942; todas dão 0,943</li>
+        <li><b>Gini vs. permutação:</b> o Gini sobrevaloriza variáveis contínuas e com muitas categorias</li>
+        <li><b>Odds ratios:</b> sopro sistólico 231 (paper ≈ 320); B2 hiperfonética 96</li>
+        <li><b>Com os bebés incluídos</b>, o ranking quase não muda (Spearman 0,95)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape"><span>Variável robusta = bem colocada em todos os métodos, não só num</span><span>9</span></div>
+</div>
+
+<!-- 10 -->
+<div class="slide">
+  <div class="kicker">4.4 · Modelos preditivos — protocolo</div>
+  <h2>Uma comparação justa: validação cruzada aninhada</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>8 modelos:</b> árvore de decisão, SVM (RBF), redes bayesianas (Naive Bayes e <b>TAN</b>), regressão logística, Random Forest, Gradient Boosting + 2 <i>baselines</i></li>
+        <li><b>10 partições externas</b> para avaliar; afinação dos hiperparâmetros em 3 partições internas <b>só do treino</b></li>
+        <li>Métricas sobre as previsões <b>agregadas</b> fora da partição (<i>"apples to apples"</i>)</li>
+        <li>Teste <i>t</i> com a correção de <b>Nadeau &amp; Bengio</b></li>
+      </ul>
+    </div>
+    <div>
+      <div class="destaque"><b>Limiar de Bayes:</b> classificar como Anormal se P(Anormal | x) &gt; prevalência do treino ⇔ um falso negativo custa ≈ 1,8× um falso positivo (≈ 11× sem sopro).</div>
+      <div class="destaque"><b>Três cenários:</b> (1) todas as crianças; (2) só crianças <b>sem sopro</b>; (3) todas sem a variável sopro — o desenho do Paper #2.</div>
+    </div>
+  </div>
+  <div class="rodape"><span>Rede bayesiana: TAN escolhida após comparar NB, TAN e Hill Climbing (BIC/BDeu); prior BDeu</span><span>10</span></div>
+</div>
+
+<!-- 11 -->
+<div class="slide">
+  <div class="kicker">4.4 · Resultados</div>
+  <h2>Com sopro tudo funciona; sem sopro é difícil</h2>
+  <img src="figuras/05_auc_modelos.png" style="height:3.55in; margin:auto">
+  <table style="margin-top:0.12in; font-size:12pt">
+    <tr><th>Comparação com o Paper #2 (limiar 0,5)</th><th>Exatidão</th><th>Sensibilidade</th><th>Especificidade</th></tr>
+    <tr><td>Paper #2 — SVM, com sopro</td><td>93,2%</td><td>0,85</td><td>0,98</td></tr>
+    <tr><td><b>Nossa SVM, com sopro</b></td><td><b>92,9%</b></td><td><b>0,85</b></td><td><b>0,98</b></td></tr>
+    <tr><td>Paper #2 — SVM, sem a variável sopro / <b>nossa Random Forest</b></td><td>73,1% / <b>74,8%</b></td><td>0,37 / <b>0,44</b></td><td>0,92 / <b>0,92</b></td></tr>
+  </table>
+  <div class="rodape"><span>A vermelho: modelos pedidos no enunciado · RF ≈ GB ≈ regressão logística (diferenças não significativas)</span><span>11</span></div>
+</div>
+
+<!-- 12 -->
+<div class="slide">
+  <div class="kicker">4.5 · Interpretação</div>
+  <h2>O modelo pensa como o cardiologista: sopro → B2 → FC</h2>
+  <img src="figuras/07_arvore.png" style="height:4.0in; margin:auto">
+  <div class="cols" style="margin-top:0.1in">
+    <div class="destaque" style="flex:1"><b>Rede bayesiana</b> (Hill Climbing, BIC): manta de Markov do diagnóstico = <b>sopro, B2, pulsos, FC</b> (+ faixa etária, co-pai da FC). Sem sopro: <b>B2 e motivo</b>.</div>
+    <div class="destaque" style="flex:1"><b>SHAP:</b> sem sopro, a FC lidera em média — mas uma <b>B2 alterada</b> tem o maior efeito individual (+2,5 a +3,5 log-odds).</div>
+  </div>
+  <div class="rodape"><span>Árvore ilustrativa com 3 níveis; a árvore afinada tem profundidade 8</span><span>12</span></div>
+</div>
+
+<!-- 13 -->
+<div class="slide">
+  <div class="kicker">5 · Discussão</div>
+  <h2>Os dados confirmam o fluxograma clínico</h2>
+  <div class="cols">
+    <div>
+      <p>O fluxograma de diagnóstico pergunta, por ordem: <b>sintoma predominante</b> (cianose, ICC, apenas sopro) → <b>sopros</b> → <b>precórdio e B2</b> (única, hiperfonética, desdobrada) → ECG e raio-X → <b>pulsos</b>.</p>
+      <ul>
+        <li>As 3 variáveis do exame que lideram o nosso ranking são exatamente <b>sopro, B2 e pulsos</b></li>
+        <li>A <b>FC</b> é o contributo dos dados (marcador de ICC)</li>
+        <li>ECG e raio-X <b>não existem</b> nos dados → explica o teto de AUC ≈ 0,72 sem sopro</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kpis" style="flex-direction:column; gap:0.15in">
+        <div class="kpi"><div class="num">0,61</div><div class="numlbl">MI do sopro — igual ao Paper #2</div></div>
+        <div class="kpi"><div class="num">0,948</div><div class="numlbl">melhor AUC com todas as variáveis (regra do sopro: 0,910)</div></div>
+        <div class="kpi"><div class="num">0,72</div><div class="numlbl">melhor AUC nas crianças sem sopro — estratificação de risco</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span>docs/fluxoConsultaCardiologica.pdf</span><span>13</span></div>
+</div>
+
+<!-- 14 -->
+<div class="slide">
+  <div class="kicker">5 · Conclusões</div>
+  <h2>O que levamos deste trabalho</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>O diagnóstico depende sobretudo do <b>exame cardíaco</b>: <b>sopro ≫ B2, FC, motivo &gt; pulsos</b></li>
+        <li><b>Sem sopro</b>, a B2 e a FC são os sinais a valorizar</li>
+        <li>Peso e altura: importância aparente explicada pela <b>idade</b></li>
+        <li>Sexo, IMC e tensão arterial: <b>sem importância</b></li>
+        <li>Recomendação: <b>regressão logística ou árvore</b> (interpretáveis, a 0,005 de AUC do melhor)</li>
+      </ul>
+    </div>
+    <div>
+      <div class="alerta"><b>Limitações:</b> um só hospital e dados retrospetivos; sem identificador do doente (consultas repetidas?); sem ECG/raio-X; <i>MOTIVO2 = sopro</i> transporta informação do sopro; resultados válidos para ≥ 2 anos; associação ≠ causalidade.</div>
+      <div class="destaque"><b>Próximos passos:</b> juntar ECG/ecocardiograma; distinguir tipos de cardiopatia; validar noutro hospital; modelo específico para lactentes.</div>
+    </div>
+  </div>
+  <div class="rodape"><span>Grupo G · Gonçalo Bexiga · Henrique Oliveira</span><span>14</span></div>
+</div>
+
+<!-- 15 -->
+<div class="slide capa">
+  <div class="barra"></div>
+  <h1>Obrigado</h1>
+  <div class="sub">Perguntas?</div>
+  <div class="info">Relatório completo e reprodutível: <b style="color:#fff">projeto_icd_cardiopatias.ipynb</b> (código, explicações e resultados)<br>
+  Validação cruzada aninhada · SHAP · redes bayesianas · clustering com distância de Gower</div>
+</div>
+
+</body>
+</html>
