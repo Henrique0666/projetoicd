@@ -101,7 +101,7 @@
 <!-- 4 -->
 <div class="slide">
   <div class="kicker">2 · Pré-processamento</div>
-  <h2>De 17 873 registos para 11 974 crianças dos 2 aos 20 anos</h2>
+  <h2>De 17 873 registos para 9 231 crianças dos 2 aos 20 anos</h2>
   <div class="cols">
     <div>
       <table class="funil">
@@ -111,16 +111,17 @@
         <tr><td>− duplicados (após uniformizar categorias)</td><td>16 430</td></tr>
         <tr><td>− sem idade válida</td><td>15 655</td></tr>
         <tr><td>− menores de 2 anos (guardados à parte)</td><td>11 974</td></tr>
+        <tr><td>− sem peso ou altura válidos</td><td>9 231</td></tr>
       </table>
-      <p class="pequeno" style="margin-top:0.15in">64,4% Normal · 35,6% Anormal</p>
+      <p class="pequeno" style="margin-top:0.15in">64,9% Normal · 35,1% Anormal · removido o <i>MOTIVO2</i> (sub-motivo do MOTIVO1)</p>
     </div>
     <div>
       <ul>
         <li><b>Idade</b> sempre recalculada pelas datas</li>
         <li><b>Intervalos pediátricos:</b> 4 faixas do Paper #2; IMC por percentis DGS; tensão arterial pelas tabelas do <i>Fourth Report</i> (recalculada para todos)</li>
         <li><b>Limpeza fisiológica:</b> limites largos + regra 3×IQR <i>por idade</i> (ex.: 150 cm aos 4 anos)</li>
-        <li><b>Sem imputação</b> aqui: só dentro do <i>pipeline</i> de treino (sem <i>data leakage</i>)</li>
-        <li>&lt; 2 anos: sem IMC por percentil e PA omissa em 93% → excluídos, mas usados numa <b>análise de sensibilidade</b></li>
+        <li><b>Sem imputação</b> aqui; nos modelos, só a regressão logística e a SVM imputam (mediana da faixa etária, dentro do <i>pipeline</i> de treino)</li>
+        <li>&lt; 2 anos: sem IMC por percentil e PA omissa em 95% → excluídos, mas usados numa <b>análise de sensibilidade</b></li>
       </ul>
     </div>
   </div>
@@ -132,7 +133,7 @@
   <div class="kicker">3 · Descrição dos dados limpos</div>
   <h2>Cuidado: os doentes parecem mais pequenos só porque são mais novos</h2>
   <img src="figuras/03_confundimento_idade.png" style="height:3.9in; margin:auto">
-  <div class="destaque" style="margin-top:0.12in">Comparando crianças <b>da mesma idade</b>, altura e peso não diferem (z = 0,00 e −0,08). A <b>frequência cardíaca</b> mantém-se mais alta nos doentes (z = +0,18): é um efeito próprio.</div>
+  <div class="destaque" style="margin-top:0.12in">Comparando crianças <b>da mesma idade</b>, altura e peso não diferem (z = 0,00 e −0,09). A <b>frequência cardíaca</b> mantém-se mais alta nos doentes (z = +0,18): é um efeito próprio.</div>
   <div class="rodape"><span>Confundimento pela idade · correlação ≠ causalidade</span><span>5</span></div>
 </div>
 
@@ -145,9 +146,9 @@
     <div style="flex:0.75">
       <ul>
         <li><b>Sopro:</b> V de Cramér = 0,85</li>
-        <li><b>B2</b> e <b>pulsos</b> alterados: raros (3% e 0,5%) mas quase sempre patológicos</li>
+        <li><b>B2</b> e <b>pulsos</b> alterados: raros (2,6% e 0,4%) mas quase sempre patológicos</li>
         <li>Sexo, IMC e tensão arterial: associação desprezável</li>
-        <li class="pequeno">Mann–Whitney, χ² (com Bonferroni), V de Cramér, ponto-bisserial; ordenado pelo <b>efeito</b>, não pelo valor-p (n ≈ 12 000)</li>
+        <li class="pequeno">Mann–Whitney, χ² (com Bonferroni), V de Cramér, ponto-bisserial; ordenado pelo <b>efeito</b>, não pelo valor-p (n ≈ 9 000)</li>
       </ul>
     </div>
   </div>
@@ -157,7 +158,7 @@
 <!-- 7 -->
 <div class="slide">
   <div class="kicker">4.2 · Informação mútua</div>
-  <h2>O sopro explica 61% da incerteza do diagnóstico — igual ao Paper #2</h2>
+  <h2>O sopro explica 62% da incerteza do diagnóstico — como no Paper #2 (61%)</h2>
   <img src="figuras/04_informacao_mutua.png" style="height:4.4in; margin:auto">
   <div class="destaque" style="margin-top:0.1in"><b>Sem sopro</b>, a <b>2.ª bulha (B2)</b> passa a ser a variável mais informativa, seguida do motivo da consulta e da FC.</div>
   <div class="rodape"><span>MI normalizada por H(alvo); numéricas em decis; omissos como categoria; muito acima da MI ao acaso (≤ 0,001)</span><span>7</span></div>
@@ -172,22 +173,22 @@
       <ul>
         <li>Dados mistos e com omissos → <b>distância de Gower</b> (ignora pares omissos, sem imputar)</li>
         <li>Comparados: hierárquico (<i>average</i>, <i>complete</i>), <b>k-medoides</b>, k-means e Ward sobre FAMD</li>
-        <li>Hopkins 0,95, mas silhuetas ≈ 0,27: grupos <b>sobrepostos</b>; o cluster "sopro" reaparece em todas as amostras (86–89% anormais)</li>
-        <li><i>Average linkage</i> degenerado (1 cluster com 99%)</li>
+        <li>Hopkins 0,99, mas silhuetas ≤ 0,38: grupos <b>sobrepostos</b>; partição estável entre amostras (ARI 0,95)</li>
+        <li><i>Average linkage</i> degenerado (1 cluster com ≥ 98%)</li>
       </ul>
     </div>
     <div>
       <table>
         <tr><th>k-medoides Gower, k = 4</th><th>% crianças</th><th>% anormais</th></tr>
-        <tr><td><b>Sopro sistólico + suspeita</b></td><td>19%</td><td><b>89%</b></td></tr>
-        <tr><td>Parecer pré-cirúrgico, pequenos</td><td>30%</td><td>25%</td></tr>
-        <tr><td>Check-up/parecer, mais velhos</td><td>33%</td><td>23%</td></tr>
-        <tr><td>Queixas (dor precordial…)</td><td>19%</td><td>21%</td></tr>
+        <tr><td><b>Sopro, raparigas</b></td><td>11%</td><td><b>97%</b></td></tr>
+        <tr><td><b>Sopro, rapazes</b></td><td>19%</td><td><b>95%</b></td></tr>
+        <tr><td>Sem sopro, raparigas</td><td>30%</td><td>11%</td></tr>
+        <tr><td>Sem sopro, rapazes</td><td>40%</td><td>8%</td></tr>
       </table>
-      <div class="alerta">Sem sopro e sem motivo: os clusters separam <b>rapazes de raparigas</b> — ARI com o diagnóstico = 0,00.</div>
+      <div class="alerta">O <b>sexo</b> entra só pelo peso que tem na distância de Gower: não tem relação com o diagnóstico. Sem o sopro, os clusters separam rapazes de raparigas — ARI com o diagnóstico = 0,00.</div>
     </div>
   </div>
-  <div class="rodape"><span>Referência: o sopro sozinho tem ARI 0,72 com o diagnóstico; nenhum clustering chega perto</span><span>8</span></div>
+  <div class="rodape"><span>Referência: o sopro sozinho tem ARI 0,74 com o diagnóstico; nenhum clustering chega perto</span><span>8</span></div>
 </div>
 
 <!-- 9 -->
@@ -199,20 +200,20 @@
       <p class="pequeno">Filtro (MI, efeito bivariado) · Embedded (Lasso, RF Gini, RF permutação) · Wrapper (<i>forward</i>) → posição média</p>
       <div class="rank">
         <div><span>1</span><b>Sopro</b> — 1.º em todos os métodos</div>
-        <div><span>2</span><b>Frequência cardíaca</b></div>
-        <div><span>3</span><b>2.ª bulha (B2)</b> — 1.ª sem sopro</div>
-        <div><span>4</span><b>Motivo da consulta</b></div>
+        <div><span>2</span><b>Motivo da consulta</b></div>
+        <div><span>3</span><b>Frequência cardíaca</b></div>
+        <div><span>4</span><b>2.ª bulha (B2)</b> — 1.ª sem sopro</div>
         <div><span>…</span>idade, altura, peso (redundantes entre si)</div>
         <div><span>—</span>sexo, IMC, tensão arterial: sem importância</div>
       </div>
     </div>
     <div>
       <ul>
-        <li><b>Wrapper:</b> 4 variáveis (sopro, FC, motivo, B2) dão AUC 0,942; todas dão 0,943</li>
+        <li><b>Wrapper:</b> 4 variáveis (sopro, FC, motivo, B2) dão AUC 0,940; todas dão 0,940</li>
         <li><b>Gini vs. permutação:</b> o Gini sobrevaloriza variáveis contínuas e com muitas categorias</li>
-        <li><b>Odds ratios:</b> sopro sistólico 231 (paper ≈ 320); B2 hiperfonética 96</li>
-        <li><b>mRMR:</b> depois do sopro, só B2 e motivo trazem informação não redundante (sem sopro: B2 e FC)</li>
-        <li><b>Com os bebés incluídos</b>, o ranking quase não muda (Spearman 0,95)</li>
+        <li><b>Odds ratios:</b> sopro sistólico 273 (paper ≈ 320); B2 hiperfonética 103</li>
+        <li><b>mRMR:</b> depois do sopro, só B2, motivo e FC trazem informação não redundante (sem sopro: B2 e motivo)</li>
+        <li><b>Com os bebés incluídos</b>, o ranking quase não muda (Spearman 0,92)</li>
       </ul>
     </div>
   </div>
@@ -229,6 +230,7 @@
         <li><b>7 modelos:</b> árvore de decisão, SVM (RBF), redes bayesianas (Naive Bayes e <b>TAN</b>), regressão logística, Random Forest, Gradient Boosting — e 2 <i>baselines</i></li>
         <li><b>10 partições externas</b> para avaliar; afinação dos hiperparâmetros em 3 partições internas <b>só do treino</b></li>
         <li>Métricas sobre as previsões <b>agregadas</b> fora da partição (<i>"apples to apples"</i>)</li>
+        <li><b>Omissos:</b> árvores, <i>ensembles</i> e redes bayesianas usam-nos sem imputação</li>
         <li>Teste <i>t</i> com a correção de <b>Nadeau &amp; Bengio</b> e ajuste de <b>Holm</b> (comparações múltiplas)</li>
       </ul>
     </div>
@@ -237,7 +239,7 @@
       <div class="destaque"><b>Três cenários:</b> (1) todas as crianças; (2) só crianças <b>sem sopro</b>; (3) todas sem a variável sopro — o desenho do Paper #2.</div>
     </div>
   </div>
-  <div class="rodape"><span>Rede bayesiana: NB e TAN avaliados; Hill Climbing (BIC) pior nos 3 cenários → só descritivo; prior BDeu</span><span>10</span></div>
+  <div class="rodape"><span>Rede bayesiana: NB e TAN avaliados; Hill Climbing (BIC) nunca é o melhor → só descritivo; prior BDeu</span><span>10</span></div>
 </div>
 
 <!-- 11 -->
@@ -248,10 +250,10 @@
   <table style="margin-top:0.12in; font-size:12pt">
     <tr><th>Comparação com o Paper #2 (limiar 0,5)</th><th>Exatidão</th><th>Sensibilidade</th><th>Especificidade</th></tr>
     <tr><td>Paper #2 — SVM, com sopro</td><td>93,2%</td><td>0,85</td><td>0,98</td></tr>
-    <tr><td><b>Nossa SVM, com sopro</b></td><td><b>92,9%</b></td><td><b>0,85</b></td><td><b>0,98</b></td></tr>
-    <tr><td>Paper #2 — SVM, sem a variável sopro / <b>nossa Random Forest</b></td><td>73,1% / <b>74,8%</b></td><td>0,37 / <b>0,44</b></td><td>0,92 / <b>0,92</b></td></tr>
+    <tr><td><b>Nossa SVM, com sopro</b></td><td><b>93,2%</b></td><td><b>0,84</b></td><td><b>0,98</b></td></tr>
+    <tr><td>Paper #2 — SVM, sem a variável sopro / <b>nossa SVM</b></td><td>73,1% / <b>72,9%</b></td><td>0,37 / <b>0,43</b></td><td>0,92 / <b>0,89</b></td></tr>
   </table>
-  <div class="rodape"><span>A vermelho: modelos pedidos no enunciado · RF, GB e regressão logística sem diferença detetada (Holm)</span><span>11</span></div>
+  <div class="rodape"><span>A vermelho: modelos pedidos no enunciado · RF e GB sem diferença detetada; regressão logística a 0,006 (Holm)</span><span>11</span></div>
 </div>
 
 <!-- 12 -->
@@ -260,8 +262,8 @@
   <h2>O modelo pensa como o cardiologista: sopro → B2 → FC</h2>
   <img src="figuras/07_arvore.png" style="height:3.75in; margin:auto">
   <div class="cols" style="margin-top:0.1in">
-    <div class="destaque" style="flex:1"><b>Rede bayesiana</b> (Hill Climbing, BIC): manta de Markov do diagnóstico = <b>sopro, B2, pulsos, FC</b> (+ faixa etária, co-pai da FC). Sem sopro: <b>B2 e motivo</b>.</div>
-    <div class="destaque" style="flex:1"><b>SHAP:</b> sem sopro, a FC lidera em média — mas uma <b>B2 alterada</b> tem o maior efeito individual (+2,5 a +3,5 log-odds).</div>
+    <div class="destaque" style="flex:1"><b>Rede bayesiana</b> (Hill Climbing, BIC): manta de Markov estável em 20 amostras <i>bootstrap</i>: <b>sopro, B2, motivo, HDA</b> (≥ 90%), FC 65%. Sem sopro: <b>B2</b> (100%) e motivo (65%).</div>
+    <div class="destaque" style="flex:1"><b>SHAP:</b> sem sopro, o motivo e a FC lideram em média — mas uma <b>B2 alterada</b> tem o maior efeito individual (+1,6 a +3,9 log-odds).</div>
   </div>
   <div class="rodape"><span>Árvore ilustrativa com 3 níveis; a árvore afinada tem profundidade 8</span><span>12</span></div>
 </div>
@@ -275,16 +277,16 @@
       <p>O fluxograma de diagnóstico pergunta, por ordem: <b>sintoma predominante</b> (cianose, ICC, apenas sopro) → <b>sopros</b> → <b>precórdio e B2</b> (única, hiperfonética, desdobrada) → ECG e raio-X → <b>pulsos</b>.</p>
       <ul>
         <li>As variáveis do exame cardíaco que lideram o ranking — <b>sopro e B2</b> — são as primeiras perguntas do fluxograma; a árvore aprendida segue a mesma ordem</li>
-        <li><b>Pulsos</b>: raros, só contam sem sopro (OR 3,7)</li>
+        <li><b>Pulsos</b>: raros, só contam sem sopro (OR 4,5)</li>
         <li>A <b>FC</b> é o contributo dos dados (marcador de ICC)</li>
-        <li>ECG e raio-X <b>não existem</b> nos dados → explica o teto de AUC ≈ 0,72 sem sopro</li>
+        <li>ECG e raio-X <b>não existem</b> nos dados → explica o teto de AUC ≈ 0,71 sem sopro</li>
       </ul>
     </div>
     <div>
       <div class="kpis" style="flex-direction:column; gap:0.15in">
-        <div class="kpi"><div class="num">0,61</div><div class="numlbl">MI do sopro — igual ao Paper #2</div></div>
-        <div class="kpi"><div class="num">0,948</div><div class="numlbl">melhor AUC com todas as variáveis (regra do sopro: 0,910)</div></div>
-        <div class="kpi"><div class="num">0,72</div><div class="numlbl">melhor AUC nas crianças sem sopro — estratificação de risco</div></div>
+        <div class="kpi"><div class="num">0,62</div><div class="numlbl">MI do sopro — 0,61 no Paper #2</div></div>
+        <div class="kpi"><div class="num">0,948</div><div class="numlbl">melhor AUC com todas as variáveis (regra do sopro: 0,912)</div></div>
+        <div class="kpi"><div class="num">0,71</div><div class="numlbl">melhor AUC nas crianças sem sopro — estratificação de risco</div></div>
       </div>
     </div>
   </div>
@@ -298,15 +300,15 @@
   <div class="cols">
     <div>
       <ul>
-        <li>O diagnóstico depende sobretudo do <b>exame cardíaco</b> e da <b>FC</b>: <b>sopro ≫ FC, B2, motivo</b></li>
+        <li>O diagnóstico depende sobretudo do <b>exame cardíaco</b> e da <b>FC</b>: <b>sopro ≫ motivo, FC, B2</b></li>
         <li><b>Sem sopro</b>, a B2 e a FC são os sinais a valorizar</li>
         <li>Peso e altura: importância aparente explicada pela <b>idade</b></li>
         <li>Sexo, IMC e tensão arterial: <b>sem importância</b></li>
-        <li>Recomendação: <b>regressão logística</b> (interpretável, a 0,005 de AUC do melhor, sem diferença detetada); árvore para explicar</li>
+        <li>Recomendação: <b>regressão logística</b> (interpretável, a 0,006 de AUC do melhor — diferença clinicamente desprezável); árvore para explicar</li>
       </ul>
     </div>
     <div>
-      <div class="alerta"><b>Limitações:</b> um só hospital e dados retrospetivos; sem identificador do doente (consultas repetidas?); sem ECG/raio-X; <i>MOTIVO2 = sopro</i> transporta informação do sopro; resultados válidos para ≥ 2 anos; associação ≠ causalidade.</div>
+      <div class="alerta"><b>Limitações:</b> um só hospital e dados retrospetivos; sem identificador do doente (consultas repetidas?); sem ECG/raio-X; 23% dos registos removidos por falta de peso/altura; resultados válidos para ≥ 2 anos; associação ≠ causalidade.</div>
       <div class="destaque"><b>Próximos passos:</b> juntar ECG/ecocardiograma; distinguir tipos de cardiopatia; validar noutro hospital; modelo específico para lactentes.</div>
     </div>
   </div>

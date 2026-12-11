@@ -6,6 +6,7 @@ import warnings
 from pathlib import Path
 
 import joblib
+import os
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
@@ -26,7 +27,7 @@ plt.rcParams.update({"figure.dpi": 150, "savefig.bbox": "tight", "axes.titleweig
 df = pd.read_csv(RAIZ / "data/processed/ucmf_cleaned.csv")
 y = df[ALVO].eq("Anormal")
 NUM = ["IDADE", "Peso", "Altura", "IMC", "FC", "PA SISTOLICA", "PA DIASTOLICA", "PRESSAO_PULSO"]
-CAT = ["SEXO", "SOPRO", "B2", "PULSOS", "HDA 1", "MOTIVO1", "MOTIVO2", "FAIXA_ETARIA", "IMC_CAT", "PPA_CAT"]
+CAT = ["SEXO", "SOPRO", "B2", "PULSOS", "HDA 1", "MOTIVO1", "FAIXA_ETARIA", "IMC_CAT", "PPA_CAT"]
 
 # 1. Erro sistemático da IDADE (dados em bruto)
 raw = pd.read_excel(RAIZ / "data/raw/UCMF(5).xls")
@@ -102,11 +103,16 @@ fig.tight_layout()
 fig.savefig(OUT / "04_informacao_mutua.png"); plt.close(fig)
 
 # 5. Resultados da validação cruzada aninhada (cache do notebook)
+# A cache pode ter resultados de versões anteriores dos dados: usamos só os que têm o tamanho dos dados atuais
+# e, havendo vários, o mais recente.
 res = {}
-for f in glob.glob(str(RAIZ / "data/cache/joblib/*/validacao_cruzada_aninhada/*/output.pkl")):
+n_sem_sopro = int(df["SOPRO"].eq("Ausente").sum())
+for f in sorted(glob.glob(str(RAIZ / "data/cache/joblib/*/validacao_cruzada_aninhada/*/output.pkl")), key=os.path.getmtime):
     r = joblib.load(f)
-    chave = ("todos" if "Baseline: regra do sopro" in r["oof"] else "sem_var") if len(r["y"]) == len(df) else "sem_sopro"
-    res[chave] = r
+    if len(r["y"]) == len(df):
+        res["todos" if "Baseline: regra do sopro" in r["oof"] else "sem_var"] = r
+    elif len(r["y"]) == n_sem_sopro:
+        res["sem_sopro"] = r
 MODELOS = ["Regressão logística", "Árvore de decisão", "SVM (RBF)", "Rede bayesiana (Naive Bayes)",
            "Rede bayesiana (TAN)", "Random Forest", "Gradient Boosting"]
 auc = pd.DataFrame({k: {m: roc_auc_score(r["y"], r["oof"][m]) for m in MODELOS} for k, r in res.items()})
@@ -119,8 +125,9 @@ for ax, k, tit, lim in [(axes[0], "todos", "Todas as crianças (com sopro)", (0.
     for i, v in enumerate(s.values):
         ax.text(v + (lim[1] - lim[0]) * 0.01, i, f"{v:.3f}", va="center", fontsize=11)
     if k == "todos":
-        ax.axvline(roc_auc_score(res[k]["y"], res[k]["oof"]["Baseline: regra do sopro"]), color="black", ls="--", lw=1.2)
-        ax.text(0.9115, 6.95, "regra do sopro (AUC 0,910)", fontsize=10)
+        auc_regra = roc_auc_score(res[k]["y"], res[k]["oof"]["Baseline: regra do sopro"])
+        ax.axvline(auc_regra, color="black", ls="--", lw=1.2)
+        ax.text(auc_regra + 0.0015, 6.95, f"regra do sopro (AUC {auc_regra:.3f})".replace(".", ","), fontsize=10)
         ax.set_ylim(7.3, -0.6)
     ax.set_xlim(*lim); ax.set_title(tit); ax.set_xlabel("AUC-ROC (validação cruzada aninhada 10×3)")
 fig.tight_layout()
@@ -141,7 +148,7 @@ fig.savefig(OUT / "06_roc.png"); plt.close(fig)
 # 6. Árvore de decisão simplificada (3 níveis) para o diapositivo
 X = pd.DataFrame({"tem sopro": df["SOPRO"].ne("Ausente").astype(int),
                   "B2 alterada": df["B2"].fillna("Normal").ne("Normal").astype(int),
-                  "FC (bpm)": df["FC"].fillna(df["FC"].median()),
+                  "FC (bpm)": df["FC"],   # omissos tratados pela própria árvore
                   "IDADE (anos)": df["IDADE"],
                   "pulsos alterados": df["PULSOS"].fillna("Normais").ne("Normais").astype(int)})
 arv = DecisionTreeClassifier(max_depth=3, min_samples_leaf=50, random_state=42).fit(X, y)
