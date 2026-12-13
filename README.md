@@ -12,7 +12,7 @@ Identificar as variáveis mais importantes para distinguir crianças com patolog
 
 ## Principais resultados
 
-* Depois do pré-processamento ficam **9 231 registos de crianças dos 2 aos 20 anos** (35,1% anormais). Seguindo as indicações da docente, o `MOTIVO2` e os registos sem peso ou altura foram removidos, os modelos que toleram omissos (árvores, *ensembles*, redes bayesianas) usam-nos sem imputação e as métricas são calculadas sobre as previsões agregadas.
+* Depois do pré-processamento ficam **9 231 registos de crianças dos 2 aos 19 anos** (35,1% anormais). Seguindo as indicações da docente, o `MOTIVO2` e os registos sem peso ou altura foram removidos, os modelos que toleram omissos (árvores, *ensembles*, redes bayesianas) usam-nos sem imputação e as métricas são calculadas sobre as previsões agregadas.
 * O **sopro** explica 62% da incerteza do diagnóstico (informação mútua normalizada 0,62; 0,61 no Paper #2); sozinho dá AUC 0,91.
 * Seguem-se o **motivo da consulta**, a **frequência cardíaca** e a **2.ª bulha (B2)**. **Sem sopro, a B2 é o sinal mais importante.**
 * A importância aparente do peso e da altura é sobretudo um **efeito da idade**; sexo, IMC e tensão arterial quase não interessam.
@@ -23,7 +23,7 @@ Identificar as variáveis mais importantes para distinguir crianças com patolog
     projetoicd/
     ├── data/
     │   ├── raw/UCMF(5).xls                      # dados originais (nunca alterados)
-    │   ├── processed/ucmf_cleaned.csv           # dados limpos (9 231 crianças, 2-20 anos), exportados pela Secção 2
+    │   ├── processed/ucmf_cleaned.csv           # dados limpos (9 231 crianças, 2-19 anos), exportados pela Secção 2
     │   ├── processed/ucmf_menores2_cleaned.csv  # grupo < 2 anos (análise de sensibilidade)
     │   └── cache/                               # cache da validação cruzada (não versionada)
     ├── notebooks/
@@ -33,9 +33,9 @@ Identificar as variáveis mais importantes para distinguir crianças com patolog
     │   ├── gerar_figuras.py                     # gera as figuras dos diapositivos
     │   └── figuras/
     ├── entrega/                                 # ficheiros a submeter no Moodle
-    │   ├── projeto_icd_cardiopatias.ipynb / .html
-    │   ├── apresentacao_grupoG.pdf
-    │   └── grupoG_entrega.zip
+    │   ├── grupoG_relatorio_e_codigo.zip        # relatório (HTML sem código) + notebook + script + dados + instruções
+    │   ├── apresentacao_grupoG.pdf              # apresentação: submetida EM SEPARADO, só em PDF
+    │   └── gerar_entrega.sh                     # recria os ficheiros acima
     ├── docs/
     │   ├── t1-V1.pdf                            # enunciado
     │   ├── imc_sandra.pdf, blood_pressure_children.pdf, fluxoConsultaCardiologica.pdf, ...
