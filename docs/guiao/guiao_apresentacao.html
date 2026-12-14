@@ -82,10 +82,10 @@
 </div>
 
 <div class="slide">
-<h3><span>4</span>Ficaram 9 231 crianças dos 2 aos 19 anos</h3>
+<h3><span>4</span>Ficaram 9 231 registos dos 2 aos 19 anos</h3>
 <p class="dizer">Este é o funil da limpeza: tirámos os registos sem diagnóstico, os duplicados, os sem idade válida, os menores de 2 anos e os sem peso ou altura. A idade foi recalculada, o IMC e a tensão foram classificados por percentil, e nesta fase não preenchemos valores em falta.</p>
 <div class="qa"><p class="q">Porque tiraram os menores de 2 anos?</p>
-<p>As curvas de IMC da DGS e as tabelas de tensão arterial começam nos 2 anos, e a tensão falta em 95% dos bebés. O Paper #2 fez o mesmo. Mas não os deitámos fora: guardámo-los e repetimos o ranking com todas as idades. O ranking quase não muda (Spearman 0,92).</p></div>
+<p>As curvas de IMC da DGS e as tabelas de tensão arterial começam nos 2 anos, e a tensão falta em 95% dos registos de bebés. O Paper #2 também limitou a análise às crianças a partir dos 2 anos. Por isso, os registos com menos de 2 anos foram excluídos e não entram nas análises seguintes.</p></div>
 <div class="qa"><p class="q">Porque removeram os registos sem peso ou altura, em vez de os preencher?</p>
 <p>Foi uma indicação da professora. Sem peso e altura não há IMC nem percentil de altura para classificar a tensão. E não enviesa o alvo: nos removidos há 37% de anormais, nos que ficam 35%.</p></div>
 <div class="qa"><p class="q">Porque tiraram o MOTIVO2?</p>
@@ -230,7 +230,7 @@
 <div class="qa"><p class="q">Quais são as limitações?</p>
 <p>Um só hospital e dados de 2003–2010. Não há identificador do doente, por isso a mesma criança pode aparecer em várias consultas e em partições diferentes (com ID usaríamos <code>GroupKFold</code>). Não há ECG, raio-X nem ecocardiograma. A tensão falta em 21%. Só vale para 2 ou mais anos. Associação não é causalidade.</p></div>
 <div class="qa"><p class="q">O que fariam a seguir?</p>
-<p>Juntar ECG e ecocardiograma; distinguir os tipos de cardiopatia; validar noutro hospital; fazer um modelo próprio para bebés.</p></div>
+<p>Juntar ECG e ecocardiograma; distinguir os tipos de cardiopatia; validar noutro hospital.</p></div>
 <div class="qa"><p class="q">Os resultados batem com os do Paper #2?</p>
 <p>No essencial sim: o sopro explica 61% da incerteza no artigo e 62% aqui. A diferença é o peso e a altura, que no artigo apareciam entre as mais importantes. Aqui mostrámos que isso vem da idade, e usámos medidas que, ao contrário da de Gini, não favorecem variáveis contínuas.</p></div>
 </div>
@@ -255,11 +255,10 @@
 <tr><td><b>2.2</b> Novas variáveis</td><td>Faixa etária (4 faixas), IMC por percentil (DGS), tensão por percentil (Fourth Report), pressão de pulso. Exporta <code>data/processed/ucmf_cleaned.csv</code>.</td></tr>
 <tr><td><b>2.3</b> Resumo</td><td>Tabela do funil (17 873 → 9 231) e o que ainda falta em cada variável.</td></tr>
 <tr><td><b>3.1–3.3</b> Descrição</td><td>Sumários, histogramas, densidades e boxplots depois da limpeza; o efeito da idade no peso e na altura (z por idade); correlações; taxa de anormais por categoria.</td></tr>
-<tr><td><b>3.4</b> Menores de 2</td><td>Comparação com o grupo excluído: mais doença (54%), mais sopros, quase sem tensão registada.</td></tr>
 <tr><td><b>4.1</b> Bivariada</td><td>Mann-Whitney, χ², V de Cramér, ponto-bisserial, com Bonferroni; com todas as crianças e sem sopro; matriz de redundância entre variáveis.</td></tr>
 <tr><td><b>4.2.1</b> Informação mútua</td><td>Informação mútua normalizada (com e sem sopro), comparação com o acaso, mRMR.</td></tr>
 <tr><td><b>4.2.2</b> Clustering</td><td>Gower + k-medoides, k de 2 a 8, porque aparece o sexo, perfil dos 4 grupos, e o mesmo sem a variável sopro.</td></tr>
-<tr><td><b>4.3</b> Seleção</td><td>4.3.1 Random Forest (Gini e permutação); 4.3.2 wrapper forward; 4.3.3 consenso dos 5 métodos; 4.3.4 odds ratios; 4.3.5 análise de sensibilidade com todas as idades.</td></tr>
+<tr><td><b>4.3</b> Seleção</td><td>4.3.1 Random Forest (Gini e permutação); 4.3.2 wrapper forward; 4.3.3 consenso dos 5 métodos; 4.3.4 odds ratios.</td></tr>
 <tr><td><b>4.4</b> Modelos</td><td>4.4.1 protocolo (validação aninhada 10×3, valores em falta, limiar de Bayes, métricas); 4.4.2 resultados, teste de Nadeau-Bengio com Holm, curvas ROC e precisão-sensibilidade.</td></tr>
 <tr><td><b>4.5</b> Interpretação</td><td>4.5.1 árvore de decisão; 4.5.2 estrutura do TAN; 4.5.3 SHAP da Random Forest.</td></tr>
 <tr><td><b>4.6</b> Resumo</td><td>Tabela com a posição de cada variável em cada análise.</td></tr>
@@ -309,7 +308,6 @@
 <tr><td>AUC (sem sopro): RF / reg. logística / NB / árvore / TAN / SVM</td><td>0,709 / 0,692 / 0,678 / 0,662 / 0,642 / 0,575</td></tr>
 <tr><td>Wrapper: AUC só com o sopro / com 4 variáveis</td><td>0,909 / 0,940</td></tr>
 <tr><td>SHAP da B2 alterada (sem sopro)</td><td>cerca de +40 pontos percentuais</td></tr>
-<tr><td>Sensibilidade da análise com bebés</td><td>Spearman 0,92 entre rankings</td></tr>
 </table>
 
 <!-- ================================================================ -->

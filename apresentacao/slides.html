@@ -160,17 +160,17 @@
   </div>
   <div class="larga"><img src="figuras/01_idade.png" style="height:5.1in"></div>
 </div><div class="pag">3</div></section>
-<section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="atual"><span>2. Pré-processamento</span></div><div class=""><span>3. Descrição</span></div><div class=""><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>No fim ficaram 9 231 crianças dos 2 aos 19 anos</h2>
+<section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="atual"><span>2. Pré-processamento</span></div><div class=""><span>3. Descrição</span></div><div class=""><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>No fim ficaram 9 231 registos dos 2 aos 19 anos</h2>
 <div class="cols">
   <div>
     <table class="funil">
       <tr><th>Passo</th><th>Ficam</th></tr>
       <tr><td>Dados em bruto</td><td>17 873</td></tr>
-      <tr><td>Sem diagnóstico</td><td>16 705</td></tr>
-      <tr><td>Duplicados (depois de uniformizar as categorias)</td><td>16 430</td></tr>
-      <tr><td>Sem idade válida</td><td>15 655</td></tr>
-      <tr><td>Menores de 2 anos (guardados à parte)</td><td>11 974</td></tr>
-      <tr><td>Sem peso ou altura válidos</td><td><b>9 231</b></td></tr>
+      <tr><td>Após remover registos sem diagnóstico</td><td>16 705</td></tr>
+      <tr><td>Após remover duplicados (depois de uniformizar categorias)</td><td>16 430</td></tr>
+      <tr><td>Após remover registos sem idade válida</td><td>15 655</td></tr>
+      <tr><td>Após excluir registos com menos de 2 anos</td><td>11 974</td></tr>
+      <tr><td>Após remover registos sem peso ou altura válidos</td><td><b>9 231</b></td></tr>
     </table>
     <p class="leve">65% normais e 35% anormais</p>
   </div>
@@ -179,7 +179,7 @@
       <li><b>Idade recalculada</b> a partir das datas</li>
       <li><b>IMC e tensão arterial por percentil</b> para a idade e o sexo (curvas da DGS e tabelas pediátricas)</li>
       <li>Valores impossíveis passam a <b>"em falta"</b>; nesta fase não preenchemos nada</li>
-      <li>Os <b>menores de 2 anos</b> não têm IMC por percentil nem tensão arterial: ficaram para uma análise à parte</li>
+      <li>Os <b>menores de 2 anos são excluídos</b>; as análises seguintes incluem apenas registos dos 2 aos 19 anos</li>
     </ul>
   </div>
 </div><div class="pag">4</div></section>
