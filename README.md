@@ -43,8 +43,7 @@ Identificar as variáveis mais importantes para distinguir crianças com patolog
     │   ├── imc_sandra.pdf, blood_pressure_children.pdf, fluxoConsultaCardiologica.pdf, ...
     │   ├── papers/                              # Paper #2 (CBMS 2013) e artigo sobre qualidade de dados clínicos
     │   ├── aulas/                               # slides e exercícios das aulas
-    │   ├── guiao/                               # guião da apresentação: o que dizer, perguntas prováveis, conceitos (PDF)
-    │   └── explicacao/                          # documento interno antigo (anterior à simplificação)
+    │   └── guiao/                               # guião da apresentação: o que dizer, perguntas prováveis, conceitos (PDF)
     ├── AGENTS.md
     ├── requirements.txt
     └── README.md
