@@ -85,7 +85,7 @@
 <h3><span>4</span>Ficaram 9 231 registos dos 2 aos 19 anos</h3>
 <p class="dizer">Este é o funil da limpeza: tirámos os registos sem diagnóstico, os duplicados, os sem idade válida, os menores de 2 anos e os sem peso ou altura. A idade foi recalculada, o IMC e a tensão foram classificados por percentil, e nesta fase não preenchemos valores em falta.</p>
 <div class="qa"><p class="q">Porque tiraram os menores de 2 anos?</p>
-<p>As curvas de IMC da DGS e as tabelas de tensão arterial começam nos 2 anos, e a tensão falta em 95% dos registos de bebés. O Paper #2 também limitou a análise às crianças a partir dos 2 anos. Por isso, os registos com menos de 2 anos foram excluídos e não entram nas análises seguintes.</p></div>
+<p>As curvas de IMC da DGS e as tabelas de tensão arterial começam nos 2 anos, e a tensão falta em 95% dos registos de bebés. O Paper #2 também limitou a análise às crianças a partir dos 2 anos. Por isso, os registos com menos de 2 anos foram excluídos e não entram nas análises seguintes. Se perguntarem se isso muda as conclusões, ver a parte 5 deste guião.</p></div>
 <div class="qa"><p class="q">Porque removeram os registos sem peso ou altura, em vez de os preencher?</p>
 <p>Foi uma indicação da professora. Sem peso e altura não há IMC nem percentil de altura para classificar a tensão. E não enviesa o alvo: nos removidos há 37% de anormais, nos que ficam 35%.</p></div>
 <div class="qa"><p class="q">Porque tiraram o MOTIVO2?</p>
@@ -322,6 +322,7 @@
 <tr><td>Outros clusterings (FAMD com k-means e Ward, hierárquico average, estatística de Hopkins, estabilidade entre amostras)</td><td>Nenhum chegava perto do sopro sozinho; o average dava um grupo com 98% das crianças. Ficou o k-medoides com Gower, o mais adequado a dados mistos.</td></tr>
 <tr><td>Informação mútua por vizinhos mais próximos (kNN)</td><td>Verificação de robustez: a FC continuava a numérica mais informativa.</td></tr>
 <tr><td>Tabela de hiperparâmetros escolhidos e secção sobre escolher o limiar</td><td>Detalhe técnico. O limiar de Bayes continua explicado em 4.4.1.</td></tr>
+<tr><td>Análise dos menores de 2 anos (comparação com o grupo excluído e ranking com todas as idades)</td><td>Os bebés têm mais patologia (54% de anormais, contra 35%) e mais sopros, e quase não têm tensão registada. Com todas as idades, o ranking das variáveis mudava pouco (correlação de Spearman 0,92 com o ranking dos 2 aos 19 anos). Saiu porque obrigava a uma segunda limpeza só para um grupo que não entra nos modelos. As conclusões valem só dos 2 aos 19 anos, como no Paper #2.</td></tr>
 </table>
 
 <h2>6. Entrega (Moodle)</h2>
