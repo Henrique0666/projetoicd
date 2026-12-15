@@ -78,7 +78,7 @@ ano = df["IDADE"].floordiv(2) * 2
 med = df.groupby([ano, df[ALVO]])["Altura"].median().unstack()
 axes[1].plot(med.index + 1, med["Normal"], marker="o", color=AZUL, label="Normal")
 axes[1].plot(med.index + 1, med["Anormal"], marker="o", color=VERMELHO, label="Anormal")
-axes[1].set(xlabel="idade (anos)", ylabel="altura mediana (cm)", title="…mas, na mesma idade, têm a mesma altura")
+axes[1].set(xlabel="idade (anos)", ylabel="altura mediana (cm)", title="Mas, na mesma idade, têm a mesma altura")
 axes[1].legend()
 fig.savefig(OUT / "03_confundimento_idade.png"); plt.close(fig)
 
