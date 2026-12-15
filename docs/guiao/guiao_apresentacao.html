@@ -29,12 +29,20 @@
   th { text-align: left; font-weight: 600; color: #5E6878; border-bottom: 2px solid #1E2B3C; padding: 3pt 5pt; }
   td { border-bottom: 1px solid #E2E5EA; padding: 3pt 5pt; vertical-align: top; }
   tr { page-break-inside: avoid; }
+  table { page-break-inside: avoid; }
   .nota { background: #F6F7F9; padding: 6pt 9pt; margin: 6pt 0 8pt 0; }
   dl.gloss dt { font-weight: 600; margin-top: 5pt; }
   dl.gloss dd { margin: 0 0 0 12pt; }
+  dl.gloss dt { page-break-after: avoid; }
+  dl.gloss dd { page-break-inside: avoid; }
+  dl.gloss dd ul { margin: 2pt 0 3pt 0; }
+  .nt { font-weight: 600; color: #C44E52; }
+  th.r, td.r { text-align: right; white-space: nowrap; }
+  table.mini { width: 92%; margin: 4pt 0 5pt 0; }
+  ol.passos { padding-left: 16pt; }
+  ol.passos li { margin: 0 0 5pt 0; }
 </style>
 </head>
-<body>
 <body>
 
 <h1>Guião da apresentação</h1>
@@ -46,8 +54,24 @@
 
 <p>Os slides seguem os 5 passos do enunciado (a barra no topo de cada slide mostra em qual estamos). Em cada slide: <b>Dizer</b> é o que falamos; por baixo estão as perguntas mais prováveis, com resposta curta. A caixa cinzenta em baixo de cada slide é a mensagem: se só dissermos uma coisa, é essa.</p>
 
+<p><b>Para estudar do zero:</b> lê primeiro a secção 0 (o trabalho contado do princípio), depois a 2 (os conceitos, explicados de raiz), depois a 1 (o que dizer em cada slide) e a 6 (perguntas difíceis). A secção 4 tem os números para saber de cor.</p>
+
 <!-- ================================================================ -->
-<h2>1. Os slides, um a um</h2>
+<h2>0. Começar do zero: o trabalho em 8 passos</h2>
+<p>Os termos a <b>negrito</b> estão explicados na secção 2.</p>
+<ol class="passos">
+<li><b>O problema.</b> Temos 17 873 consultas de cardiologia pediátrica do Real Hospital Português, no Recife (Brasil). Cada linha é uma consulta: medidas da criança (peso, altura, idade), sinais vitais (frequência cardíaca, tensão arterial), o exame ao coração (sopro, segunda bulha B2, pulsos), sintomas e motivo da consulta. No fim, o médico registou se a criança tinha uma patologia cardíaca (<i>Anormal</i>) ou não (<i>Normal</i>). É isto que queremos prever: a <b>variável alvo</b>. O objetivo principal do enunciado é descobrir <b>que variáveis mais ajudam a prever o alvo</b> e, depois, treinar modelos que o prevejam.</li>
+<li><b>Conhecer os dados em bruto.</b> Classificámos as 21 variáveis pelo <b>tipo de variável</b> e olhámos para <b>sumários</b>, <b>histogramas</b> e <b>boxplots</b>. Encontrámos muitos problemas: zeros que querem dizer "não medido", valores impossíveis (tensão de 990, FC de 9 288), a idade do Excel sempre 3,8% acima da real, a mesma categoria escrita de várias formas (M, Masculino, masculino), linhas repetidas e muitos <b>valores em falta</b>.</li>
+<li><b>Limpar.</b> Corrigimos o que dava para corrigir (por exemplo, a idade recalculada pelas datas), passámos a "em falta" os valores impossíveis e retirámos o que não servia. Ficámos só com crianças dos 2 aos 19 anos (<b>critério de inclusão</b>): <b>9 231 registos, 35% anormais</b>.</li>
+<li><b>Transformar.</b> Criámos variáveis com significado em pediatria: o IMC, faixas etárias, o IMC e a tensão classificados por <b>percentil</b> (comparando com crianças da mesma idade e sexo) e a pressão de pulso.</li>
+<li><b>Descrever.</b> Vimos as distribuições depois da limpeza. Descobrimos que os doentes parecem mais baixos e mais leves só porque são mais novos (<b>confundimento</b>).</li>
+<li><b>Analisar.</b> Medimos a relação de cada variável com o diagnóstico (análise <b>bivariada</b>) e de várias ao mesmo tempo (<b>multivariada</b>: informação mútua, regressão logística, clustering). Juntámos tudo num <b>ranking de importância</b> com métodos de <b>filtro</b>, <b>embedded</b> e <b>wrapper</b>.</li>
+<li><b>Modelar.</b> Treinámos cinco <b>modelos</b> (árvore de decisão, SVM, rede bayesiana Naive Bayes, regressão logística, Random Forest) e avaliámo-los com <b>validação cruzada</b>, usando métricas que funcionam quando há menos doentes do que saudáveis (<b>AUC</b>, <b>sensibilidade</b>, <b>especificidade</b>).</li>
+<li><b>Concluir.</b> O sopro decide quase tudo: com sopro sistólico, 96% são anormais; sem sopro, só 8%. Depois vêm o motivo da consulta, a FC e a B2. Nas crianças sem sopro os modelos só conseguem estimar o risco (AUC 0,71), porque faltam exames como o ECG e o ecocardiograma. Esta ordem bate com o fluxograma clínico.</li>
+</ol>
+
+<!-- ================================================================ -->
+<h2 class="nova">1. Os slides, um a um</h2>
 
 <div class="slide">
 <h3><span>1</span>Capa</h3>
@@ -226,68 +250,141 @@
 <p class="dizer">Agradecemos e abrimos para perguntas.</p>
 </div>
 <!-- ================================================================ -->
-<h2>2. Conceitos e técnicas, em poucas palavras</h2>
-<p>Tudo o que usámos no trabalho, pela ordem em que aparece.</p>
+<h2 class="nova">2. Conceitos e técnicas, explicados do zero</h2>
+<p>Tudo o que usámos, pela ordem em que aparece no trabalho. Em cada conceito: o que é, e <span class="nt">No trabalho</span> onde o usámos, com o número.</p>
 
-<h3>Dados e limpeza</h3>
+<h3>2.1 Ideias de base</h3>
 <dl class="gloss">
-<dt>Tipos de variável</dt><dd>Nominal: categorias sem ordem (sexo). Ordinal: categorias com ordem (PPA). Binária: duas categorias (normal/anormal). Intervalar: diferenças fazem sentido, mas o zero não é ausência (datas). Rácio: há zero verdadeiro (peso, FC).</dd>
-<dt>Valores em falta: MCAR, MAR, MNAR</dt><dd>MCAR: faltam ao acaso. MAR: faltam por causa de outra variável conhecida (a tensão falta nos mais novos). MNAR: faltam por causa do próprio valor ou de algo que não vemos.</dd>
-<dt>Regra 3×IQR</dt><dd>O IQR é a distância entre o 1.º e o 3.º quartil. Um valor a mais de 3 IQR dos quartis é considerado erro. Aplicámo-la dentro de cada idade, porque 150 cm é normal aos 14 anos mas impossível aos 4.</dd>
-<dt>Normalização e padronização</dt><dd>Normalização: pôr os valores entre 0 e 1 com (x − mín)/(máx − mín); um outlier esmaga os outros valores. Padronização (z-score): (x − média)/desvio-padrão. Usámos a padronização, só na regressão logística e na SVM, dentro do pipeline.</dd>
-<dt>Percentis (IMC e tensão)</dt><dd>Nas crianças, o mesmo valor pode ser normal numa idade e anormal noutra. Por isso classificámos o IMC pelas curvas da DGS e a tensão pelas tabelas pediátricas (Fourth Report), conforme a idade, o sexo e a altura.</dd>
-<dt>z por idade</dt><dd>Quantos desvios-padrão uma criança está acima ou abaixo da média das crianças da mesma idade. Serve para comparar normais e anormais sem o efeito da idade.</dd>
+<dt>Variável alvo e variáveis preditoras</dt><dd>O alvo é o que queremos prever: <i>NORMAL X ANORMAL</i>. As preditoras são as variáveis que usamos para o prever (sopro, FC, idade…). <span class="nt">No trabalho:</span> o alvo é binário; as outras variáveis, depois da limpeza, são as preditoras.</dd>
+<dt>Aprendizagem supervisionada e não supervisionada</dt><dd>Supervisionada: o modelo aprende com exemplos em que já sabemos a resposta (o diagnóstico), para depois prever casos novos. Não supervisionada: procura padrões sem olhar para a resposta. <span class="nt">No trabalho:</span> os cinco modelos são supervisionados; o clustering é não supervisionado.</dd>
+<dt>Classes desequilibradas e prevalência</dt><dd>A prevalência é a percentagem de casos positivos (doentes). Quando uma classe é muito mais frequente do que a outra, dizemos que as classes estão desequilibradas. <span class="nt">No trabalho:</span> 35% de anormais com todas as crianças; só 8% nas crianças sem sopro.</dd>
+<dt>Probabilidade e limiar</dt><dd>Os modelos não dizem logo "Normal" ou "Anormal": dão uma probabilidade de ser anormal (por exemplo 0,42). O limiar é o valor a partir do qual dizemos "Anormal". Mudar o limiar troca doentes falhados por falsos alarmes. <span class="nt">No trabalho:</span> limiar igual à prevalência (ver <i>limiar de Bayes</i>).</dd>
+<dt>Sobreajuste (<i>overfitting</i>)</dt><dd>Um modelo que decora os dados de treino em vez de aprender o padrão geral: acerta muito no treino e falha em casos novos. Por isso nunca se avalia um modelo nos dados com que treinou. <span class="nt">No trabalho:</span> cada criança é prevista por um modelo que não a viu (validação cruzada); na árvore limitámos a profundidade e usámos poda.</dd>
 </dl>
 
-<h3>Análise bivariada</h3>
+<h3>2.2 Descrever dados</h3>
 <dl class="gloss">
-<dt>Pearson e Spearman</dt><dd>Pearson mede relação linear entre duas numéricas. Spearman faz o mesmo com as ordens dos valores, por isso apanha relações monótonas e é menos sensível a valores extremos.</dd>
-<dt>χ² e V de Cramér</dt><dd>O χ² testa se duas variáveis categóricas são independentes. O V de Cramér mede a força dessa associação de 0 a 1 (0,1 fraca, 0,3 moderada, 0,5 forte). O sopro tem 0,85.</dd>
-<dt>Mann-Whitney</dt><dd>Testa se uma variável numérica tende a ter valores maiores num grupo do que no outro (anormais contra normais), sem assumir distribuição normal.</dd>
-<dt>Correlação ponto-bisserial</dt><dd>A correlação de Pearson entre uma numérica e uma variável binária (o diagnóstico). Diz o tamanho do efeito.</dd>
-<dt>Valor-p e correção de Bonferroni</dt><dd>O valor-p diz se uma diferença pode ser acaso. Com muitos testes, alguns dão "significativos" por acaso; o Bonferroni divide o limite (0,05) pelo número de testes.</dd>
+<dt>Tipos de variável (escalas de medida)</dt><dd>A escala decide que contas e que métodos fazem sentido.
+<ul>
+<li><b>Nominal:</b> categorias sem ordem. Ex.: sopro, B2, pulsos, motivo da consulta.</li>
+<li><b>Ordinal:</b> categorias com ordem, mas a distância entre elas não é medida. Ex.: PPA (Normal &lt; Pré-hipertensão &lt; HAS-1 &lt; HAS-2), faixa etária.</li>
+<li><b>Binária:</b> só duas categorias. Ex.: o alvo (Normal/Anormal) e o sexo.</li>
+<li><b>Intervalar:</b> números em que as diferenças fazem sentido, mas o zero é arbitrário, por isso não se pode dizer "o dobro". Ex.: datas (atendimento, nascimento).</li>
+<li><b>Rácio:</b> números com um zero verdadeiro (0 kg é ausência de peso), por isso "o dobro" faz sentido. Ex.: peso, altura, IMC, idade, FC, tensão.</li>
+</ul>
+<span class="nt">No trabalho:</span> slide 3. Numéricas → Spearman e Mann–Whitney; categóricas → χ² e V de Cramér; mistas → distância de Gower.</dd>
+<dt>Média e mediana</dt><dd>Duas formas de dizer onde está o "centro" dos dados. A média é a soma a dividir pelo número de valores; a mediana é o valor do meio quando se ordenam. A mediana não se deixa puxar por valores extremos: com um erro de 9 288 bpm, a média da FC sobe muito, a mediana quase não mexe.</dd>
+<dt>Desvio-padrão</dt><dd>Quanto os valores se afastam, em média, da média. Pequeno: valores parecidos; grande: valores muito espalhados. <span class="nt">No trabalho:</span> o desvio-padrão da FC era 100 bpm nos dados em bruto (por causa dos erros) e 11,6 bpm depois da limpeza.</dd>
+<dt>Quartis e IQR (amplitude interquartil)</dt><dd>Os quartis dividem os valores ordenados em quatro partes iguais: Q1 deixa 25% abaixo, Q2 é a mediana, Q3 deixa 75% abaixo. O IQR = Q3 − Q1 é a largura dos 50% de valores do meio. Como o desvio-padrão, mede a dispersão, mas resiste a valores extremos.</dd>
+<dt>Assimetria</dt><dd>Diz se a distribuição tem uma cauda mais comprida para um dos lados. Positiva: cauda para a direita (alguns valores muito altos). <span class="nt">No trabalho:</span> nos dados em bruto a FC tinha assimetria 81 e o IMC 51, por causa dos erros enormes.</dd>
+<dt>Histograma e curva de densidade</dt><dd>O histograma divide os valores em intervalos e desenha uma barra com quantos caem em cada um: mostra a forma da distribuição. A curva de densidade (KDE) é a versão suavizada do histograma.</dd>
+<dt>Boxplot</dt><dd>A caixa vai do Q1 ao Q3, com um traço na mediana. Os "bigodes" vão até 1,5 × IQR para cada lado; os pontos para lá deles são candidatos a outliers. <span class="nt">No trabalho:</span> usámo-los nos dados em bruto para encontrar os erros e depois da limpeza para ver que os valores ficaram plausíveis.</dd>
 </dl>
 
-<h3>Análise multivariada</h3>
+<h3>2.3 Limpeza e transformação</h3>
 <dl class="gloss">
-<dt>Entropia e informação mútua</dt><dd>Entropia: quanta incerteza há sobre o diagnóstico. Informação mútua: quanto essa incerteza baixa quando conhecemos uma variável. Normalizada, vai de 0 (nada) a 1 (tudo).</dd>
-<dt>mRMR</dt><dd>Escolhe variáveis uma a uma: a mais informativa sobre o diagnóstico e que menos repete as já escolhidas (relevante e não redundante).</dd>
-<dt>Distância de Gower</dt><dd>Distância para dados mistos: nas numéricas, a diferença dividida pela amplitude; nas categóricas, 0 se iguais e 1 se diferentes; no fim faz a média. Ignora os valores em falta.</dd>
-<dt>Clustering hierárquico, ligação completa</dt><dd>Começa com cada criança no seu grupo e vai juntando os dois grupos mais próximos, até ficar um só (dendrograma). Corta-se a árvore no número de grupos k. Na ligação completa, a distância entre dois grupos é a do par de crianças mais afastado.</dd>
-<dt>Silhueta</dt><dd>Para cada ponto, compara a distância ao próprio grupo com a distância ao grupo vizinho. Vai de −1 a 1; quanto maior, mais separados os grupos.</dd>
-<dt>ARI (índice de Rand ajustado)</dt><dd>Mede quanto duas divisões coincidem (os grupos e o diagnóstico), descontando o acaso. 0 é acaso, 1 é igual.</dd>
+<dt>Duplicados</dt><dd>Linhas exatamente iguais, que dariam peso a mais a um caso e podiam cair uma no treino e outra no teste. <span class="nt">No trabalho:</span> 1 020 linhas repetidas nos dados em bruto (ignorando o ID). Cerca de 750 eram registos quase vazios, que saíram com os registos sem diagnóstico. Os outros só foram removidos depois de uniformizar as categorias (porque "M" e "Masculino" só ficam iguais depois disso): saíram 275.</dd>
+<dt>Omissos disfarçados</dt><dd>Valores que parecem medições mas querem dizer "não medido". <span class="nt">No trabalho:</span> 4 460 alturas e 2 610 pesos iguais a 0. Passaram a "em falta".</dd>
+<dt>Outlier vs. valor impossível</dt><dd>Um outlier é um valor raro mas possível (uma criança muito alta ou obesa): deve ficar. Um valor impossível é ruído ou erro (peso de −40 kg): deve sair. O enunciado e as boas práticas pedem cuidado para não apagar outliers reais.</dd>
+<dt>Limites fisiológicos</dt><dd>Intervalos largos do que é possível no corpo humano; o que fica fora passa a "em falta". <span class="nt">No trabalho:</span> peso 8–200 kg, altura 70–220 cm, FC 40–210 bpm, PAS 60–220, PAD 30–140, a PAS tem de ser maior do que a PAD, e o IMC entre 10 e 65.</dd>
+<dt>Regra do IQR (1,5 × e 3 ×)</dt><dd>Considera suspeito um valor abaixo de Q1 − k × IQR ou acima de Q3 + k × IQR. O boxplot usa k = 1,5; com k = 3 só se apanham valores muito extremos. <span class="nt">No trabalho:</span> usámos 3 × IQR, só no peso e na altura, dentro de grupos de 2 anos de idade (150 cm é normal aos 14 anos mas impossível aos 4). Anulou 55 alturas e 42 pesos; com 1,5 × IQR seriam 196 e 326, incluindo crianças reais.</dd>
+<dt>Valores em falta: MCAR, MAR e MNAR</dt><dd>Porque falta um valor muda o que podemos fazer com ele.
+<ul>
+<li><b>MCAR</b> (faltam completamente ao acaso): a falta não tem nada a ver com nada.</li>
+<li><b>MAR</b> (faltam ao acaso, dada outra variável): a falta depende de uma variável que conhecemos. <span class="nt">No trabalho:</span> a tensão falta sobretudo nos mais novos (40% no pré-escolar, menos de 12% a partir dos 6 anos).</li>
+<li><b>MNAR</b> (não ao acaso): a falta depende do próprio valor ou tem significado. <span class="nt">No trabalho:</span> a HDA 1 (sintomas) em falta aparece mais nas crianças normais; por isso "em falta" ficou como uma categoria.</li>
+</ul></dd>
+<dt>Imputação</dt><dd>Preencher valores em falta com uma estimativa. <span class="nt">No trabalho:</span> só na regressão logística e na SVM, que não aceitam valores em falta: usámos a mediana do grupo de 2 anos de idade, calculada só com os dados de treino (porque a tensão depende da idade; a média global daria a um bebé a tensão de um adolescente). A árvore, a Random Forest e o Naive Bayes recebem os valores em falta tal como estão.</dd>
+<dt>Critério de inclusão</dt><dd>A regra que diz que casos entram no estudo. <span class="nt">No trabalho:</span> crianças dos 2 aos 19 anos (2 ≤ idade &lt; 20), como no Paper #2 (o artigo de referência com dados do mesmo hospital). As curvas de IMC da DGS e as tabelas de tensão começam nos 2 anos, e nos bebés a tensão quase nunca é medida.</dd>
+<dt>Construção de variáveis</dt><dd>Criar variáveis novas a partir de outras. <span class="nt">No trabalho:</span> IMC = peso / altura (m)²; pressão de pulso = PAS − PAD.</dd>
+<dt>Generalização (discretização)</dt><dd>Passar valores detalhados para categorias mais largas. <span class="nt">No trabalho:</span> faixas etárias (no slide 6, "idade agrupada") pré-escolar (2–5), escolar (6–9), pré-adolescente (10–13) e adolescente (14–19), usadas nas análises com categorias; os outros modelos usam a idade contínua. No código escrevem-se [2, 6[, [6, 10[…: "[2, 6[" quer dizer dos 2 anos até antes dos 6.</dd>
+<dt>Percentis (IMC e tensão)</dt><dd>O percentil 90 de um valor quer dizer que 90% das crianças da mesma idade e sexo têm menos. Numa criança, o mesmo IMC pode ser normal aos 12 anos e obesidade aos 4, por isso classifica-se por percentil. <span class="nt">No trabalho:</span> IMC pelas curvas da DGS (baixo peso &lt; P5, normal P5–P85, excesso de peso P85–P95, obesidade &gt; P95); tensão pelas tabelas pediátricas do <i>Fourth Report</i>, por idade, sexo e altura (pré-hipertensão ≥ P90, HAS-1 ≥ P95, HAS-2 &gt; P99 + 5; a partir dos 18 anos, limites de adulto).</dd>
+<dt>Normalização e padronização</dt><dd>Formas de pôr as variáveis na mesma escala. Normalização: (x − mín) / (máx − mín), fica tudo entre 0 e 1, mas um outlier esmaga os outros valores. Padronização (z-score): (x − média) / desvio-padrão, fica com média 0 e desvio-padrão 1. <span class="nt">No trabalho:</span> padronização, só na regressão logística e na SVM (que dependem das escalas), dentro do pipeline e só com o treino. As árvores não precisam.</dd>
 </dl>
 
-<h3>Seleção de variáveis</h3>
+<h3>2.4 Descrição depois da limpeza</h3>
 <dl class="gloss">
-<dt>Filtro, embedded e wrapper</dt><dd>Filtro: avalia cada variável sem modelo. Embedded: a importância sai de dentro do modelo. Wrapper: testa conjuntos de variáveis com um modelo.</dd>
-<dt>Importância de Gini</dt><dd>Quanto cada variável reduz a "mistura" de classes nas divisões das árvores da Random Forest. Favorece variáveis contínuas, com muitos pontos de corte.</dd>
-<dt>Importância por permutação</dt><dd>Baralhamos os valores de uma variável nos dados de teste e vemos quanto cai a AUC. Se cai muito, a variável era importante.</dd>
-<dt>Seleção forward</dt><dd>Começa sem variáveis e junta, em cada passo, a que mais sobe a AUC.</dd>
-<dt>Ranking de consenso</dt><dd>A posição média de cada variável nos cinco métodos.</dd>
-<dt>Odds e odds ratio</dt><dd>Odds = p/(1−p). O odds ratio diz quantas vezes o odds de ser anormal se multiplica com a variável, mantendo as outras fixas. 1 é sem efeito.</dd>
+<dt>Confundimento</dt><dd>Quando uma terceira variável cria uma relação que parece real mas não é. <span class="nt">No trabalho:</span> os doentes parecem mais baixos e mais leves, mas é porque são mais novos (as cardiopatias detetam-se cedo). A idade é a variável que confunde.</dd>
+<dt>z-score por idade</dt><dd>Quantos desvios-padrão uma criança está acima ou abaixo da média das crianças com a mesma idade (ano a ano). Tira o efeito da idade. <span class="nt">No trabalho:</span> comparando crianças da mesma idade, a altura dos doentes é igual (z = 0,00); a FC continua mais alta (z = +0,18), por isso esse efeito é mesmo da FC.</dd>
 </dl>
 
-<h3>Modelos</h3>
+<h3>2.5 Análise bivariada (cada variável contra o diagnóstico)</h3>
 <dl class="gloss">
-<dt>Árvore de decisão</dt><dd>Faz perguntas sucessivas ("tem sopro?") e em cada folha dá a proporção de anormais. Escolhe as perguntas que mais separam as classes (Gini).</dd>
-<dt>SVM (kernel RBF)</dt><dd>Procura a fronteira que separa as classes com a maior margem. O kernel RBF permite fronteiras curvas. Dá distâncias à fronteira, que convertemos em probabilidades (Platt).</dd>
-<dt>Naive Bayes (rede bayesiana)</dt><dd>Rede bayesiana em que o diagnóstico liga a todas as variáveis, supostas independentes entre si sabendo o diagnóstico. Calcula a probabilidade de ser anormal pela regra de Bayes. Usa variáveis em categorias.</dd>
-<dt>Regressão logística</dt><dd>Modelo linear que dá a probabilidade de ser anormal. Os coeficientes transformam-se em odds ratios, fáceis de explicar.</dd>
-<dt>Random Forest</dt><dd>Centenas de árvores, cada uma treinada numa amostra diferente dos dados e com variáveis sorteadas; a previsão é a média. Mais estável do que uma árvore só.</dd>
-<dt>Hiperparâmetros</dt><dd>Escolhas do modelo que não se aprendem dos dados, como a profundidade da árvore ou o C da SVM. Escolhemo-los na validação interna.</dd>
+<dt>Correlação</dt><dd>Mede se duas variáveis variam juntas, de −1 a 1. Perto de 1: quando uma sobe, a outra sobe; perto de −1: quando uma sobe, a outra desce; perto de 0: sem relação. Correlação forte entre duas preditoras quer dizer que são redundantes (dizem o mesmo).</dd>
+<dt>Pearson e Spearman</dt><dd>Pearson mede relação <b>linear</b> (em linha reta) entre duas numéricas. Spearman faz o mesmo com as posições (ordens) dos valores, por isso apanha qualquer relação sempre a subir ou sempre a descer e é menos sensível a valores extremos. <span class="nt">No trabalho:</span> Spearman idade–altura 0,96, peso–altura 0,95, idade–peso 0,90.</dd>
+<dt>Tabela de contingência e χ² (qui-quadrado)</dt><dd>Uma tabela de contingência cruza duas categóricas (por exemplo sopro × diagnóstico). O teste do χ² compara essa tabela com a que teríamos se as variáveis fossem independentes; se forem muito diferentes, há associação.</dd>
+<dt>V de Cramér</dt><dd>Mede a força da associação entre categóricas, de 0 a 1 (cerca de 0,1 fraca, 0,3 moderada, 0,5 forte). <span class="nt">No trabalho:</span> sopro 0,85; B2 0,18 com todas as crianças e 0,25 sem sopro.</dd>
+<dt>Mann–Whitney</dt><dd>Testa se uma variável numérica tende a ter valores maiores num grupo do que no outro (anormais contra normais), sem assumir que os dados seguem uma distribuição normal.</dd>
+<dt>Correlação ponto-bisserial</dt><dd>A correlação de Pearson entre uma variável numérica e uma binária (o diagnóstico, 0/1). Dá o tamanho do efeito de uma numérica.</dd>
+<dt>Valor-p e tamanho do efeito</dt><dd>O valor-p diz se uma diferença pode ser só acaso (abaixo de 0,05 diz-se "significativa"). O tamanho do efeito diz se a diferença é grande. Com 9 000 crianças quase tudo dá significativo, mesmo diferenças minúsculas. <span class="nt">No trabalho:</span> ordenámos pelo tamanho do efeito, não pelo valor-p.</dd>
+<dt>Correção de Bonferroni</dt><dd>Com muitos testes, alguns dão "significativo" só por acaso. O Bonferroni divide o limite de 0,05 pelo número de testes.</dd>
+<dt>Regressão</dt><dd>Ajustar uma equação que diz quanto o alvo muda quando uma variável muda. Com uma só variável é bivariada; com várias ao mesmo tempo é multivariada (ver regressão logística múltipla em 2.6). Como o alvo é Normal/Anormal, a regressão adequada é a <b>logística</b> (a linear serve para alvos numéricos).</dd>
 </dl>
 
-<h3>Avaliação</h3>
+<h3>2.6 Análise multivariada (várias variáveis ao mesmo tempo)</h3>
 <dl class="gloss">
-<dt>Validação cruzada estratificada e aninhada</dt><dd>Estratificada: cada partição tem a mesma proporção de anormais. Aninhada: uma validação de fora (10 partes) para avaliar e outra de dentro (3 partes) para escolher os hiperparâmetros.</dd>
-<dt>Fuga de informação e Pipeline</dt><dd>Fuga: usar dados de teste no treino (por exemplo, calcular a mediana com todos os dados). O Pipeline do scikit-learn faz o preenchimento e a normalização só com o treino de cada partição.</dd>
-<dt>Taxa de erro e exatidão</dt><dd>Exatidão: a percentagem de acertos; taxa de erro: 1 − exatidão. Com classes desequilibradas enganam: dizer sempre "Normal" acerta 65% e não apanha nenhum doente. Por isso usamos a AUC, a sensibilidade e a especificidade.</dd>
-<dt>Sensibilidade, especificidade, precisão, F1</dt><dd>Sensibilidade: dos doentes, quantos apanhamos. Especificidade: dos saudáveis, quantos acertamos. Precisão: dos assinalados, quantos são doentes. F1: combina precisão e sensibilidade.</dd>
-<dt>Curva ROC e AUC</dt><dd>A curva ROC mostra sensibilidade contra falsos alarmes para todos os limiares. A AUC é a área: a probabilidade de pôr um doente à frente de um saudável (0,5 acaso, 1 perfeito).</dd>
-<dt>Curva precisão-sensibilidade e AUC-PR</dt><dd>Mais exigente quando há poucos doentes, como sem sopro (8%): aí a AUC-PR é só 0,24.</dd>
-<dt>Limiar de Bayes</dt><dd>Classificar como anormal quando a probabilidade passa a prevalência (35%), e não 0,5. Corresponde a dar mais custo a falhar um doente.</dd>
-<dt>SHAP</dt><dd>Reparte cada previsão pelas variáveis (valores de Shapley): diz quanto e em que sentido cada variável contou numa criança. A média em valor absoluto dá a importância global.</dd>
+<dt>Regressão logística múltipla, odds e odds ratio</dt><dd>Um modelo com várias variáveis ao mesmo tempo, que dá o efeito de cada uma <b>descontando as outras</b>. As odds são p / (1 − p): com probabilidade 0,8 de ser anormal, as odds são 4 (4 para 1). O <b>odds ratio</b> (OR) diz quantas vezes as odds se multiplicam com a variável; OR = 1 é sem efeito. <span class="nt">No trabalho:</span> sopro sistólico OR 273, B2 hiperfonética OR 103, FC OR 1,36 por cada desvio-padrão (cerca de 12 bpm). É esta a "multiple variable regression" do enunciado.</dd>
+<dt>Entropia</dt><dd>Quanta incerteza há sobre o diagnóstico antes de sabermos qualquer coisa. Máxima com 50% / 50%, zero quando a resposta é sempre a mesma.</dd>
+<dt>Informação mútua</dt><dd>Quanto essa incerteza baixa quando conhecemos uma variável. Normalizada (a dividir pela entropia), vai de 0 (não ajuda nada) a 1 (dá a resposta toda). Apanha qualquer tipo de relação, não só linear. <span class="nt">No trabalho:</span> o sopro explica 62% da incerteza; sem sopro, a B2 passa a ser a mais informativa.</dd>
+<dt>mRMR (informação mútua múltipla)</dt><dd>Escolhe variáveis uma a uma: em cada passo, a que traz mais informação sobre o diagnóstico e menos repete as já escolhidas (<b>m</b>áxima <b>R</b>elevância, <b>M</b>ínima <b>R</b>edundância). É o que o enunciado sugere para tirar variáveis redundantes. <span class="nt">No trabalho:</span> depois do sopro, só a B2, o motivo e a FC trazem informação nova.</dd>
+<dt>Clustering</dt><dd>Juntar os casos em grupos de parecidos <b>sem olhar para o diagnóstico</b>. Pergunta do enunciado: há grupos de doentes parecidos?</dd>
+<dt>Distância de Gower</dt><dd>Para agrupar é preciso medir quão diferentes são duas crianças. Com variáveis mistas usa-se Gower: nas numéricas, a diferença a dividir pela amplitude; nas categóricas, 0 se iguais e 1 se diferentes; no fim faz a média. Ignora os valores em falta.</dd>
+<dt>Clustering hierárquico e dendrograma</dt><dd>Começa com cada criança no seu grupo e vai juntando os dois grupos mais próximos, até ficar um só. O desenho dessas junções é o dendrograma; corta-se no número de grupos k. Na <b>ligação completa</b>, a distância entre dois grupos é a do par de crianças mais afastado.</dd>
+<dt>Silhueta</dt><dd>Para cada criança compara a distância ao seu grupo com a distância ao grupo vizinho. De −1 a 1; quanto maior, mais bem separados os grupos. Usa-se para escolher k. <span class="nt">No trabalho:</span> k = 4, silhueta 0,289.</dd>
+<dt>ARI (índice de Rand ajustado)</dt><dd>Mede quanto duas divisões coincidem (os grupos encontrados e o diagnóstico), descontando o acaso: 0 é acaso, 1 é igual. <span class="nt">No trabalho:</span> 0,265 com os 4 grupos; dividir só pelo sopro dá 0,743. Os grupos separam-se pelo sopro e pelo sexo; sem o sopro na distância, o ARI cai para 0,001.</dd>
+</dl>
+
+<h3>2.7 Importância e seleção de variáveis (o objetivo principal)</h3>
+<dl class="gloss">
+<dt>Filtro, embedded e wrapper</dt><dd>As três famílias de métodos. <b>Filtro:</b> avalia cada variável sem modelo (informação mútua, efeito bivariado). <b>Embedded:</b> a importância sai de dentro de um modelo já treinado (Random Forest). <b>Wrapper:</b> experimenta conjuntos de variáveis com um modelo e vê qual prevê melhor.</dd>
+<dt>Importância de Gini</dt><dd>O Gini mede a "mistura" de classes num grupo (0 = todos da mesma classe). A importância de Gini soma quanto cada variável reduz essa mistura nas divisões das árvores da Random Forest. Favorece variáveis contínuas, que têm muitos pontos de corte.</dd>
+<dt>Importância por permutação</dt><dd>Baralhamos os valores de uma variável nos dados de teste e vemos quanto cai a AUC. Se cai muito, o modelo precisava dela. Não tem o problema do Gini.</dd>
+<dt>Seleção forward (wrapper)</dt><dd>Começa sem variáveis e junta, em cada passo, a que mais sobe a AUC. <span class="nt">No trabalho:</span> só o sopro dá AUC 0,909; com motivo, FC e B2 chega a 0,940, o mesmo que com todas.</dd>
+<dt>Ranking de consenso</dt><dd>A posição média de cada variável nos cinco rankings (informação mútua, efeito bivariado, Gini, permutação, forward). <span class="nt">No trabalho:</span> com todas: sopro, motivo, FC, B2; sem sopro: B2, FC, motivo.</dd>
+</dl>
+
+<h3>2.8 Modelos</h3>
+<dl class="gloss">
+<dt>Árvore de decisão</dt><dd>Faz perguntas em sequência ("tem sopro?", "a B2 está alterada?") e em cada folha dá a proporção de anormais. Em cada passo escolhe a pergunta que mais separa as classes (Gini). Fácil de ler, parecida com um fluxograma clínico. Hiperparâmetros: profundidade, mínimo de casos por folha, poda.</dd>
+<dt>SVM (máquina de vetores de suporte)</dt><dd>Procura a fronteira que separa as duas classes com a maior <b>margem</b> (a maior distância aos casos mais próximos). O <b>kernel RBF</b> permite fronteiras curvas. Dá distâncias à fronteira, que convertemos em probabilidades (método de Platt). Hiperparâmetros: C (quanto tolera erros) e γ (quão curva é a fronteira).</dd>
+<dt>Redes bayesianas e Naive Bayes</dt><dd>Uma rede bayesiana é um grafo de variáveis ligadas por probabilidades. O Naive Bayes é a rede mais simples: o diagnóstico liga a todas as variáveis, que se supõem independentes entre si sabendo o diagnóstico ("ingénuo", porque raramente é verdade). Calcula a probabilidade de ser anormal pela regra de Bayes. As numéricas entram em categorias; um valor em falta vira a categoria "Omisso".</dd>
+<dt>Regressão logística</dt><dd>Modelo linear que dá a probabilidade de ser anormal. Os coeficientes transformam-se em odds ratios, fáceis de explicar. Hiperparâmetro: C (regularização, que trava coeficientes exagerados).</dd>
+<dt>Random Forest e bagging</dt><dd><b>Bagging</b>: treinar muitos modelos, cada um numa amostra diferente dos dados (tirada com reposição), e fazer a média. A Random Forest faz isto com centenas de árvores e, em cada divisão, sorteia as variáveis que cada árvore pode usar. A média de muitas árvores é mais estável do que uma árvore só. Hiperparâmetros: variáveis por divisão, mínimo de casos por folha.</dd>
+<dt>Baselines (referências)</dt><dd>Regras muito simples que um modelo tem de bater para valer a pena. <span class="nt">No trabalho:</span> "dizer sempre Normal" (AUC 0,5) e a regra "tem sopro, é anormal" (AUC 0,912).</dd>
+<dt>Hiperparâmetros</dt><dd>Escolhas do modelo que não se aprendem dos dados (a profundidade da árvore, o C da SVM). Escolhem-se experimentando várias combinações numa validação interna.</dd>
+</dl>
+
+<h3>2.9 Avaliação</h3>
+<dl class="gloss">
+<dt>Treino e teste</dt><dd>Treina-se o modelo numa parte dos dados e mede-se o desempenho noutra que ele nunca viu, para não sermos enganados pelo sobreajuste.</dd>
+<dt>Validação cruzada (k partições)</dt><dd>Divide-se os dados em k partes; treina-se em k − 1 e testa-se na que ficou de fora; repete-se k vezes, até cada parte ter sido teste uma vez. <span class="nt">No trabalho:</span> k = 10. Cada criança é prevista uma vez, por um modelo que não a viu.</dd>
+<dt>Estratificada</dt><dd>Cada partição tem a mesma proporção de doentes do que os dados todos (35%; 8% sem sopro).</dd>
+<dt>Aninhada</dt><dd>Dentro das 9 partes de treino faz-se outra validação cruzada (3 partições) só para escolher os hiperparâmetros. Assim a parte de teste nunca é usada para afinar o modelo, e o resultado não sai otimista.</dd>
+<dt>Fuga de informação (<i>data leakage</i>) e Pipeline</dt><dd>Fuga: usar, sem querer, informação do teste no treino (por exemplo, calcular a mediana para preencher omissos com todos os dados). O <i>Pipeline</i> do scikit-learn encadeia preenchimento, padronização e modelo, e garante que tudo é calculado só com o treino de cada partição.</dd>
+<dt>Matriz de confusão</dt><dd>Tabela que cruza a resposta verdadeira com a prevista. Tem quatro casas:
+<table class="mini">
+<tr><th></th><th>Previsto Anormal</th><th>Previsto Normal</th></tr>
+<tr><td><b>Realmente Anormal</b></td><td>Verdadeiro positivo (VP): doente apanhado</td><td>Falso negativo (FN): doente falhado</td></tr>
+<tr><td><b>Realmente Normal</b></td><td>Falso positivo (FP): falso alarme</td><td>Verdadeiro negativo (VN): saudável bem classificado</td></tr>
+</table>
+<span class="nt">No trabalho:</span> Random Forest com todas as crianças: VP 2 775, FN 469, FP 143, VN 5 844. Os FN são quase todos doentes sem sopro (ver secção 6).</dd>
+<dt>Acerto (exatidão) e taxa de erro</dt><dd>Acerto = (VP + VN) / total; taxa de erro = 1 − acerto. Com classes desequilibradas engana: sem sopro, "dizer sempre Normal" acerta 92% e não apanha nenhum doente. É a resposta ao "porquê?" do enunciado sobre a taxa de erro. <span class="nt">No trabalho:</span> cerca de 93% com todas as crianças (slide 15).</dd>
+<dt>Sensibilidade (recall)</dt><dd>VP / (VP + FN): dos doentes, quantos apanhamos. <span class="nt">No trabalho:</span> Random Forest 0,855 (85,5%).</dd>
+<dt>Especificidade</dt><dd>VN / (VN + FP): dos saudáveis, quantos acertamos. <span class="nt">No trabalho:</span> Random Forest 0,976.</dd>
+<dt>Precisão</dt><dd>VP / (VP + FP): dos que o modelo assinala como doentes, quantos são mesmo. <span class="nt">No trabalho:</span> 0,95 com todas; só 0,13 a 0,15 sem sopro (1 doente em cada 7 assinalados).</dd>
+<dt>F1</dt><dd>Média harmónica da precisão e da sensibilidade: só é alta se as duas forem altas.</dd>
+<dt>Exatidão equilibrada</dt><dd>A média da sensibilidade e da especificidade. Não é enganada pelo desequilíbrio: "dizer sempre Normal" dá 0,5.</dd>
+<dt>Curva ROC</dt><dd>Para cada limiar possível, marca a sensibilidade (eixo y) contra os falsos alarmes, 1 − especificidade (eixo x). Quanto mais a curva se aproxima do canto superior esquerdo, melhor. A diagonal é o acaso.</dd>
+<dt>AUC</dt><dd>A área debaixo da curva ROC. Quer dizer: a probabilidade de o modelo dar mais probabilidade a um doente do que a um saudável, escolhidos ao acaso. 0,5 é acaso, 1 é perfeito. Não depende do limiar. <span class="nt">No trabalho:</span> RF 0,948, regressão logística 0,942, Naive Bayes 0,939, árvore 0,939, SVM 0,927; sem sopro, no máximo 0,709.</dd>
+<dt>Curva precisão–sensibilidade e AUC-PR</dt><dd>Como a ROC, mas com a precisão no eixo y. É mais exigente quando há poucos doentes. <span class="nt">No trabalho:</span> sem sopro (8% de doentes), a AUC-PR é só 0,24 (relatório, Figura 12).</dd>
+<dt>Limiar de Bayes</dt><dd>Dizer "Anormal" quando a probabilidade passa a <b>prevalência do treino</b> (35% com todas; 8% sem sopro), e não 0,5. Pela teoria da decisão de Bayes, equivale a dar mais custo a falhar um doente do que a um falso alarme.</dd>
+</dl>
+
+<h3>2.10 Interpretação e conclusões</h3>
+<dl class="gloss">
+<dt>SHAP (só no relatório)</dt><dd>Reparte a previsão de cada criança pelas variáveis (valores de Shapley, da teoria dos jogos): diz quanto e em que sentido cada variável contou. A média em valor absoluto dá a importância global. <span class="nt">No trabalho:</span> nas 75 crianças sem sopro com a B2 alterada, a B2 sobe a probabilidade de ser anormal em cerca de 40 pontos.</dd>
+<dt>Associação não é causalidade</dt><dd>Uma variável que ajuda a prever não é necessariamente a causa da doença. O sopro é um sinal da doença, não a causa.</dd>
+<dt>Generalização</dt><dd>Se o modelo funciona noutros dados. A validação cruzada mede-o dentro do mesmo hospital; para outro hospital seria precisa validação externa.</dd>
 </dl>
 
 <!-- ================================================================ -->
@@ -322,6 +419,10 @@
 <tr><td>Acerto com todas (todos os modelos) / sem sopro: RF, SVM, sempre "Normal"</td><td>cerca de 93% / 62%, 88%, 92%</td></tr>
 <tr><td>Wrapper: AUC só com sopro / com 4 variáveis</td><td>0,909 / 0,940</td></tr>
 <tr><td>SHAP da B2 alterada (sem sopro)</td><td>cerca de +40 pontos</td></tr>
+<tr><td>Matriz de confusão da Random Forest (todas): VP / FN / FP / VN</td><td>2 775 / 469 / 143 / 5 844</td></tr>
+<tr><td>Falsos negativos da Random Forest: todas / por partição / sem sopro</td><td>469 (14,5%) / cerca de 47 / 172 (33,7%)</td></tr>
+<tr><td>Sensibilidade / especificidade da Random Forest (todas)</td><td>0,855 / 0,976</td></tr>
+<tr><td>Regra 3 × IQR: alturas / pesos anulados (com 1,5 × IQR seriam)</td><td>55 / 42 (196 / 326)</td></tr>
 </table>
 
 <!-- ================================================================ -->
@@ -335,6 +436,97 @@
 <tr><td>Gradient Boosting</td><td>AUC 0,946, igual à Random Forest.</td></tr>
 <tr><td>Análise dos menores de 2 anos</td><td>Têm mais doença (54%), mas o ranking das variáveis quase não mudava (Spearman 0,92).</td></tr>
 </table>
+
+<!-- ================================================================ -->
+<h2 class="nova">6. Perguntas difíceis, com resposta</h2>
+<p>Dúvidas que discutimos depois da entrega e que a professora pode levantar.</p>
+
+<h3>6.1 "Tiveram muitos falsos negativos. O modelo é mau?"</h3>
+<p><b>Resposta curta:</b> "Falhamos 14,5% dos doentes, quase todos sem sopro, porque não temos ECG nem ecocardiograma. Os 469 falsos negativos somam as 10 partições de teste, cerca de 47 por partição."</p>
+<table>
+<tr><th>Todas as crianças (3 244 doentes)</th><th class="r">Falsos negativos</th><th class="r">% dos doentes</th><th class="r">Falsos alarmes</th></tr>
+<tr><td>Árvore de decisão</td><td class="r">448</td><td class="r">13,8%</td><td class="r">215</td></tr>
+<tr><td>Rede bayesiana (Naive Bayes)</td><td class="r">467</td><td class="r">14,4%</td><td class="r">159</td></tr>
+<tr><td>Random Forest</td><td class="r">469</td><td class="r">14,5%</td><td class="r">143</td></tr>
+<tr><td>Regressão logística</td><td class="r">476</td><td class="r">14,7%</td><td class="r">139</td></tr>
+<tr><td>SVM (RBF)</td><td class="r">510</td><td class="r">15,7%</td><td class="r">119</td></tr>
+<tr><td>Regra "tem sopro, é anormal"</td><td class="r">511</td><td class="r">15,8%</td><td class="r">113</td></tr>
+</table>
+<table>
+<tr><th>Só sem sopro (510 doentes)</th><th class="r">Falsos negativos</th><th class="r">% dos doentes</th><th class="r">Falsos alarmes</th></tr>
+<tr><td>Random Forest</td><td class="r">172</td><td class="r">33,7%</td><td class="r">2 233</td></tr>
+<tr><td>Regressão logística</td><td class="r">205</td><td class="r">40,2%</td><td class="r">1 882</td></tr>
+<tr><td>Rede bayesiana (Naive Bayes)</td><td class="r">240</td><td class="r">47,1%</td><td class="r">1 699</td></tr>
+<tr><td>Árvore de decisão</td><td class="r">264</td><td class="r">51,8%</td><td class="r">1 403</td></tr>
+<tr><td>SVM (RBF)</td><td class="r">410</td><td class="r">80,4%</td><td class="r">362</td></tr>
+<tr><td>Dizer sempre "Normal"</td><td class="r">510</td><td class="r">100%</td><td class="r">0</td></tr>
+</table>
+<ul>
+<li><b>Quem são os doentes falhados:</b> a regra do sopro falha 511 doentes, praticamente os 510 doentes sem sopro. Os modelos só recuperam 35 a 63 deles. Ou seja, os falsos negativos são quase todos doentes sem sopro, e por isso analisámos esse grupo à parte.</li>
+<li><b>Sem sopro, menos doentes falhados custa muitos falsos alarmes:</b> a Random Forest falha 172 doentes, mas assinala 2 233 saudáveis; a SVM dá poucos alarmes, mas falha 80% dos doentes.</li>
+<li><b>Porque um colega pode ter "só" ~118:</b> o número depende de quantas crianças se testam. Nós testamos todas as 9 231 (cada uma uma vez). Quem faz um só split testa só 20–30% dos dados. Num teste de 25% (cerca de 2 300 crianças), o nosso modelo também daria cerca de 117 falsos negativos (469 × 0,25). Para comparar, compara-se a <b>percentagem</b> de doentes falhados (a nossa: 14,5%, sensibilidade 85,5%). Se a de outro grupo for muito menor, pode vir de uma limpeza diferente (por exemplo, manter os menores de 2 anos, que têm mais doença e mais sopro), de um limiar mais baixo ou de fuga de informação (duplicados entre treino e teste, usar o MOTIVO2).</li>
+</ul>
+
+<h3>6.2 "Porque não baixaram o limiar para falhar menos doentes?"</h3>
+<p>Dá para falhar menos doentes, mas paga-se em falsos alarmes. Random Forest, todas as crianças:</p>
+<table>
+<tr><th>Limiar</th><th class="r">Falsos negativos</th><th class="r">Falsos alarmes</th><th class="r">Acerto</th></tr>
+<tr><td>0,35 (o nosso: a prevalência)</td><td class="r">469 (14,5%)</td><td class="r">144</td><td class="r">93,4%</td></tr>
+<tr><td>0,20</td><td class="r">407 (12,5%)</td><td class="r">327</td><td class="r">92,0%</td></tr>
+<tr><td>0,10</td><td class="r">195 (6,0%)</td><td class="r">2 079</td><td class="r">75,4%</td></tr>
+<tr><td>0,05</td><td class="r">42 (1,3%)</td><td class="r">4 375</td><td class="r">52,2%</td></tr>
+</table>
+<p>Para falhar só 42 doentes, o modelo assinalaria quase metade dos saudáveis. O nosso limiar (0,35) já está abaixo de 0,5 de propósito, para dar mais peso a não falhar doentes. O limiar certo depende do custo clínico de cada erro, que é uma decisão médica.</p>
+
+<h3>6.3 "Fizeram um split? Testaram nos dados de treino?"</h3>
+<p>Não testámos nos dados de treino. Fizemos 10 splits: a validação cruzada de 10 partições. As 9 231 crianças são divididas em 10 partes de cerca de 923 (cada uma com 35% de doentes); em cada ronda o modelo treina em 9 partes e é testado na que ficou de fora. No fim, cada criança foi testada exatamente uma vez, por um modelo que nunca a viu. Falsos negativos da Random Forest em cada partição de teste: 44, 46, 45, 62, 44, 44, 47, 39, 52 e 46 (total 469).</p>
+
+<h3>6.4 "A validação cruzada foi a melhor opção?"</h3>
+<p>Sim, para este caso:</p>
+<ul>
+<li><b>Usa todos os dados para treinar e para testar.</b> Com um só split de 75/25, um quarto das crianças nunca treina e três quartos nunca são testados. Com só 510 doentes sem sopro, desperdiçar dados pesa.</li>
+<li><b>Não depende da sorte.</b> O mesmo modelo deu entre 39 e 62 falsos negativos conforme a partição: com um só split, podíamos ter apanhado a boa ou a má. O desvio-padrão da AUC entre partições é só cerca de 0,008.</li>
+<li><b>Compara os modelos de forma justa:</b> todos são testados nas mesmas partições. Com diferenças tão pequenas (0,948 contra 0,942), um split diferente podia trocar a ordem.</li>
+<li><b>Aninhada:</b> os hiperparâmetros escolhem-se só dentro do treino, por isso o teste nunca serve para afinar.</li>
+<li><b>Estratificada:</b> todas as partições têm a mesma proporção de doentes (importante sem sopro, com só 8%).</li>
+</ul>
+<table>
+<tr><th>Alternativa</th><th>Porque não</th></tr>
+<tr><td>Um só split treino/teste</td><td>Depende da sorte e desperdiça dados; faz sentido com milhões de registos, não com 9 mil.</td></tr>
+<tr><td>Leave-one-out (testar uma criança de cada vez)</td><td>9 231 treinos por modelo: muito lento, e não ganha nada a 10 partições.</td></tr>
+<tr><td>Validação cruzada repetida (10 × 10)</td><td>Um pouco mais estável, mas 10 vezes mais lenta; com o desvio-padrão já baixo, não muda as conclusões.</td></tr>
+</table>
+<p><b>Limites:</b> demora mais a correr; não há identificador do doente, por isso a mesma criança pode ter uma consulta no treino e outra no teste (resultado um pouco otimista); e tudo é do mesmo hospital (para outro hospital seria precisa validação externa). As duas últimas estão nas limitações do slide 18.</p>
+
+<h3>6.5 "O enunciado pede regressão. Onde está?"</h3>
+<p>O enunciado pede "correlations, regression" na bivariada e "multiple variable regression" na multivariada.</p>
+<ul>
+<li><b>Bivariada:</b> fizemos correlações e associações (Spearman, V de Cramér, Mann–Whitney, ponto-bisserial; slide 9). Uma regressão com uma só variável diria o mesmo.</li>
+<li><b>Multivariada:</b> fizemos uma <b>regressão logística múltipla</b> (a adequada para um alvo Normal/Anormal), com os odds ratios: sopro sistólico 273, B2 hiperfonética 103, FC 1,36 por desvio-padrão. Está no notebook e no relatório (secção 4.3), mas não nos slides, onde a regressão logística só aparece como modelo de previsão.</li>
+</ul>
+<p><b>Resposta curta:</b> "A regressão logística multivariada está no relatório: confirma o ranking, com os maiores odds ratios no sopro sistólico (273), na B2 hiperfonética (103) e na FC (1,36 por cada 12 bpm)."</p>
+
+<h3>6.6 "O 3 × IQR faz sentido? Não estão a tirar dados a mais?"</h3>
+<ul>
+<li>O próprio enunciado sugere o método do IQR para remover outliers, desde que sejam ruído ou valores impossíveis.</li>
+<li>Usámos 3 × IQR, e não 1,5 × IQR, para ser conservador: anulámos 55 alturas e 42 pesos (menos de 1% dos registos); com 1,5 × IQR seriam 196 e 326.</li>
+<li>Aplicámo-lo em grupos de 2 anos de idade, porque o que é impossível depende da idade.</li>
+<li>A maioria era mesmo impossível: crianças de 2 anos com 155 cm e 45 kg (parecem medições de adulto), vários "100 cm" repetidos aos 10–12 anos.</li>
+<li><b>Ponto fraco, para responder com honestidade:</b> alguns adolescentes com 110–126 kg e alguns muito baixos (110–116 cm aos 13–15 anos) podem ser reais. São tão poucos que não mudam os resultados.</li>
+</ul>
+
+<h3>6.7 "Os grupos de idade são coerentes?"</h3>
+<p>Sim. Há três agrupamentos, cada um com a sua função:</p>
+<table>
+<tr><th>Agrupamento</th><th>Para quê</th></tr>
+<tr><td>Faixas etárias: 2–5, 6–9, 10–13, 14–19 (no código [2, 6[ … [14, 20[)</td><td>A variável <i>FAIXA_ETARIA</i> (no slide 6 chama-se "idade agrupada"), com os mesmos cortes nos slides, no notebook e no relatório: 3 615, 2 832, 2 188 e 596 crianças. Serve para as análises com categorias (por exemplo o Naive Bayes); os outros modelos usam a idade contínua.</td></tr>
+<tr><td>Grupos de 2 anos (2–3, 4–5, …, com os 16–19 juntos, por terem poucos registos)</td><td>A regra 3 × IQR e o preenchimento pela mediana. O slide 5 diz "dentro de cada idade": quer dizer dentro de cada grupo de 2 anos.</td></tr>
+<tr><td>Ano a ano</td><td>O z-score por idade ("crianças da mesma idade", slide 8).</td></tr>
+</table>
+<p>Pormenor: na Figura 2 do relatório (tensão em falta por idade, nos dados em bruto), o último grupo acaba antes dos 19 anos, por isso ficam de fora 14 registos com 19 anos. Não muda a figura.</p>
+
+<h3>6.8 "Porque não mostraram o SHAP?"</h3>
+<p>Não é pedido no enunciado (que pede filtro, embedded e wrapper, no slide 12), e a sua conclusão principal já está noutros slides: a B2 alterada é rara mas forte nas crianças sem sopro (slides 9, 10, 16 e 18). Está no relatório (secção 4.5): nas 75 crianças sem sopro com B2 alterada, a B2 sobe a probabilidade de ser anormal em cerca de 40 pontos.</p>
 
 </body>
 </html>
