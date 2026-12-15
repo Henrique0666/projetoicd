@@ -56,6 +56,9 @@
   .mensagem { margin-top: auto; border-left: 4px solid var(--vermelho); background: var(--fundo);
               padding: 0.13in 0.25in; font-size: 17pt; line-height: 1.35; }
 
+  .escala-metodo { display: flex; gap: 0.55in; white-space: nowrap; font-size: 16pt; padding-top: 0.1in; padding-bottom: 0.1in; }
+  .escala-metodo span { color: var(--cinza); }
+
   /* diapositivo 2 */
   dl.factos { margin: 0; }
   dl.factos dt { font-size: 30pt; font-weight: 600; color: var(--vermelho); line-height: 1.1; margin-top: 0.22in; }
@@ -72,9 +75,9 @@
   .escalas > div { flex: 1; border-top: 4px solid var(--tinta); padding-top: 0.15in; }
   .escalas > div.alvo { border-top-color: var(--vermelho); }
   .escalas h3 { font-size: 17pt; margin-bottom: 0.02in; }
-  .escalas .def { font-size: 11.5pt; color: var(--cinza); margin: 0 0 0.14in 0; line-height: 1.3; min-height: 0.5in; }
+  .escalas .def { font-size: 11.5pt; color: var(--cinza); margin: 0 0 0.1in 0; line-height: 1.3; min-height: 0.42in; }
   .escalas ul { list-style: none; margin: 0; padding: 0; }
-  .escalas li { font-size: 16pt; padding: 0.045in 0; border-bottom: 1px solid var(--linha); line-height: 1.3; }
+  .escalas li { font-size: 15pt; padding: 0.03in 0; border-bottom: 1px solid var(--linha); line-height: 1.3; }
   .escalas li.sai { color: #6F7786; text-decoration: line-through; }
   .escalas li small { display: block; font-size: 10.5pt; color: var(--cinza); text-decoration: none; }
 
@@ -205,7 +208,11 @@
   <div><h3>Nominal</h3><p class="def">categorias sem ordem</p>
     <ul><li>SOPRO</li><li>B2</li><li>PULSOS</li><li>HDA 1</li><li>MOTIVO1</li><li class="sai">ID</li><li class="sai">HDA2</li><li class="sai">MOTIVO2</li><li class="sai">Convenio</li></ul></div>
 </div>
-<p class="mensagem">A escala decide o método: Spearman e Mann–Whitney nas numéricas, χ² e V de Cramér nas categóricas, distância de Gower quando se misturam. Riscadas: as que vamos retirar.</p>
+<div class="mensagem escala-metodo">
+  <div><span>Numéricas</span> → Spearman, Mann–Whitney</div>
+  <div><span>Categóricas</span> → χ², V de Cramér</div>
+  <div><span>Mistas</span> → distância de Gower</div>
+</div>
 </section>
 
 <!-- 4 -->
