@@ -92,7 +92,11 @@
   td .leve { font-size: 11.5pt; display: block; }
   td.alto { color: var(--vermelho); font-weight: 600; }
   td.baixo { color: var(--azul); font-weight: 600; }
-  .fluxo td { font-size: 16.5pt; padding: 0.12in 0.12in; }
+  .fluxo td { font-size: 17.5pt; padding: 0.17in 0.12in; }
+  .transf td { font-size: 17pt; padding: 0.13in 0.12in; }
+  .transf td:first-child { width: 2.3in; }
+  .selecao { width: 80%; }
+  .selecao td { font-size: 18pt; padding: 0.11in 0.14in; }
   .fluxo td:first-child { width: 46%; color: var(--cinza); }
   .grupos td { font-size: 18pt; padding: 0.16in 0.12in; }
   .fluxo td.vazio { color: #6F7786; font-style: italic; }
@@ -259,12 +263,12 @@
 <section class="slide" data-sec="2">
 <h2>Transformações para uma avaliação pediátrica</h2>
 <div class="corpo">
-  <table>
+  <table class="transf">
     <tr><th>Variável</th><th>Transformação</th></tr>
     <tr><td><b>IMC</b></td><td>Recalculado: peso (kg) / altura (m)²</td></tr>
     <tr><td><b>Faixa etária</b></td><td>Pré-escolar (2–5), escolar (6–9), pré-adolescente (10–13) e adolescente (14–19 anos)</td></tr>
     <tr><td><b>Categoria de IMC</b></td><td>Percentis DGS por idade e sexo: baixo peso &lt; P5; normal P5–P85; excesso de peso &gt; P85 até P95; obesidade &gt; P95</td></tr>
-    <tr><td><b>Pressão arterial</b></td><td>Tabelas pediátricas por idade, sexo e percentil de altura: pré-hipertensão ≥ P90; HTA-1 ≥ P95; HTA-2 &gt; P99 + 5. A partir dos 18 anos, limites adultos.</td></tr>
+    <tr><td><b>Pressão arterial</b></td><td>Tabelas pediátricas por idade, sexo e percentil de altura: pré-hipertensão ≥ P90; <span style="white-space:nowrap">HAS-1 ≥ P95</span>; <span style="white-space:nowrap">HAS-2 &gt; P99 + 5</span>. A partir dos 18 anos, limites adultos.</td></tr>
     <tr><td><b>Pressão de pulso</b></td><td>PAS − PAD</td></tr>
   </table>
 </div>
@@ -275,7 +279,7 @@
 <section class="slide" data-sec="2">
 <h2>A limpeza deixou 9 231 dos 17 873 registos</h2>
 <div class="corpo">
-  <table class="antes-depois">
+  <table class="antes-depois selecao">
     <tr><th>Etapa de seleção</th><th class="n">Excluídos</th><th class="n">Restantes</th></tr>
     <tr><td>Dados em bruto</td><td class="n">—</td><td class="n">17 873</td></tr>
     <tr><td>Sem variável alvo</td><td class="n">1 168</td><td class="n">16 705</td></tr>
