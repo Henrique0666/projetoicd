@@ -110,8 +110,8 @@
   .metodos p { font-size: 16pt; margin: 0 0 0.16in 0; }
 
   /* diapositivo 12: como comparámos os modelos */
-  .lead { font-size: 15pt; color: var(--cinza); margin: -0.14in 0 0.26in 0; max-width: 11.2in; }
-  .lista-modelos { display: flex; gap: 0.5in; margin-bottom: 0.32in; }
+  .lead { font-size: 15pt; color: var(--cinza); margin: -0.14in 0 0.2in 0; max-width: 11.2in; }
+  .lista-modelos { display: flex; gap: 0.5in; margin-bottom: 0.24in; }
   .lista-modelos .rot { display: block; font-size: 12.5pt; color: var(--cinza); margin-bottom: 0.07in; }
   .lista-modelos .chips { display: flex; gap: 0.12in; }
   .modelo { font-size: 15pt; font-weight: 500; padding: 0.07in 0.2in; border-radius: 0.3in; border: 1.5px solid var(--tinta); white-space: nowrap; }
@@ -301,9 +301,9 @@
 
 <!-- 8 -->
 <section class="slide" data-sec="4">
-<h2>Bivariada: o exame cardíaco separa as classes; peso, altura e idade dizem o mesmo</h2>
+<h2>Bivariada: o exame cardíaco separa as classes</h2>
 <div class="cols corpo">
-  <div class="larga"><img src="figuras/02_exame_fisico.png" style="height:4.5in"></div>
+  <div class="larga"><img src="figuras/02_exame_fisico.png" style="height:4.15in"></div>
   <div class="estreita">
     <h3>Associação com o diagnóstico</h3>
     <ul class="notas pequenas">
@@ -324,7 +324,7 @@
 <!-- 9 -->
 <section class="slide" data-sec="4">
 <h2>Informação mútua: o sopro explica 62% da incerteza do diagnóstico</h2>
-<div class="corpo"><img class="central" src="figuras/04_informacao_mutua.png" style="height:3.9in"></div>
+<div class="corpo"><img class="central" src="figuras/04_informacao_mutua.png" style="height:3.72in"></div>
 <p class="mensagem">Nas crianças <b>sem sopro</b>, a B2 passa a ser a mais informativa. Com informação mútua múltipla (mRMR), que retira a redundância, depois do sopro só a <b>B2</b>, o <b>motivo</b> e a <b>FC</b> trazem informação nova.</p>
 </section>
 
@@ -404,7 +404,7 @@
 <!-- 13 -->
 <section class="slide" data-sec="4">
 <h2>Resultados: bons com todas as crianças; sem sopro é difícil</h2>
-<div class="corpo"><img class="central" src="figuras/08_curvas_roc.png" style="height:3.75in">
+<div class="corpo"><img class="central" src="figuras/08_curvas_roc.png" style="height:3.6in">
 <p class="leve" style="text-align:center">Curvas ROC com as previsões da validação cruzada aninhada; o × é a regra do sopro. Com todas as crianças, todos têm sensibilidade ≈ 0,85 e especificidade ≈ 0,97.</p></div>
 <p class="mensagem">A <b>Random Forest</b> tem a maior AUC (0,948), mas a <b>regressão logística</b> fica só 0,006 atrás. Sem sopro, nenhum modelo passa de <b>0,71</b>.</p>
 </section>
@@ -412,7 +412,7 @@
 <!-- 14 -->
 <section class="slide" data-sec="4">
 <h2>A árvore aprendida faz as perguntas do cardiologista: sopro, B2, FC</h2>
-<div class="corpo"><img class="central" src="figuras/06_arvore.png" style="height:4.3in"></div>
+<div class="corpo"><img class="central" src="figuras/06_arvore.png" style="height:3.7in"></div>
 <p class="mensagem">Com sopro, 96% são anormais. Sem sopro, a B2 alterada sobe o risco de 7% para cerca de dois terços. Árvore com 3 níveis, só para mostrar a lógica.</p>
 </section>
 
