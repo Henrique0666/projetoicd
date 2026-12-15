@@ -224,7 +224,7 @@ tr.sep td { border-top: 1pt solid #1f4e79; }
 <tr><td class="c">7</td><td>Curvas de IMC e tabelas de tensão só a partir dos 2 anos; tensão em falta em quase todos os bebés</td><td>Critério de inclusão: 2 ≤ IDADE &lt; 20</td></tr>
 <tr><td class="c">8</td><td>FC com intervalos em texto (“80-90”)</td><td>Usar o ponto médio do intervalo</td></tr>
 <tr><td class="c">9</td><td>Zeros no peso, altura e IMC; valores impossíveis</td><td>Limites fisiológicos, PAS &gt; PAD e regra 3 × IQR por idade; o que falhar passa a omisso</td></tr>
-<tr><td class="c">10</td><td>Registos sem peso ou sem altura válidos (~23%)</td><td>Remover (indicação da docente)</td></tr>
+<tr><td class="c">10</td><td>Registos sem peso ou sem altura válidos (~23%)</td><td>Remover</td></tr>
 <tr><td class="c">11</td><td>IMC arredondado e em falta quando o peso ou a altura são 0</td><td>Recalcular e classificar pelos percentis da DGS</td></tr>
 <tr><td class="c">12</td><td>PPA com #VALUE!, Não Calculado e calculada com a idade errada</td><td>Recalcular para todos os registos</td></tr>
 <tr><td class="c">13</td><td>Convenio com 439 categorias, informação administrativa</td><td>Remover</td></tr>
@@ -236,7 +236,7 @@ tr.sep td { border-top: 1pt solid #1f4e79; }
 <p>A limpeza foi feita passo a passo, verificando depois de cada passo quantos registos ficavam (Tabela 7), para controlar o impacto de cada remoção.</p>
 
 <h2 id="s2-1">2.1 Limpeza, Idade e Critério de Inclusão</h2>
-<p><b>Colunas e registos sem alvo.</b> Começámos por retirar o <span class="v">ID</span>, a <span class="v">HDA2</span> e o <span class="v">MOTIVO2</span>, e os 1 168 registos sem diagnóstico (ficam 16 705). O <span class="v">MOTIVO2</span> saiu por indicação da docente: é um sub-motivo do <span class="v">MOTIVO1</span> e algumas categorias quase dão a resposta (<i>6 - sopro</i> tem 72% de anormais, porque é o próprio sopro que levou ao encaminhamento). Com ele, os modelos teriam um atalho sem interesse clínico.</p>
+<p><b>Colunas e registos sem alvo.</b> Começámos por retirar o <span class="v">ID</span>, a <span class="v">HDA2</span> e o <span class="v">MOTIVO2</span>, e os 1 168 registos sem diagnóstico (ficam 16 705). O <span class="v">MOTIVO2</span> saiu porque é um sub-motivo do <span class="v">MOTIVO1</span> e algumas categorias quase dão a resposta (<i>6 - sopro</i> tem 72% de anormais, porque é o próprio sopro que levou ao encaminhamento). Com ele, os modelos teriam um atalho sem interesse clínico.</p>
 <p><b>Categorias e duplicados.</b> Uniformizámos as grafias (por exemplo, <i>Masculino</i> passa a <i>M</i> e <i>Normais</i> a <i>Normal</i>) e só depois removemos os duplicados, porque <i>M</i> e <i>Masculino</i> só são reconhecidos como iguais depois de uniformizados. Saíram 275 duplicados (ficam 16 430). <i>SEXO = Indeterminado</i> passou a valor em falta.</p>
 <p><b>Datas e idade.</b> Convertemos os números de série do Excel a partir de 30/12/1899 e recuámos um século os anos de dois dígitos que davam depois de 2025. A idade passou a ser sempre (Atendimento − DN) / 365,25. A <span class="v">IDADE</span> original não acrescenta nada: está sempre ~3,8% acima e, quando as datas não permitem calcular a idade, também falta ou é inválida.</p>
 <p><b>Critério de inclusão.</b> Ficam os registos dos <b>2 aos 19 anos</b> (2 ≤ IDADE &lt; 20), como no Paper #2. As curvas de IMC da DGS só começam nos 2 anos e a tensão arterial falta em ~95% dos bebés. Saíram 775 registos sem idade válida (sem datas, nascimento depois da consulta ou idade ≥ 20) e 3 681 registos de crianças com menos de 2 anos, que não são usados nas análises seguintes.</p>
@@ -253,7 +253,7 @@ tr.sep td { border-top: 1pt solid #1f4e79; }
 <tr><td>Altura / Peso</td><td>3 × IQR dentro do grupo de idade</td><td class="r">55 / 42</td></tr>
 <tr><td>Peso + Altura + IMC</td><td>IMC &lt; 10 ou &gt; 65 kg/m²</td><td class="r">13</td></tr>
 </tbody></table></div>
-<p><b>Registos sem peso ou sem altura.</b> Por indicação da docente, não imputámos o peso nem a altura: removemos os <b>2 743 registos (22,9%)</b> em que faltava um deles. Sem estas medidas não há IMC nem percentil de altura para classificar a tensão arterial, e preenchê-las seria pouco fiável, porque dependem muito da idade e do sexo. A remoção não enviesa o alvo: há 37,0% de anormais nos registos removidos e 35,1% nos que ficam.</p>
+<p><b>Registos sem peso ou sem altura.</b> Não imputámos o peso nem a altura: removemos os <b>2 743 registos (22,9%)</b> em que faltava um deles. Sem estas medidas não há IMC nem percentil de altura para classificar a tensão arterial, e preenchê-las seria pouco fiável, porque dependem muito da idade e do sexo. A remoção não enviesa o alvo: há 37,0% de anormais nos registos removidos e 35,1% nos que ficam.</p>
 
 <h2 id="s2-2">2.2 Novas Variáveis Clínicas</h2>
 <ul>

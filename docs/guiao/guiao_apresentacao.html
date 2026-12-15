@@ -83,7 +83,7 @@
 <h3><span>5</span>A lista de alterações: o que mudámos e porquê</h3>
 <p class="dizer">Esta é a lista de alterações que o enunciado pede. Retirámos o ID, a HDA2 (96% em falta), o MOTIVO2 e o Convenio; uniformizámos as categorias; removemos duplicados e registos sem diagnóstico; recalculámos a idade; os valores impossíveis passaram a "em falta"; e não preenchemos nada nesta fase.</p>
 <div class="qa"><p class="q">Porque tiraram os registos sem peso ou altura, e o MOTIVO2?</p>
-<p>Indicação da professora. E não enviesa o alvo: nos removidos há 37% de anormais, nos que ficam 35%. O MOTIVO2 repete o MOTIVO1 e algumas categorias quase dão a resposta.</p></div>
+<p>Sem peso e altura não há IMC nem percentil para classificar a tensão, e imputá-los seria pouco fiável. E não enviesa o alvo: nos removidos há 37% de anormais, nos que ficam 35%. O MOTIVO2 repete o MOTIVO1 e algumas categorias quase dão a resposta.</p></div>
 <div class="qa"><p class="q">Como detetaram os valores impossíveis? Porque 3 × IQR?</p>
 <p>Limites fisiológicos largos (por exemplo FC entre 40 e 210), PAS maior do que PAD, IMC entre 10 e 65 e a regra 3 × IQR dentro de cada grupo de idade. Usámos 3 × IQR e não 1,5 para não tirar crianças reais muito altas ou obesas: só sai o que é impossível.</p></div>
 <div class="qa"><p class="q">Porque removeram os duplicados só depois de uniformizar?</p>
@@ -160,9 +160,9 @@
 <div class="qa"><p class="q">O que é a validação cruzada aninhada?</p>
 <p>10 partes: 9 treinam, 1 avalia. Dentro das 9 de treino, outra validação com 3 partes escolhe os hiperparâmetros. A parte que avalia nunca é usada para escolher nada.</p></div>
 <div class="qa"><p class="q">E os valores em falta?</p>
-<p>A árvore, a Random Forest e o Naive Bayes aceitam-nos (indicação da professora). Na regressão logística e na SVM preenchemos com a mediana do grupo de idade, calculada só no treino.</p></div>
+<p>A árvore, a Random Forest e o Naive Bayes aceitam-nos sem preenchimento. Na regressão logística e na SVM preenchemos com a mediana do grupo de idade, calculada só no treino.</p></div>
 <div class="qa"><p class="q">Porque calculam a AUC com as previsões todas juntas?</p>
-<p>Indicação da professora e artigo "apples to apples": a média das partições é instável. Cada criança é prevista uma vez, por um modelo que não a viu.</p></div>
+<p>O artigo "apples to apples" (Forman e Scholz) mostra que a média das partições é instável. Cada criança é prevista uma vez, por um modelo que não a viu.</p></div>
 </div>
 
 <div class="slide">
