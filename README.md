@@ -10,15 +10,15 @@ Projeto prático da unidade curricular de **Introdução à Ciência de Dados (I
 
 ## Objetivo
 
-Identificar as variáveis mais importantes para distinguir crianças com patologia cardíaca (`NORMAL X ANORMAL`) e comparar modelos de classificação (árvore de decisão, SVM, redes bayesianas e outros), a partir de 17 873 registos de consultas de cardiologia pediátrica do Real Hospital Português (Recife, Brasil).
+Identificar as variáveis mais importantes para distinguir crianças com patologia cardíaca (`NORMAL X ANORMAL`) e comparar modelos de classificação (árvore de decisão, SVM, Naive Bayes, regressão logística e Random Forest), a partir de 17 873 registos de consultas de cardiologia pediátrica do Real Hospital Português (Recife, Brasil).
 
 ## Principais resultados
 
-* Depois do pré-processamento ficam **9 231 registos de consultas dos 2 aos 19 anos** (35,1% anormais). Os registos com menos de 2 anos são excluídos e não são usados nas análises seguintes. Seguindo as indicações da docente, o `MOTIVO2` e os registos sem peso ou altura foram removidos, os modelos que aceitam valores em falta (árvore, Random Forest, redes bayesianas) usam-nos sem preenchimento, e as métricas são calculadas sobre as previsões juntas.
+* Depois do pré-processamento ficam **9 231 registos de consultas dos 2 aos 19 anos** (35,1% anormais). Os registos com menos de 2 anos são excluídos e não são usados nas análises seguintes. Seguindo as indicações da docente, o `MOTIVO2` e os registos sem peso ou altura foram removidos, os modelos que aceitam valores em falta (árvore, Random Forest e Naive Bayes) usam-nos sem preenchimento, e as métricas são calculadas sobre as previsões juntas.
 * O **sopro** explica 62% da incerteza do diagnóstico (informação mútua normalizada); sozinho dá AUC 0,91.
 * Seguem-se o **motivo da consulta**, a **frequência cardíaca** e a **2.ª bulha (B2)**. **Sem sopro, a B2 é o sinal mais importante.**
 * A importância aparente do peso e da altura é sobretudo um **efeito da idade**; sexo, IMC e tensão arterial quase não interessam.
-* Comparámos 6 modelos (árvore de decisão, SVM, Naive Bayes, TAN, regressão logística, Random Forest) com validação cruzada aninhada. Melhor AUC: **0,948** com todas as crianças (Random Forest; a regressão logística fica a 0,006) e **0,71** nas crianças sem sopro.
+* Comparámos 5 modelos (árvore de decisão, SVM, Naive Bayes, regressão logística, Random Forest) com validação cruzada aninhada. Melhor AUC: **0,948** com todas as crianças (Random Forest; a regressão logística fica a 0,006) e **0,71** nas crianças sem sopro.
 
 ## Estrutura do repositório
 
@@ -56,14 +56,14 @@ Identificar as variáveis mais importantes para distinguir crianças com patolog
 
 * A **primeira execução demora cerca de 25 minutos** (validação cruzada aninhada das SVM); os resultados ficam em `data/cache/` e as execuções seguintes demoram poucos minutos.
 * As figuras da apresentação geram-se depois de executar o notebook: `python apresentacao/gerar_figuras.py`.
-* Os PDFs (apresentação e guião) foram gerados a partir do HTML com o Chrome em modo *headless* (`--print-to-pdf`).
+* `./entrega/gerar_entrega.sh` recria o ZIP de entrega e os PDFs da apresentação e do guião; requer Chrome/Chromium ou WeasyPrint.
 
 ## Estrutura do relatório
 
 1. **Dados em bruto:** tipos de variáveis (escala de medida), auditoria de qualidade (omissos e o seu mecanismo, erro sistemático da IDADE, valores impossíveis, categorias inconsistentes, duplicados) e lista de alterações.
 2. **Pré-processamento:** idade recalculada pelas datas, critério de inclusão (≥ 2 anos), faixas etárias do Paper #2, limpeza fisiológica (limites + regra 3×IQR por idade), remoção do `MOTIVO2` e dos registos sem peso ou altura, IMC por percentis da DGS e tensão arterial pelo *Fourth Report*.
 3. **Descrição dos dados limpos:** distribuições por classe, confundimento pela idade e correlações.
-4. **Análise:** bivariada (testes e medidas de efeito), informação mútua (univariada e mRMR), *clustering* com distância de Gower e k-medoides, seleção de variáveis (filtro, *embedded*, *wrapper*, consenso, *odds ratios*), modelos preditivos com validação cruzada aninhada, interpretação (árvore, rede bayesiana TAN, SHAP).
+4. **Análise:** bivariada (testes e medidas de efeito), informação mútua (univariada e mRMR), *clustering* hierárquico com distância de Gower e ligação completa, seleção de variáveis (filtro, *embedded*, *wrapper*, consenso, *odds ratios*), modelos preditivos com validação cruzada aninhada, interpretação (árvore e SHAP).
 5. **Discussão e conclusões:** comparação com o fluxograma clínico e com o Paper #2, escolha do modelo, limitações e referências.
 
 ## Organização do trabalho no git

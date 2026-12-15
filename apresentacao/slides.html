@@ -103,7 +103,6 @@
             linear-gradient(90deg, #F8E4E4 0.6px, transparent 0.6px);
           background-size: 0.5in 0.5in, 0.5in 0.5in, 0.1in 0.1in, 0.1in 0.1in; }
   .capa .traco { position: absolute; left: 0; right: 0; top: 3.35in; width: 100%; height: 1.15in; }
-  .capa .traco path { fill: none; stroke: var(--vermelho); stroke-width: 2.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   .capa-texto { position: absolute; left: 0.8in; top: 0.85in; right: 0.8in; }
   .capa h1 { font-size: 46pt; font-weight: 600; margin: 0; line-height: 1.05; letter-spacing: -0.5pt; }
   .capa .sub { font-size: 21pt; margin: 0.35in 0 0 0; color: var(--cinza); }
@@ -122,7 +121,7 @@
     <h1>Previsão de cardiopatias em crianças</h1>
     <p class="sub">Que variáveis ajudam a distinguir as crianças com patologia cardíaca?</p>
   </div>
-  <svg class="traco" viewBox="0 0 1280 110" preserveAspectRatio="none"><path d="M0 70 L40 70 Q52 61 64 70 L78 70 L84 77 L92 12 L100 86 L106 70 L128 70 Q146 54 164 70 L213 70 L253 70 Q265 61 277 70 L291 70 L297 77 L305 12 L313 86 L319 70 L341 70 Q359 54 377 70 L426 70 L466 70 Q478 61 490 70 L504 70 L510 77 L518 12 L526 86 L532 70 L554 70 Q572 54 590 70 L639 70 L679 70 Q691 61 703 70 L717 70 L723 77 L731 12 L739 86 L745 70 L767 70 Q785 54 803 70 L852 70 L892 70 Q904 61 916 70 L930 70 L936 77 L944 12 L952 86 L958 70 L980 70 Q998 54 1016 70 L1065 70 L1105 70 Q1117 61 1129 70 L1143 70 L1149 77 L1157 12 L1165 86 L1171 70 L1193 70 Q1211 54 1229 70 L1278 70 L1318 70 Q1330 61 1342 70 L1356 70 L1362 77 L1370 12 L1378 86 L1384 70 L1406 70 Q1424 54 1442 70 L1491 70"/></svg>
+  <svg class="traco" viewBox="0 0 1280 110" preserveAspectRatio="none"><path fill="none" stroke="#C44E52" stroke-width="2.4" stroke-linejoin="round" d="M0 70 L40 70 Q52 61 64 70 L78 70 L84 77 L92 12 L100 86 L106 70 L128 70 Q146 54 164 70 L213 70 L253 70 Q265 61 277 70 L291 70 L297 77 L305 12 L313 86 L319 70 L341 70 Q359 54 377 70 L426 70 L466 70 Q478 61 490 70 L504 70 L510 77 L518 12 L526 86 L532 70 L554 70 Q572 54 590 70 L639 70 L679 70 Q691 61 703 70 L717 70 L723 77 L731 12 L739 86 L745 70 L767 70 Q785 54 803 70 L852 70 L892 70 Q904 61 916 70 L930 70 L936 77 L944 12 L952 86 L958 70 L980 70 Q998 54 1016 70 L1065 70 L1105 70 Q1117 61 1129 70 L1143 70 L1149 77 L1157 12 L1165 86 L1171 70 L1193 70 Q1211 54 1229 70 L1278 70 L1318 70 Q1330 61 1342 70 L1356 70 L1362 77 L1370 12 L1378 86 L1384 70 L1406 70 Q1424 54 1442 70 L1491 70"/></svg>
   <div class="capa-info">
     <p><b>Grupo G:</b> Gonçalo Bexiga e Henrique Oliveira</p>
     <p>Introdução à Ciência de Dados, Mestrado em Inteligência Artificial, FCUP</p>
@@ -201,23 +200,21 @@
 <section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="feita"><span>2. Pré-processamento</span></div><div class="feita"><span>3. Descrição</span></div><div class="atual"><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>O sopro explica 62% da incerteza do diagnóstico</h2>
 <img class="central" src="figuras/04_informacao_mutua.png" style="height:4.45in">
 <p class="remate">Nas crianças <b>sem sopro</b>, a segunda bulha (<b>B2</b>) passa a ser a variável mais informativa.</p><div class="pag">7</div></section>
-<section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="feita"><span>2. Pré-processamento</span></div><div class="feita"><span>3. Descrição</span></div><div class="atual"><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>Sem ver o diagnóstico, os grupos formam-se à volta do sopro</h2>
+<section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="feita"><span>2. Pré-processamento</span></div><div class="feita"><span>3. Descrição</span></div><div class="atual"><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>O clustering misto não encontra grupos clínicos nítidos</h2>
 <div class="cols">
   <div class="larga">
-    <table class="grupos">
-      <tr><th>Grupo</th><th>Sopro</th><th>Sexo</th><th>% das crianças</th><th>% anormais</th></tr>
-      <tr><td>A</td><td>sim</td><td>raparigas</td><td>11%</td><td class="alto">97%</td></tr>
-      <tr><td>B</td><td>sim</td><td>rapazes</td><td>19%</td><td class="alto">95%</td></tr>
-      <tr><td>C</td><td>não</td><td>raparigas</td><td>30%</td><td class="baixo">11%</td></tr>
-      <tr><td>D</td><td>não</td><td>rapazes</td><td>40%</td><td class="baixo">8%</td></tr>
-    </table>
-    <p class="leve">k-medoides com distância de Gower, k = 4 (melhor silhueta). Sem a variável sopro, os grupos só separam rapazes de raparigas.</p>
+    <h3>Gower + hierárquico (ligação completa)</h3>
+    <ul class="notas">
+      <li>Amostra estratificada de 3 500 registos; o diagnóstico não entra na distância</li>
+      <li><b>k = 8:</b> maior silhueta testada (0,38), mas concordância baixa com o diagnóstico (ARI 0,16)</li>
+      <li>Sem usar a variável sopro: <b>ARI 0,06</b>; os grupos continuam a refletir sobretudo sexo e motivo</li>
+    </ul>
   </div>
   <div class="estreita">
     <ul class="notas">
-      <li><b>Distância de Gower:</b> aceita números, categorias e valores em falta</li>
-      <li>O <b>sopro</b> é a única divisão natural ligada à doença</li>
-      <li>O <b>sexo</b> aparece porque pesa muito na distância, não por ter relação com a doença (34% e 36% de anormais)</li>
+      <li><b>Gower</b> combina variáveis numéricas, categóricas e omissos</li>
+      <li>Alguns grupos com sopro sistólico têm muitos casos anormais, mas a partição global é fraca</li>
+      <li>O resultado é descritivo; não deve ser interpretado como segmentação clínica</li>
     </ul>
   </div>
 </div><div class="pag">8</div></section>
@@ -244,11 +241,11 @@
     <p class="leve">Sem sopro, os métodos concordam menos.</p>
   </div>
 </div><div class="pag">9</div></section>
-<section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="feita"><span>2. Pré-processamento</span></div><div class="feita"><span>3. Descrição</span></div><div class="atual"><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>Avaliámos seis modelos exatamente da mesma forma</h2>
+<section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="feita"><span>2. Pré-processamento</span></div><div class="feita"><span>3. Descrição</span></div><div class="atual"><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>Avaliámos cinco modelos exatamente da mesma forma</h2>
 <div class="cols">
   <div class="estreita">
     <h3>Pedidos no enunciado</h3>
-    <p>Árvore de decisão<br>SVM<br>Rede bayesiana (Naive Bayes e TAN)</p>
+    <p>Árvore de decisão<br>SVM<br>Naive Bayes</p>
     <h3>De comparação</h3>
     <p>Regressão logística<br>Random Forest<br>Regra "tem sopro, é anormal"</p>
   </div>
@@ -269,7 +266,7 @@
 </div><div class="pag">10</div></section>
 <section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="feita"><span>2. Pré-processamento</span></div><div class="feita"><span>3. Descrição</span></div><div class="atual"><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>Bons resultados com todas as crianças; sem sopro é difícil</h2>
 <img class="central" src="figuras/05_auc_modelos.png" style="height:3.85in">
-<p class="remate">A <b>Random Forest</b> é a melhor (0,948), mas a <b>regressão logística</b> fica só 0,006 atrás. Sem sopro, nenhum modelo passa de <b>0,71</b>.</p>
+<p class="remate">A <b>Random Forest</b> tem a maior AUC (0,948), mas a <b>regressão logística</b> fica só 0,006 atrás. Sem sopro, nenhum modelo passa de <b>0,71</b>.</p>
 <p class="leve" style="text-align:center">A vermelho, os modelos pedidos no enunciado.</p><div class="pag">11</div></section>
 <section class="slide "><div class="seccoes"><div class="feita"><span>1. Dados em bruto</span></div><div class="feita"><span>2. Pré-processamento</span></div><div class="feita"><span>3. Descrição</span></div><div class="atual"><span>4. Análise</span></div><div class=""><span>5. Conclusões</span></div></div><h2>A árvore aprendida faz as perguntas do cardiologista: sopro, B2, FC</h2>
 <img class="central" src="figuras/06_arvore.png" style="height:4.6in">
@@ -308,7 +305,7 @@
 </div><div class="pag">15</div></section>
 <section class="slide capa fim">
   <div class="fim-texto"><p class="fim1">Fim</p><p class="fim2">Obrigado</p></div>
-  <svg class="traco" viewBox="0 0 1280 110" preserveAspectRatio="none"><path d="M0 70 L40 70 Q52 61 64 70 L78 70 L84 77 L92 12 L100 86 L106 70 L128 70 Q146 54 164 70 L213 70 L253 70 Q265 61 277 70 L291 70 L297 77 L305 12 L313 86 L319 70 L341 70 Q359 54 377 70 L426 70 L466 70 Q478 61 490 70 L504 70 L510 77 L518 12 L526 86 L532 70 L554 70 Q572 54 590 70 L639 70 L679 70 Q691 61 703 70 L717 70 L723 77 L731 12 L739 86 L745 70 L767 70 Q785 54 803 70 L852 70 L892 70 Q904 61 916 70 L930 70 L936 77 L944 12 L952 86 L958 70 L980 70 Q998 54 1016 70 L1065 70 L1105 70 Q1117 61 1129 70 L1143 70 L1149 77 L1157 12 L1165 86 L1171 70 L1193 70 Q1211 54 1229 70 L1278 70 L1318 70 Q1330 61 1342 70 L1356 70 L1362 77 L1370 12 L1378 86 L1384 70 L1406 70 Q1424 54 1442 70 L1491 70"/></svg>
+  <svg class="traco" viewBox="0 0 1280 110" preserveAspectRatio="none"><path fill="none" stroke="#C44E52" stroke-width="2.4" stroke-linejoin="round" d="M0 70 L40 70 Q52 61 64 70 L78 70 L84 77 L92 12 L100 86 L106 70 L128 70 Q146 54 164 70 L213 70 L253 70 Q265 61 277 70 L291 70 L297 77 L305 12 L313 86 L319 70 L341 70 Q359 54 377 70 L426 70 L466 70 Q478 61 490 70 L504 70 L510 77 L518 12 L526 86 L532 70 L554 70 Q572 54 590 70 L639 70 L679 70 Q691 61 703 70 L717 70 L723 77 L731 12 L739 86 L745 70 L767 70 Q785 54 803 70 L852 70 L892 70 Q904 61 916 70 L930 70 L936 77 L944 12 L952 86 L958 70 L980 70 Q998 54 1016 70 L1065 70 L1105 70 Q1117 61 1129 70 L1143 70 L1149 77 L1157 12 L1165 86 L1171 70 L1193 70 Q1211 54 1229 70 L1278 70 L1318 70 Q1330 61 1342 70 L1356 70 L1362 77 L1370 12 L1378 86 L1384 70 L1406 70 Q1424 54 1442 70 L1491 70"/></svg>
 </section>
 </body>
 </html>
