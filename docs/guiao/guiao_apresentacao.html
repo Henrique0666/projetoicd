@@ -42,86 +42,106 @@
 
 <div class="nota"><b>A ideia central, numa frase:</b> o diagnóstico depende sobretudo do <b>sopro</b>; depois vêm o <b>motivo da consulta</b>, a <b>frequência cardíaca (FC)</b> e a <b>segunda bulha (B2)</b>. Nas crianças sem sopro, a B2 e a FC são o que conta, mas os dados só permitem estimar o risco. Se nos perdermos numa resposta, voltamos a esta frase.</div>
 
-<p><b>Divisão:</b> um apresenta os slides 1 a 8 (dados e exploração), o outro os slides 9 a 16 (variáveis, modelos e conclusões). Cerca de 45 segundos por slide, 12 minutos no total.</p>
+<p><b>Divisão:</b> um apresenta os slides 1 a 9 (dados, limpeza e exploração), o outro os slides 10 a 18 (clustering, variáveis, modelos e conclusões). Cerca de 40 segundos por slide, 12 minutos no total.</p>
 
-<p>Em cada slide: <b>Dizer</b> é o que falamos; por baixo estão as perguntas mais prováveis, com resposta curta.</p>
+<p>Os slides seguem os 5 passos do enunciado (a barra no topo de cada slide mostra em qual estamos). Em cada slide: <b>Dizer</b> é o que falamos; por baixo estão as perguntas mais prováveis, com resposta curta. A caixa cinzenta em baixo de cada slide é a mensagem: se só dissermos uma coisa, é essa.</p>
 
 <!-- ================================================================ -->
 <h2>1. Os slides, um a um</h2>
 
 <div class="slide">
 <h3><span>1</span>Capa</h3>
-<p class="dizer">Apresentamo-nos e dizemos a pergunta: que variáveis ajudam a distinguir as crianças com patologia cardíaca.</p>
+<p class="dizer">Apresentamo-nos e dizemos a pergunta: que variáveis ajudam a prever uma patologia cardíaca nas crianças.</p>
 </div>
 
 <div class="slide">
-<h3><span>2</span>17 873 consultas e uma pergunta</h3>
-<p class="dizer">São 17 873 consultas de cardiologia pediátrica de um hospital do Recife (2003 a 2010), com 21 variáveis. Queremos prever Normal ou Anormal. Perguntamos que variáveis importam, o que acontece nas crianças sem sopro e que modelo prevê melhor.</p>
+<h3><span>2</span>Objetivo: ordenar as variáveis que mais predizem uma cardiopatia</h3>
+<p class="dizer">São 17 873 consultas de cardiologia pediátrica de um hospital do Recife, com 21 variáveis, e queremos prever Normal ou Anormal. O objetivo principal, como diz o enunciado, é ordenar as variáveis pela importância. Seguimos os cinco passos pedidos: dados em bruto, pré-processamento, descrição, análise e conclusões.</p>
 <div class="qa"><p class="q">Porque analisam também as crianças sem sopro?</p>
 <p>Porque o sopro, sozinho, já resolve quase tudo. O caso difícil para o médico é quando não há sopro.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>3</span>Os dados em bruto tinham erros escondidos</h3>
-<p class="dizer">Muitos zeros queriam dizer "não medido", havia valores impossíveis (FC de 9 288), a idade do Excel estava errada e a mesma categoria aparecia escrita de várias formas.</p>
+<h3><span>3</span>Classificar as 21 variáveis pela escala de medida</h3>
+<p class="dizer">O primeiro passo foi classificar cada variável pela escala, porque é a escala que decide o método. As medidas e sinais vitais são de rácio, as datas são intervalares, a PPA é ordinal, o diagnóstico é binário e o exame, os sintomas e o motivo são nominais. As riscadas vamos retirar.</p>
+<div class="qa"><p class="q">Porque é que a idade é rácio e as datas intervalares?</p>
+<p>A idade tem zero absoluto (o nascimento) e faz sentido dizer "o dobro da idade". Numa data, o zero é uma convenção do calendário: só as diferenças têm significado.</p></div>
+<div class="qa"><p class="q">E as variáveis que criaram?</p>
+<p>A faixa etária, o IMC por percentil e a tensão por percentil são ordinais; a pressão de pulso é de rácio. O sexo passa a binário depois de limpo.</p></div>
+</div>
+
+<div class="slide">
+<h3><span>4</span>Os dados em bruto tinham erros escondidos</h3>
+<p class="dizer">Com sumários, histogramas e boxplots encontrámos: zeros que queriam dizer "não medido", valores impossíveis (FC de 9 288), a idade do Excel errada, a mesma categoria escrita de várias formas, muitos valores em falta, linhas repetidas e registos sem diagnóstico.</p>
 <div class="qa"><p class="q">Como sabem que a idade estava errada?</p>
 <p>Calculámos a idade pelas datas. A do Excel é sempre cerca de 3,8% maior: no gráfico dá uma reta, não uma nuvem. É um erro de fórmula, por isso recalculámos a idade para todos.</p></div>
-<div class="qa"><p class="q">Que tipos de variáveis há?</p>
-<p><b>Nominais:</b> sexo, sopro, B2, pulsos, motivo, HDA. <b>Ordinais:</b> PPA e as categorias que criámos (faixa etária, IMC e tensão por percentil). <b>Binária:</b> o alvo. <b>Rácio:</b> peso, altura, IMC, FC, PAS, PAD, idade. <b>Intervalar:</b> as datas.</p></div>
 <div class="qa"><p class="q">Os valores em falta são de que tipo?</p>
-<p>A tensão falta sobretudo nos mais novos: é <b>MAR</b> (depende da idade). Por isso, quando preenchemos, usamos a mediana do grupo de idade.</p></div>
+<p>A tensão falta sobretudo nos mais novos: é <b>MAR</b> (depende da idade). Por isso, quando preenchemos, usamos a mediana do grupo de idade. A HDA 1 em falta tem menos doentes: a falta tem significado (MNAR).</p></div>
 </div>
 
 <div class="slide">
-<h3><span>4</span>Ficaram 9 231 registos dos 2 aos 19 anos</h3>
-<p class="dizer">Este é o funil da limpeza: saíram os registos sem diagnóstico, os duplicados, os sem idade válida, os menores de 2 anos e os sem peso ou altura. Valores impossíveis passaram a "em falta". Classificámos o IMC e a tensão por percentil, com as tabelas pediátricas.</p>
+<h3><span>5</span>A lista de alterações: o que mudámos e porquê</h3>
+<p class="dizer">Esta é a lista de alterações que o enunciado pede. Retirámos o ID, a HDA2 (96% em falta), o MOTIVO2 e o Convenio; uniformizámos as categorias; removemos duplicados e registos sem diagnóstico; recalculámos a idade; os valores impossíveis passaram a "em falta"; e não preenchemos nada nesta fase.</p>
+<div class="qa"><p class="q">Porque tiraram os registos sem peso ou altura, e o MOTIVO2?</p>
+<p>Indicação da professora. E não enviesa o alvo: nos removidos há 37% de anormais, nos que ficam 35%. O MOTIVO2 repete o MOTIVO1 e algumas categorias quase dão a resposta.</p></div>
+<div class="qa"><p class="q">Como detetaram os valores impossíveis? Porque 3 × IQR?</p>
+<p>Limites fisiológicos largos (por exemplo FC entre 40 e 210), PAS maior do que PAD, IMC entre 10 e 65 e a regra 3 × IQR dentro de cada grupo de idade. Usámos 3 × IQR e não 1,5 para não tirar crianças reais muito altas ou obesas: só sai o que é impossível.</p></div>
+<div class="qa"><p class="q">Porque removeram os duplicados só depois de uniformizar?</p>
+<p>Porque "M" e "Masculino" só ficam iguais depois de uniformizados.</p></div>
+</div>
+
+<div class="slide">
+<h3><span>6</span>Transformação: intervalos usados em pediatria</h3>
+<p class="dizer">O enunciado pede intervalos usados em cardiologia pediátrica. Recalculámos o IMC, criámos faixas etárias, classificámos o IMC por percentil (curvas da DGS) e a tensão por percentil (tabelas pediátricas), e a pressão de pulso. No fim ficaram 9 231 crianças dos 2 aos 19 anos, 35% anormais.</p>
+<div class="qa"><p class="q">Porque por percentil?</p>
+<p>Numa criança, os valores normais mudam com a idade e o sexo: um IMC de 18 pode ser normal aos 12 anos e obesidade aos 4. Na tensão conta também a altura.</p></div>
 <div class="qa"><p class="q">Porque tiraram os menores de 2 anos?</p>
 <p>As curvas de IMC da DGS e as tabelas de tensão arterial começam nos 2 anos, e nos bebés a tensão quase nunca é medida. O Paper #2 fez o mesmo. As conclusões valem dos 2 aos 19 anos.</p></div>
-<div class="qa"><p class="q">Porque tiraram os registos sem peso ou altura, e o MOTIVO2?</p>
-<p>Indicação da professora. E não enviesa o alvo: nos removidos há 37% de anormais, nos que ficam 35%.</p></div>
-<div class="qa"><p class="q">Como detetaram os valores impossíveis?</p>
-<p>Limites fisiológicos largos (por exemplo FC entre 40 e 210), PAS maior do que PAD, a regra 3×IQR dentro de cada idade e IMC entre 10 e 65.</p></div>
+<div class="qa"><p class="q">Normalizaram ou padronizaram?</p>
+<p>Padronizámos (z-score) só para a regressão logística e a SVM, dentro do pipeline e só com o treino. A árvore e a Random Forest não precisam.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>5</span>Os doentes parecem mais pequenos só porque são mais novos</h3>
-<p class="dizer">Os doentes parecem mais baixos e mais leves, mas são mais novos (as cardiopatias detetam-se cedo). Comparando crianças da mesma idade, a altura é igual. A FC continua mais alta nos doentes: esse efeito é mesmo dela.</p>
+<h3><span>7</span>Depois da limpeza os valores são plausíveis, mas a idade engana</h3>
+<p class="dizer">Com os dados limpos, repetimos a descrição: os valores já são plausíveis (o desvio-padrão da FC passou de 100 para 11,6). Ao comparar normais e anormais apareceu uma armadilha: os doentes parecem mais pequenos, mas é porque são mais novos. Na mesma idade, a altura é igual; a FC continua mais alta nos doentes, e esse efeito é dela.</p>
 <div class="qa"><p class="q">Como compararam "na mesma idade"?</p>
 <p>Para cada idade, calculámos quantos desvios-padrão cada criança está da média dessa idade (z por idade) e comparámos normais com anormais.</p></div>
+<div class="qa"><p class="q">Para que serve isto no resto do trabalho?</p>
+<p>Explica porque o peso e a altura aparecem bem colocados nalguns rankings: é a idade disfarçada.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>6</span>O exame cardíaco é o que separa as classes</h3>
-<p class="dizer">Comparámos cada variável sozinha com o diagnóstico. O sopro tem uma associação muito forte (V de Cramér 0,85). A B2 e os pulsos alterados são raros, mas quase sempre indicam doença. Sexo, IMC e tensão quase não têm associação.</p>
+<h3><span>8</span>Bivariada: o exame cardíaco separa as classes</h3>
+<p class="dizer">Comparámos cada variável sozinha com o diagnóstico. O sopro tem uma associação muito forte (V de Cramér 0,85). A B2 e os pulsos alterados são raros, mas quase sempre indicam doença. Sexo, IMC e tensão quase não têm associação. E a idade, o peso e a altura estão muito correlacionados entre si: dizem o mesmo.</p>
 <div class="qa"><p class="q">Que testes usaram?</p>
-<p>Categóricas: χ² e V de Cramér. Numéricas: Mann-Whitney (compara as duas classes sem assumir distribuição normal) e correlação ponto-bisserial. Como fizemos muitos testes, usámos a correção de Bonferroni.</p></div>
+<p>Categóricas: χ² e V de Cramér. Numéricas: Mann-Whitney (compara as duas classes sem assumir distribuição normal) e correlação ponto-bisserial. Entre numéricas, Spearman, porque as distribuições são assimétricas. Como fizemos muitos testes, usámos a correção de Bonferroni.</p></div>
 <div class="qa"><p class="q">Porque olham para o efeito e não para o valor-p?</p>
 <p>Com 9 000 registos quase tudo dá "significativo". O valor-p diz se há efeito; o V de Cramér diz se é grande.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>7</span>O sopro explica 62% da incerteza</h3>
-<p class="dizer">A informação mútua mede quanto sabemos a mais sobre o diagnóstico quando conhecemos uma variável. O sopro sozinho tira 62% da incerteza. Sem sopro, a B2 passa a ser a mais informativa.</p>
+<h3><span>9</span>Informação mútua: o sopro explica 62% da incerteza</h3>
+<p class="dizer">A informação mútua mede quanto sabemos a mais sobre o diagnóstico quando conhecemos uma variável. O sopro sozinho tira 62% da incerteza. Sem sopro, a B2 passa a ser a mais informativa. Com a informação mútua múltipla (mRMR), que retira a redundância, depois do sopro só a B2, o motivo e a FC trazem informação nova.</p>
 <div class="qa"><p class="q">Como se calcula?</p>
 <p>Entropia do diagnóstico menos a entropia que sobra depois de conhecer a variável, dividida pela entropia do diagnóstico (fica entre 0 e 1). As numéricas foram divididas em 10 intervalos.</p></div>
 <div class="qa"><p class="q">O que é o mRMR?</p>
-<p>É o que o enunciado chama "multiple mutual information": escolhe variáveis relevantes e que não repetem informação. Depois do sopro, só a B2, o motivo e a FC trazem informação nova.</p></div>
+<p>É o que o enunciado chama "multiple mutual information": escolhe as variáveis uma a uma, as mais relevantes para o alvo e que não repetem a informação das já escolhidas.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>8</span>O clustering não encontra grupos clínicos nítidos</h3>
-<p class="dizer">Aplicámos clustering hierárquico com ligação completa e distância de Gower aos 9 231 registos. O diagnóstico não entrou na distância. A maior silhueta testada foi 0,289 (k = 4), mas a concordância com o diagnóstico foi limitada (ARI 0,265). Sem a variável sopro, o ARI foi praticamente nulo (0,001).</p>
+<h3><span>10</span>Clustering: os grupos separam-se pelo sopro e pelo sexo</h3>
+<p class="dizer">O enunciado pergunta se há grupos de doentes parecidos. Como as variáveis são mistas, usámos a distância de Gower e clustering hierárquico com ligação completa, nos 9 231 registos, sem o diagnóstico. A silhueta escolhe 4 grupos: dois com sopro (quase todos anormais) e dois sem sopro, separados por sexo. O ARI com o diagnóstico é 0,265. Sem o sopro na distância, os grupos são rapazes e raparigas.</p>
 <div class="qa"><p class="q">Porque Gower?</p>
 <p>Os dados misturam números e categorias e têm valores em falta. O Gower trata cada tipo à sua maneira (numéricas pela diferença relativa, categóricas 0 ou 1) e ignora os valores em falta.</p></div>
 <div class="qa"><p class="q">Como escolheram k? E o que são a silhueta e o ARI?</p>
-<p>Testámos k de 2 a 8 e escolhemos a maior silhueta: k = 4, com 0,289. A silhueta vai de −1 a 1; este valor indica separação limitada. O ARI (0,265) compara os grupos com o diagnóstico: 0 é acaso, 1 é igual. Só o usámos para avaliar, não para escolher k.</p></div>
+<p>Testámos k de 2 a 8 e escolhemos a maior silhueta: k = 4, com 0,289. A silhueta vai de −1 a 1; este valor indica separação limitada. O ARI compara os grupos com o diagnóstico: 0 é acaso, 1 é igual. Só o usámos para avaliar, não para escolher k.</p></div>
 <div class="qa"><p class="q">Porque usaram o dataset completo?</p>
-<p>Assim descrevemos todos os registos incluídos no estudo e evitamos que os resultados dependam de uma amostra. A matriz quadrada contém cerca de 85 milhões de posições, correspondentes a 42,6 milhões de pares distintos.</p></div>
+<p>Assim descrevemos todos os registos e os resultados não dependem de uma amostra. A matriz tem cerca de 42,6 milhões de pares distintos.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>9</span>Cinco métodos chegam ao mesmo grupo de topo</h3>
-<p class="dizer">É o objetivo principal do trabalho. Usámos as três famílias dadas nas aulas: filtro, embedded e wrapper. Com todas as crianças, os rankings concordam no topo: sopro, motivo, FC e B2. Com só estas 4 variáveis a AUC é a mesma que com todas.</p>
+<h3><span>11</span>Ranking de importância: os métodos chegam ao mesmo topo</h3>
+<p class="dizer">É o objetivo principal do trabalho. Usámos as três famílias dadas nas aulas: filtro, embedded e wrapper, e juntámos os cinco rankings pela posição média. Com todas as crianças, o topo é sopro, motivo, FC e B2; sem sopro, B2, FC e motivo. O wrapper mostra que estas 4 variáveis chegam: a AUC é a mesma que com todas.</p>
 <div class="qa"><p class="q">O que são filtro, embedded e wrapper?</p>
 <p><b>Filtro:</b> mede cada variável sem modelo (informação mútua, efeito bivariado). <b>Embedded:</b> a importância sai do modelo (Random Forest). <b>Wrapper:</b> junta variáveis uma a uma, a que mais sobe a AUC (seleção <i>forward</i>).</p></div>
 <div class="qa"><p class="q">Gini ou permutação?</p>
@@ -133,8 +153,8 @@
 </div>
 
 <div class="slide">
-<h3><span>10</span>Avaliámos cinco modelos da mesma forma</h3>
-<p class="dizer">Os modelos pedidos são a árvore de decisão, a SVM e a rede bayesiana (Naive Bayes). Juntámos a regressão logística e a Random Forest para comparação, e a regra "tem sopro, é anormal" como referência. Todos com validação cruzada aninhada.</p>
+<h3><span>12</span>Modelos: os três pedidos e dois de comparação</h3>
+<p class="dizer">Os modelos pedidos são a árvore de decisão, a SVM e a rede bayesiana (Naive Bayes). Juntámos a regressão logística e a Random Forest para comparação, e a regra "tem sopro, é anormal" como referência. Todos com a mesma validação cruzada aninhada e estratificada. Não usamos a taxa de erro: com 65% de normais, dizer sempre "Normal" acerta 65% e falha todos os doentes. Usamos a AUC, a sensibilidade e a especificidade.</p>
 <div class="qa"><p class="q">O Naive Bayes é uma rede bayesiana?</p>
 <p>Sim, a mais simples: o diagnóstico liga a todas as variáveis, e as variáveis são independentes entre si sabendo o diagnóstico.</p></div>
 <div class="qa"><p class="q">O que é a validação cruzada aninhada?</p>
@@ -146,8 +166,8 @@
 </div>
 
 <div class="slide">
-<h3><span>11</span>Bons resultados com todas as crianças; sem sopro é difícil</h3>
-<p class="dizer">Com todas as crianças, os modelos ficam entre 0,93 e 0,95 de AUC, perto da regra do sopro (0,91). A Random Forest tem a maior AUC, mas a regressão logística fica só 0,006 atrás. Sem sopro, nenhum passa de 0,71.</p>
+<h3><span>13</span>Resultados: bons com todas as crianças; sem sopro é difícil</h3>
+<p class="dizer">Com todas as crianças, os modelos ficam entre 0,93 e 0,95 de AUC, perto da regra do sopro (0,91), com sensibilidade perto de 0,85 e especificidade perto de 0,97. A Random Forest tem a maior AUC, mas a regressão logística fica só 0,006 atrás. Sem sopro, nenhum passa de 0,71.</p>
 <div class="qa"><p class="q">O que é a AUC?</p>
 <p>A probabilidade de o modelo pôr uma criança doente à frente de uma saudável. 0,5 é acaso, 1 é perfeito. Não depende do limiar.</p></div>
 <div class="qa"><p class="q">A Random Forest é mesmo melhor?</p>
@@ -159,28 +179,28 @@
 </div>
 
 <div class="slide">
-<h3><span>12</span>A árvore faz as perguntas do cardiologista</h3>
-<p class="dizer">A árvore pergunta primeiro se há sopro; se não há, pergunta pela B2; depois olha para a FC. É a ordem do fluxograma clínico.</p>
+<h3><span>14</span>A árvore faz as perguntas do cardiologista</h3>
+<p class="dizer">A árvore pergunta primeiro se há sopro: com sopro, 96% são anormais. Se não há, pergunta pela B2: alterada, o risco sobe de 7% para cerca de dois terços. Depois olha para a FC. É a ordem do fluxograma clínico.</p>
 <div class="qa"><p class="q">A árvore dos resultados tem 3 níveis?</p>
 <p>Não, a afinada é mais funda e difícil de ler. Mostramos 3 níveis para se ver a lógica.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>13</span>A B2 alterada é rara, mas quando aparece pesa muito</h3>
+<h3><span>15</span>SHAP: a B2 alterada é rara, mas é o maior efeito individual</h3>
 <p class="dizer">O SHAP mostra quanto cada variável conta em cada previsão da Random Forest. Sem sopro, em média lideram o motivo e a FC. Mas numa criança com a B2 alterada, a B2 sobe a probabilidade de ser anormal em cerca de 40 pontos. Em média parece pouco porque só 75 das 6 378 crianças sem sopro (1,2%) a têm alterada.</p>
 <div class="qa"><p class="q">O que é o SHAP?</p>
 <p>Reparte a previsão de cada criança pelas variáveis, com os valores de Shapley. Mostra quanto e em que sentido cada variável contou. Explica o modelo, não as causas.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>14</span>Os dados confirmam o fluxograma clínico</h3>
+<h3><span>16</span>Os dados confirmam o fluxograma clínico</h3>
 <p class="dizer">As variáveis do topo do nosso ranking são as primeiras perguntas do fluxograma: sopro e B2. O ECG e o raio-X, que vêm a seguir no fluxograma, não estão nos dados, e isso explica o teto de 0,71 sem sopro.</p>
 <div class="qa"><p class="q">A FC não está no fluxograma. É um problema?</p>
 <p>Não, é algo que os dados acrescentam: a FC alta mantém o efeito comparando crianças da mesma idade.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>15</span>O que concluímos</h3>
+<h3><span>17</span>O que concluímos</h3>
 <p class="dizer">O diagnóstico depende sobretudo do sopro, depois do motivo, da FC e da B2. Sem sopro, valorizar a B2 e a FC. Peso e altura só parecem importar por causa da idade; sexo, IMC e tensão contam pouco. Recomendamos a regressão logística: quase igual à Random Forest e fácil de explicar.</p>
 <div class="qa"><p class="q">Porque não a Random Forest?</p>
 <p>Ganha por 0,006 de AUC, sem diferença prática. A regressão logística dá odds ratios que um médico percebe.</p></div>
@@ -189,10 +209,9 @@
 </div>
 
 <div class="slide">
-<h3><span>16</span>Fim e obrigado</h3>
+<h3><span>18</span>Obrigado</h3>
 <p class="dizer">Agradecemos e abrimos para perguntas.</p>
 </div>
-
 <!-- ================================================================ -->
 <h2>2. Conceitos e técnicas, em poucas palavras</h2>
 <p>Tudo o que usámos no trabalho, pela ordem em que aparece.</p>
