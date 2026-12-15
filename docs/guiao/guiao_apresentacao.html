@@ -194,7 +194,70 @@
 </div>
 
 <!-- ================================================================ -->
-<h2>2. O notebook em resumo</h2>
+<h2>2. Conceitos e técnicas, em poucas palavras</h2>
+<p>Tudo o que usámos no trabalho, pela ordem em que aparece.</p>
+
+<h3>Dados e limpeza</h3>
+<dl class="gloss">
+<dt>Tipos de variável</dt><dd>Nominal: categorias sem ordem (sexo). Ordinal: categorias com ordem (PPA). Binária: duas categorias (normal/anormal). Intervalar: diferenças fazem sentido, mas o zero não é ausência (datas). Rácio: há zero verdadeiro (peso, FC).</dd>
+<dt>Valores em falta: MCAR, MAR, MNAR</dt><dd>MCAR: faltam ao acaso. MAR: faltam por causa de outra variável conhecida (a tensão falta nos mais novos). MNAR: faltam por causa do próprio valor ou de algo que não vemos.</dd>
+<dt>Regra 3×IQR</dt><dd>O IQR é a distância entre o 1.º e o 3.º quartil. Um valor a mais de 3 IQR dos quartis é considerado erro. Aplicámo-la dentro de cada idade, porque 150 cm é normal aos 14 anos mas impossível aos 4.</dd>
+<dt>Percentis (IMC e tensão)</dt><dd>Nas crianças, o mesmo valor pode ser normal numa idade e anormal noutra. Por isso classificámos o IMC pelas curvas da DGS e a tensão pelas tabelas pediátricas (Fourth Report), conforme a idade, o sexo e a altura.</dd>
+<dt>z por idade</dt><dd>Quantos desvios-padrão uma criança está acima ou abaixo da média das crianças da mesma idade. Serve para comparar normais e anormais sem o efeito da idade.</dd>
+</dl>
+
+<h3>Análise bivariada</h3>
+<dl class="gloss">
+<dt>Pearson e Spearman</dt><dd>Pearson mede relação linear entre duas numéricas. Spearman faz o mesmo com as ordens dos valores, por isso apanha relações monótonas e é menos sensível a valores extremos.</dd>
+<dt>χ² e V de Cramér</dt><dd>O χ² testa se duas variáveis categóricas são independentes. O V de Cramér mede a força dessa associação de 0 a 1 (0,1 fraca, 0,3 moderada, 0,5 forte). O sopro tem 0,85.</dd>
+<dt>Mann-Whitney</dt><dd>Testa se uma variável numérica tende a ter valores maiores num grupo do que no outro (anormais contra normais), sem assumir distribuição normal.</dd>
+<dt>Correlação ponto-bisserial</dt><dd>A correlação de Pearson entre uma numérica e uma variável binária (o diagnóstico). Diz o tamanho do efeito.</dd>
+<dt>Valor-p e correção de Bonferroni</dt><dd>O valor-p diz se uma diferença pode ser acaso. Com muitos testes, alguns dão "significativos" por acaso; o Bonferroni divide o limite (0,05) pelo número de testes.</dd>
+</dl>
+
+<h3>Análise multivariada</h3>
+<dl class="gloss">
+<dt>Entropia e informação mútua</dt><dd>Entropia: quanta incerteza há sobre o diagnóstico. Informação mútua: quanto essa incerteza baixa quando conhecemos uma variável. Normalizada, vai de 0 (nada) a 1 (tudo).</dd>
+<dt>mRMR</dt><dd>Escolhe variáveis uma a uma: a mais informativa sobre o diagnóstico e que menos repete as já escolhidas (relevante e não redundante).</dd>
+<dt>Distância de Gower</dt><dd>Distância para dados mistos: nas numéricas, a diferença dividida pela amplitude; nas categóricas, 0 se iguais e 1 se diferentes; no fim faz a média. Ignora os valores em falta.</dd>
+<dt>Clustering hierárquico, ligação completa</dt><dd>Começa com cada criança no seu grupo e vai juntando os dois grupos mais próximos, até ficar um só (dendrograma). Corta-se a árvore no número de grupos k. Na ligação completa, a distância entre dois grupos é a do par de crianças mais afastado.</dd>
+<dt>Silhueta</dt><dd>Para cada ponto, compara a distância ao próprio grupo com a distância ao grupo vizinho. Vai de −1 a 1; quanto maior, mais separados os grupos.</dd>
+<dt>ARI (índice de Rand ajustado)</dt><dd>Mede quanto duas divisões coincidem (os grupos e o diagnóstico), descontando o acaso. 0 é acaso, 1 é igual.</dd>
+</dl>
+
+<h3>Seleção de variáveis</h3>
+<dl class="gloss">
+<dt>Filtro, embedded e wrapper</dt><dd>Filtro: avalia cada variável sem modelo. Embedded: a importância sai de dentro do modelo. Wrapper: testa conjuntos de variáveis com um modelo.</dd>
+<dt>Importância de Gini</dt><dd>Quanto cada variável reduz a "mistura" de classes nas divisões das árvores da Random Forest. Favorece variáveis contínuas, com muitos pontos de corte.</dd>
+<dt>Importância por permutação</dt><dd>Baralhamos os valores de uma variável nos dados de teste e vemos quanto cai a AUC. Se cai muito, a variável era importante.</dd>
+<dt>Seleção forward</dt><dd>Começa sem variáveis e junta, em cada passo, a que mais sobe a AUC.</dd>
+<dt>Ranking de consenso</dt><dd>A posição média de cada variável nos cinco métodos.</dd>
+<dt>Odds e odds ratio</dt><dd>Odds = p/(1−p). O odds ratio diz quantas vezes o odds de ser anormal se multiplica com a variável, mantendo as outras fixas. 1 é sem efeito.</dd>
+</dl>
+
+<h3>Modelos</h3>
+<dl class="gloss">
+<dt>Árvore de decisão</dt><dd>Faz perguntas sucessivas ("tem sopro?") e em cada folha dá a proporção de anormais. Escolhe as perguntas que mais separam as classes (Gini).</dd>
+<dt>SVM (kernel RBF)</dt><dd>Procura a fronteira que separa as classes com a maior margem. O kernel RBF permite fronteiras curvas. Dá distâncias à fronteira, que convertemos em probabilidades (Platt).</dd>
+<dt>Naive Bayes (rede bayesiana)</dt><dd>Rede bayesiana em que o diagnóstico liga a todas as variáveis, supostas independentes entre si sabendo o diagnóstico. Calcula a probabilidade de ser anormal pela regra de Bayes. Usa variáveis em categorias.</dd>
+<dt>Regressão logística</dt><dd>Modelo linear que dá a probabilidade de ser anormal. Os coeficientes transformam-se em odds ratios, fáceis de explicar.</dd>
+<dt>Random Forest</dt><dd>Centenas de árvores, cada uma treinada numa amostra diferente dos dados e com variáveis sorteadas; a previsão é a média. Mais estável do que uma árvore só.</dd>
+<dt>Hiperparâmetros</dt><dd>Escolhas do modelo que não se aprendem dos dados, como a profundidade da árvore ou o C da SVM. Escolhemo-los na validação interna.</dd>
+</dl>
+
+<h3>Avaliação</h3>
+<dl class="gloss">
+<dt>Validação cruzada estratificada e aninhada</dt><dd>Estratificada: cada partição tem a mesma proporção de anormais. Aninhada: uma validação de fora (10 partes) para avaliar e outra de dentro (3 partes) para escolher os hiperparâmetros.</dd>
+<dt>Fuga de informação e Pipeline</dt><dd>Fuga: usar dados de teste no treino (por exemplo, calcular a mediana com todos os dados). O Pipeline do scikit-learn faz o preenchimento e a normalização só com o treino de cada partição.</dd>
+<dt>Sensibilidade, especificidade, precisão, F1</dt><dd>Sensibilidade: dos doentes, quantos apanhamos. Especificidade: dos saudáveis, quantos acertamos. Precisão: dos assinalados, quantos são doentes. F1: combina precisão e sensibilidade.</dd>
+<dt>Curva ROC e AUC</dt><dd>A curva ROC mostra sensibilidade contra falsos alarmes para todos os limiares. A AUC é a área: a probabilidade de pôr um doente à frente de um saudável (0,5 acaso, 1 perfeito).</dd>
+<dt>Curva precisão-sensibilidade e AUC-PR</dt><dd>Mais exigente quando há poucos doentes, como sem sopro (8%): aí a AUC-PR é só 0,24.</dd>
+<dt>Limiar de Bayes</dt><dd>Classificar como anormal quando a probabilidade passa a prevalência (35%), e não 0,5. Corresponde a dar mais custo a falhar um doente.</dd>
+<dt>SHAP</dt><dd>Reparte cada previsão pelas variáveis (valores de Shapley): diz quanto e em que sentido cada variável contou numa criança. A média em valor absoluto dá a importância global.</dd>
+</dl>
+
+<!-- ================================================================ -->
+<h2>3. O notebook em resumo</h2>
 <p>O notebook é o relatório. Na entrega vai também em HTML sem código (<code>relatorio_grupoG.html</code>).</p>
 <table>
 <tr><th style="width:22%">Secção</th><th>O que fizemos</th></tr>
@@ -210,7 +273,7 @@
 </table>
 
 <!-- ================================================================ -->
-<h2>3. Números para saber de cor</h2>
+<h2>4. Números para saber de cor</h2>
 <table>
 <tr><th>O quê</th><th>Valor</th></tr>
 <tr><td>Registos em bruto / depois da limpeza</td><td>17 873 / 9 231 (2 aos 19 anos)</td></tr>
@@ -226,7 +289,7 @@
 </table>
 
 <!-- ================================================================ -->
-<h2>4. Se perguntarem por coisas que não estão no trabalho</h2>
+<h2>5. Se perguntarem por coisas que não estão no trabalho</h2>
 <p>Numa versão anterior fizemos mais coisas. Tirámo-las para ficar só o que foi dado nas aulas ou pedido no enunciado; nenhuma mudava as conclusões.</p>
 <table>
 <tr><th style="width:32%">Retirado</th><th>O que responder</th></tr>
