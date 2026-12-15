@@ -95,7 +95,7 @@ tr.sep td { border-top: 1pt solid #1f4e79; }
 <h1 id="intro">Introdução</h1>
 <p>Neste trabalho analisámos um conjunto de dados de consultas de cardiologia pediátrica do Real Hospital Português, no Recife (Brasil), recolhido entre 2003 e 2010. Cada registo corresponde a uma consulta de uma criança ou de um adolescente e indica, no fim, se foi encontrada uma patologia cardíaca (<i>Anormal</i>) ou não (<i>Normal</i>).</p>
 <p>O objetivo principal é perceber <b>que variáveis clínicas ajudam a distinguir as crianças com patologia cardíaca</b> e, em segundo lugar, construir e comparar modelos que façam essa distinção. Como os dados vieram diretamente do registo hospitalar, com muitas falhas de preenchimento, datas mal escritas e valores impossíveis, uma parte importante do trabalho foi inspecionar os dados em bruto e limpá-los com cuidado.</p>
-<p>O relatório segue a estrutura pedida no enunciado. A <b>Secção 1</b> descreve os dados em bruto e os problemas encontrados; a <b>Secção 2</b> explica o pré-processamento; a <b>Secção 3</b> descreve os dados já limpos; a <b>Secção 4</b> apresenta a análise bivariada e multivariada, a seleção de variáveis e os modelos preditivos (árvore de decisão, SVM e rede bayesiana, comparados com a regressão logística e a Random Forest); a <b>Secção 5</b> discute os resultados e compara-os com o fluxograma clínico de diagnóstico. Todo o código está no notebook <span class="v">projeto_icd_cardiopatias.ipynb</span>, que segue a mesma numeração de secções.</p>
+<p>O relatório segue a estrutura pedida no enunciado. A <b>Secção 1</b> descreve os dados em bruto e os problemas encontrados; a <b>Secção 2</b> explica o pré-processamento; a <b>Secção 3</b> descreve os dados já limpos; a <b>Secção 4</b> apresenta a análise bivariada e multivariada, a seleção de variáveis e os modelos preditivos (árvore de decisão, SVM, rede bayesiana, regressão logística e Random Forest); a <b>Secção 5</b> discute os resultados e compara-os com o fluxograma clínico de diagnóstico. Todo o código está no notebook <span class="v">projeto_icd_cardiopatias.ipynb</span>, que segue a mesma numeração de secções.</p>
 
 <div class="destaque">
 <p><b>Principais resultados</b></p>
@@ -458,7 +458,7 @@ tr.sep td { border-top: 1pt solid #1f4e79; }
 
 <h2 id="s4-4">4.4 Modelos Preditivos</h2>
 <h3 id="s4-4-1">Metodologia</h3>
-<p>Comparámos os três modelos pedidos no enunciado (<b>árvore de decisão, SVM e rede bayesiana</b>) com dois modelos de comparação e dois <i>baselines</i>, todos avaliados exatamente da mesma forma (Tabela 16).</p>
+<p>Comparámos cinco modelos (<b>árvore de decisão, SVM, rede bayesiana, regressão logística e Random Forest</b>) e dois <i>baselines</i>, todos avaliados exatamente da mesma forma (Tabela 16).</p>
 <div class="tab"><div class="leg">Tabela 16 — Modelos comparados</div>
 <table>
 <thead><tr><th>Modelo</th><th>Porquê</th><th>Hiperparâmetros afinados</th></tr></thead>
@@ -468,8 +468,8 @@ tr.sep td { border-top: 1pt solid #1f4e79; }
 <tr><td><b>Árvore de decisão</b> (CART)</td><td>regras legíveis, como as do fluxograma clínico</td><td>profundidade, mínimo por folha, poda</td></tr>
 <tr><td><b>SVM</b> (<i>kernel</i> RBF)</td><td>fronteiras não lineares</td><td>C, γ</td></tr>
 <tr><td><b>Rede bayesiana (Naive Bayes)</b></td><td>variáveis independentes, sabendo o diagnóstico</td><td></td></tr>
-<tr><td>Regressão logística</td><td>modelo linear e interpretável (<i>odds ratios</i>)</td><td>C</td></tr>
-<tr><td>Random Forest</td><td>muitas árvores em conjunto (<i>bagging</i>)</td><td>variáveis por divisão, mínimo por folha</td></tr>
+<tr><td><b>Regressão logística</b></td><td>modelo linear e interpretável (<i>odds ratios</i>)</td><td>C</td></tr>
+<tr><td><b>Random Forest</b></td><td>muitas árvores em conjunto (<i>bagging</i>)</td><td>variáveis por divisão, mínimo por folha</td></tr>
 </tbody></table></div>
 <p>A comparação foi feita com os seguintes cuidados, para ser justa (<i>“apples to apples”</i>, Forman e Scholz, 2010):</p>
 <ul>
