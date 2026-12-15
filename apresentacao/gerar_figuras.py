@@ -135,6 +135,15 @@ for ax, k, tit, lim in [(axes[0], "todos", "Todas as crianças", (0.88, 0.96)),
 fig.tight_layout()
 fig.savefig(OUT / "05_auc_modelos.png"); plt.close(fig)
 
+# 5a. Percentagem de acerto e sensibilidade (mesmas previsões e limiar de Bayes do notebook), para o slide do acerto
+for k in ["todos", "sem_sopro"]:
+    r = res[k]; yy = np.asarray(r["y"])
+    print(f"\nAcerto ({k}): sempre Normal {1 - yy.mean():.3f}")
+    for m, p in r["oof"].items():
+        lim = 0.5 if m.startswith("Baseline") else np.asarray(r["limiar"])
+        pr = (np.asarray(p) > lim).astype(int)
+        print(f"  {m:30s} acerto {(pr == yy).mean():.3f}  sensibilidade {pr[yy == 1].mean():.3f}")
+
 # 5b. Curvas ROC (mesmas previsões da validação cruzada aninhada), com a AUC na legenda
 from sklearn.metrics import roc_curve
 ESTILO = {"Árvore de decisão": dict(color=VERMELHO, lw=2.2),

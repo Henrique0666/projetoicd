@@ -98,6 +98,12 @@
   .fluxo td:first-child { width: 46%; color: var(--cinza); }
   .grupos td { font-size: 18pt; padding: 0.16in 0.12in; }
   .fluxo td.vazio { color: #6F7786; font-style: italic; }
+  .acerto th, .acerto td { font-size: 15pt; padding: 0.06in 0.16in; }
+  .acerto tr.cenario th { color: var(--tinta); font-size: 13.5pt; text-align: center; border-bottom: 2px solid var(--tinta); }
+  .acerto td.n { width: 1.55in; }
+  .acerto tr.ref td { color: var(--cinza); }
+  .acerto tr.sep td { border-top: 2px solid var(--linha); }
+  .acerto td.alto, .acerto tr.ref td.alto { color: var(--vermelho); }
   .antes-depois td:nth-child(2) { color: var(--cinza); }
   .antes-depois td:nth-child(3) { font-weight: 600; }
 
@@ -407,6 +413,26 @@
 <div class="corpo"><img class="central" src="figuras/08_curvas_roc.png" style="height:3.6in">
 <p class="leve" style="text-align:center">Curvas ROC com as previsões da validação cruzada aninhada; o × é a regra do sopro. Com todas as crianças, todos têm sensibilidade ≈ 0,85 e especificidade ≈ 0,97.</p></div>
 <p class="mensagem">A <b>Random Forest</b> tem a maior AUC (0,948), mas a <b>regressão logística</b> fica só 0,006 atrás. Sem sopro, nenhum modelo passa de <b>0,71</b>.</p>
+</section>
+
+<!-- 13b: percentagem de acerto -->
+<section class="slide" data-sec="4">
+<h2>Percentagem de acerto: sem sopro, engana</h2>
+<div class="corpo">
+<table class="acerto">
+  <tr class="cenario"><th></th><th colspan="2">Todas as crianças (35% doentes)</th><th colspan="2">Só sem sopro (8% doentes)</th></tr>
+  <tr><th>Modelo</th><th class="n">Acerto</th><th class="n">Doentes apanhados</th><th class="n">Acerto</th><th class="n">Doentes apanhados</th></tr>
+  <tr><td>Random Forest</td><td class="n">93,4%</td><td class="n">85,5%</td><td class="n">62,3%</td><td class="n">66,3%</td></tr>
+  <tr><td>Regressão logística</td><td class="n">93,3%</td><td class="n">85,3%</td><td class="n">67,3%</td><td class="n">59,8%</td></tr>
+  <tr><td>Rede bayesiana (Naive Bayes)</td><td class="n">93,2%</td><td class="n">85,6%</td><td class="n">69,6%</td><td class="n">52,9%</td></tr>
+  <tr><td>Árvore de decisão</td><td class="n">92,8%</td><td class="n">86,2%</td><td class="n">73,9%</td><td class="n">48,2%</td></tr>
+  <tr><td>SVM (RBF)</td><td class="n">93,2%</td><td class="n">84,3%</td><td class="n alto">87,9%</td><td class="n alto">19,6%</td></tr>
+  <tr class="sep ref"><td>Regra "tem sopro, é anormal"</td><td class="n">93,2%</td><td class="n">84,2%</td><td class="n">—</td><td class="n">—</td></tr>
+  <tr class="ref"><td>Dizer sempre "Normal"</td><td class="n">64,9%</td><td class="n">0%</td><td class="n alto">92,0%</td><td class="n alto">0%</td></tr>
+</table>
+<p class="leve" style="margin-top:0.14in">Acerto: % de crianças bem classificadas, com as previsões da validação cruzada aninhada. Doentes apanhados: a sensibilidade.</p>
+</div>
+<p class="mensagem">Sem sopro, dizer sempre "Normal" acerta <b>92%</b> e não apanha nenhum doente; a SVM acerta 88% mas só apanha 20%. Por isso comparámos pela <b>AUC</b> e pela <b>sensibilidade</b>.</p>
 </section>
 
 <!-- 14 -->

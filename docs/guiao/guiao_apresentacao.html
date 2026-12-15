@@ -42,7 +42,7 @@
 
 <div class="nota"><b>A ideia central, numa frase:</b> o diagnóstico depende sobretudo do <b>sopro</b>; depois vêm o <b>motivo da consulta</b>, a <b>frequência cardíaca (FC)</b> e a <b>segunda bulha (B2)</b>. Nas crianças sem sopro, a B2 e a FC são o que conta, mas os dados só permitem estimar o risco. Se nos perdermos numa resposta, voltamos a esta frase.</div>
 
-<p><b>Divisão:</b> um apresenta os slides 1 a 9 (dados, limpeza e exploração), o outro os slides 10 a 18 (clustering, variáveis, modelos e conclusões). Cerca de 40 segundos por slide, 12 minutos no total.</p>
+<p><b>Divisão:</b> um apresenta os slides 1 a 9 (dados, limpeza e exploração), o outro os slides 10 a 19 (clustering, variáveis, modelos e conclusões). Cerca de 40 segundos por slide, 12 minutos no total.</p>
 
 <p>Os slides seguem os 5 passos do enunciado (a barra no topo de cada slide mostra em qual estamos). Em cada slide: <b>Dizer</b> é o que falamos; por baixo estão as perguntas mais prováveis, com resposta curta. A caixa cinzenta em baixo de cada slide é a mensagem: se só dissermos uma coisa, é essa.</p>
 
@@ -181,28 +181,37 @@
 </div>
 
 <div class="slide">
-<h3><span>14</span>A árvore faz as perguntas do cardiologista</h3>
+<h3><span>14</span>Percentagem de acerto: sem sopro, engana</h3>
+<p class="dizer">Esta é a percentagem de acerto de cada modelo. Com todas as crianças, todos acertam cerca de 93%, tal como a regra do sopro. Sem sopro, a percentagem de acerto engana: dizer sempre "Normal" acerta 92% e não apanha nenhum doente, e a SVM acerta 88% mas só apanha 20% dos doentes. A Random Forest acerta menos (62%), mas apanha dois em cada três doentes. Por isso comparamos os modelos pela AUC e pela sensibilidade.</p>
+<div class="qa"><p class="q">Porque é que o melhor modelo tem o pior acerto sem sopro?</p>
+<p>Porque usamos o limiar de Bayes (a prevalência, 8%): o modelo assinala mais crianças para não falhar doentes. Ganha sensibilidade e perde especificidade, e como 92% são normais, o acerto desce. A exatidão equilibrada (média da sensibilidade e da especificidade) não tem este problema: a Random Forest tem 0,64 e a SVM 0,57.</p></div>
+<div class="qa"><p class="q">Como calcularam o acerto?</p>
+<p>Com as mesmas previsões da validação cruzada aninhada: cada criança é prevista uma vez, por um modelo que não a viu, e conta-se a percentagem de previsões certas.</p></div>
+</div>
+
+<div class="slide">
+<h3><span>15</span>A árvore faz as perguntas do cardiologista</h3>
 <p class="dizer">A árvore pergunta primeiro se há sopro: com sopro, 96% são anormais. Se não há, pergunta pela B2: alterada, o risco sobe de 7% para cerca de dois terços. Depois olha para a FC. É a ordem do fluxograma clínico.</p>
 <div class="qa"><p class="q">A árvore dos resultados tem 3 níveis?</p>
 <p>Não, a afinada é mais funda e difícil de ler. Mostramos 3 níveis para se ver a lógica.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>15</span>SHAP: a B2 alterada é rara, mas é o maior efeito individual</h3>
+<h3><span>16</span>SHAP: a B2 alterada é rara, mas é o maior efeito individual</h3>
 <p class="dizer">O SHAP mostra quanto cada variável conta em cada previsão da Random Forest. Sem sopro, em média lideram o motivo e a FC. Mas numa criança com a B2 alterada, a B2 sobe a probabilidade de ser anormal em cerca de 40 pontos. Em média parece pouco porque só 75 das 6 378 crianças sem sopro (1,2%) a têm alterada.</p>
 <div class="qa"><p class="q">O que é o SHAP?</p>
 <p>Reparte a previsão de cada criança pelas variáveis, com os valores de Shapley. Mostra quanto e em que sentido cada variável contou. Explica o modelo, não as causas.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>16</span>Os dados confirmam o fluxograma clínico</h3>
+<h3><span>17</span>Os dados confirmam o fluxograma clínico</h3>
 <p class="dizer">As variáveis do topo do nosso ranking são as primeiras perguntas do fluxograma: sopro e B2. O ECG e o raio-X, que vêm a seguir no fluxograma, não estão nos dados, e isso explica o teto de 0,71 sem sopro.</p>
 <div class="qa"><p class="q">A FC não está no fluxograma. É um problema?</p>
 <p>Não, é algo que os dados acrescentam: a FC alta mantém o efeito comparando crianças da mesma idade.</p></div>
 </div>
 
 <div class="slide">
-<h3><span>17</span>O que concluímos</h3>
+<h3><span>18</span>O que concluímos</h3>
 <p class="dizer">O diagnóstico depende sobretudo do sopro, depois do motivo, da FC e da B2. Sem sopro, valorizar a B2 e a FC. Peso e altura só parecem importar por causa da idade; sexo, IMC e tensão contam pouco. Recomendamos a regressão logística: quase igual à Random Forest e fácil de explicar.</p>
 <div class="qa"><p class="q">Porque não a Random Forest?</p>
 <p>Ganha por 0,006 de AUC, sem diferença prática. A regressão logística dá odds ratios que um médico percebe.</p></div>
@@ -211,7 +220,7 @@
 </div>
 
 <div class="slide">
-<h3><span>18</span>Obrigado</h3>
+<h3><span>19</span>Obrigado</h3>
 <p class="dizer">Agradecemos e abrimos para perguntas.</p>
 </div>
 <!-- ================================================================ -->
@@ -308,6 +317,7 @@
 <tr><td>AUC com todas: RF / reg. logística / NB / árvore / SVM / regra do sopro</td><td>0,948 / 0,942 / 0,939 / 0,939 / 0,927 / 0,912</td></tr>
 <tr><td>AUC sem sopro: RF / reg. logística / NB / árvore / SVM</td><td>0,709 / 0,692 / 0,678 / 0,662 / 0,575</td></tr>
 <tr><td>Funil da limpeza</td><td>17 873 → 16 705 → 16 430 → 15 655 → 11 974 → 9 231</td></tr>
+<tr><td>Acerto com todas (todos os modelos) / sem sopro: RF, SVM, sempre "Normal"</td><td>cerca de 93% / 62%, 88%, 92%</td></tr>
 <tr><td>Wrapper: AUC só com sopro / com 4 variáveis</td><td>0,909 / 0,940</td></tr>
 <tr><td>SHAP da B2 alterada (sem sopro)</td><td>cerca de +40 pontos</td></tr>
 </table>
