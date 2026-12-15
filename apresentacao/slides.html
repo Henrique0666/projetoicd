@@ -90,8 +90,6 @@
   td.c, th.c { text-align: center; }
   tr.total td { border-top: 2px solid var(--tinta); border-bottom: none; font-weight: 600; }
   td .leve { font-size: 11.5pt; display: block; }
-  .funil td { font-size: 13.5pt; padding: 0.06in 0.1in; }
-  .funil td.n { width: 1.1in; }
   td.alto { color: var(--vermelho); font-weight: 600; }
   td.baixo { color: var(--azul); font-weight: 600; }
   .fluxo td { font-size: 16.5pt; padding: 0.12in 0.12in; }
@@ -259,34 +257,38 @@
 
 <!-- 6 -->
 <section class="slide" data-sec="2">
-<h2>Transformação: intervalos usados em pediatria, não os de adultos</h2>
-<div class="cols corpo">
-  <div class="larga">
-    <table>
-      <tr><th>Variável criada</th><th>Como</th></tr>
-      <tr><td><b>IMC</b> recalculado</td><td>peso / altura²<span class="leve">o do Excel estava arredondado e faltava quando havia zeros</span></td></tr>
-      <tr><td><b>Faixa etária</b></td><td>pré-escolar 2–5, escolar 6–9, pré-adolescente 10–13, adolescente 14–19</td></tr>
-      <tr><td><b>IMC por percentil</b></td><td>baixo peso &lt; P5, excesso P85–P95, obesidade &gt; P95<span class="leve">curvas da DGS, por idade e sexo</span></td></tr>
-      <tr><td><b>Tensão por percentil</b></td><td>pré-hipertensão ≥ P90, HAS-1 ≥ P95, HAS-2 &gt; P99 + 5<span class="leve">tabelas pediátricas, por idade, sexo e altura</span></td></tr>
-      <tr><td><b>Pressão de pulso</b></td><td>PAS − PAD</td></tr>
-    </table>
-  </div>
-  <div class="estreita">
-    <table class="funil">
-      <tr><th>Passo</th><th class="n">Ficam</th></tr>
-      <tr><td>Dados em bruto</td><td class="n">17 873</td></tr>
-      <tr><td>Sem diagnóstico</td><td class="n">16 705</td></tr>
-      <tr><td>Duplicados</td><td class="n">16 430</td></tr>
-      <tr><td>Sem idade válida</td><td class="n">15 655</td></tr>
-      <tr><td>Menos de 2 anos</td><td class="n">11 974</td></tr>
-      <tr><td>Sem peso ou altura</td><td class="n">9 231</td></tr>
-    </table>
-  </div>
+<h2>Transformações para uma avaliação pediátrica</h2>
+<div class="corpo">
+  <table>
+    <tr><th>Variável</th><th>Transformação</th></tr>
+    <tr><td><b>IMC</b></td><td>Recalculado: peso (kg) / altura (m)²</td></tr>
+    <tr><td><b>Faixa etária</b></td><td>Pré-escolar (2–5), escolar (6–9), pré-adolescente (10–13) e adolescente (14–19 anos)</td></tr>
+    <tr><td><b>Categoria de IMC</b></td><td>Percentis DGS por idade e sexo: baixo peso &lt; P5; normal P5–P85; excesso de peso &gt; P85 até P95; obesidade &gt; P95</td></tr>
+    <tr><td><b>Pressão arterial</b></td><td>Tabelas pediátricas por idade, sexo e percentil de altura: pré-hipertensão ≥ P90; HTA-1 ≥ P95; HTA-2 &gt; P99 + 5. A partir dos 18 anos, limites adultos.</td></tr>
+    <tr><td><b>Pressão de pulso</b></td><td>PAS − PAD</td></tr>
+  </table>
 </div>
-<p class="mensagem">Ficam <b>9 231 crianças dos 2 aos 19 anos</b>, com 35% de anormais. Numa criança, um IMC de 18 pode ser normal aos 12 anos e obesidade aos 4.</p>
+<p class="mensagem">IMC e pressão arterial são classificados com referências pediátricas, não com limites fixos de adultos.</p>
 </section>
 
-<!-- 7 -->
+<!-- 7: seleção da amostra -->
+<section class="slide" data-sec="2">
+<h2>A limpeza deixou 9 231 dos 17 873 registos</h2>
+<div class="corpo">
+  <table class="antes-depois">
+    <tr><th>Etapa de seleção</th><th class="n">Excluídos</th><th class="n">Restantes</th></tr>
+    <tr><td>Dados em bruto</td><td class="n">—</td><td class="n">17 873</td></tr>
+    <tr><td>Sem variável alvo</td><td class="n">1 168</td><td class="n">16 705</td></tr>
+    <tr><td>Duplicados, após uniformização</td><td class="n">275</td><td class="n">16 430</td></tr>
+    <tr><td>Sem idade válida</td><td class="n">775</td><td class="n">15 655</td></tr>
+    <tr><td>Menores de 2 anos</td><td class="n">3 681</td><td class="n">11 974</td></tr>
+    <tr><td>Sem peso ou altura válidos</td><td class="n">2 743</td><td class="n">9 231</td></tr>
+  </table>
+</div>
+<p class="mensagem">Foram excluídos <b>8 642 registos (48,4%)</b>. A amostra final inclui crianças dos 2 aos 19 anos.</p>
+</section>
+
+<!-- 8 -->
 <section class="slide" data-sec="3">
 <h2>Depois da limpeza os valores são plausíveis, mas a idade engana</h2>
 <div class="cols corpo centro">
@@ -305,7 +307,7 @@
 <p class="mensagem">Comparando crianças da <b>mesma idade</b>, a altura dos doentes é igual (z = 0,00). A <b>FC</b> continua mais alta (z = +0,18): esse efeito é mesmo dela.</p>
 </section>
 
-<!-- 8 -->
+<!-- 9 -->
 <section class="slide" data-sec="4">
 <h2>Bivariada: o exame cardíaco separa as classes</h2>
 <div class="cols corpo">
@@ -327,14 +329,14 @@
 <p class="mensagem">Com 9 000 crianças quase tudo é "significativo", por isso ordenamos pelo <b>tamanho do efeito</b> e não pelo valor-p.</p>
 </section>
 
-<!-- 9 -->
+<!-- 10 -->
 <section class="slide" data-sec="4">
 <h2>Informação mútua: o sopro explica 62% da incerteza do diagnóstico</h2>
 <div class="corpo"><img class="central" src="figuras/04_informacao_mutua.png" style="height:3.72in"></div>
 <p class="mensagem">Nas crianças <b>sem sopro</b>, a B2 passa a ser a mais informativa. Com informação mútua múltipla (mRMR), que retira a redundância, depois do sopro só a <b>B2</b>, o <b>motivo</b> e a <b>FC</b> trazem informação nova.</p>
 </section>
 
-<!-- 10 -->
+<!-- 11 -->
 <section class="slide" data-sec="4">
 <h2>Clustering: os grupos naturais separam-se pelo sopro e pelo sexo, não pelo diagnóstico</h2>
 <div class="cols corpo">
@@ -359,7 +361,7 @@
 <p class="mensagem">Sem o sopro na distância, os grupos são <b>rapazes e raparigas</b> (ARI 0,001). Não há grupos de doentes parecidos fora do sopro.</p>
 </section>
 
-<!-- 11 -->
+<!-- 12 -->
 <section class="slide" data-sec="4">
 <h2>Ranking de importância: os métodos chegam ao mesmo grupo de topo</h2>
 <div class="cols corpo">
@@ -386,7 +388,7 @@
 <p class="mensagem">O <i>wrapper</i> mostra que chegam <b>4 variáveis</b>: só o sopro dá AUC 0,909; com motivo, FC e B2 chega a 0,940, o mesmo que com todas.</p>
 </section>
 
-<!-- 12 -->
+<!-- 13 -->
 <section class="slide" data-sec="4">
 <h2>Como comparámos os modelos?</h2>
 <p class="lead">Validação cruzada aninhada e estratificada: cada partição mantém a proporção de normais e anormais.</p>
@@ -407,7 +409,7 @@
 <p class="mensagem">Porque não a taxa de erro? Com 65% de normais, dizer sempre "Normal" acerta 65% e <b>falha todos os doentes</b>.</p>
 </section>
 
-<!-- 13 -->
+<!-- 14 -->
 <section class="slide" data-sec="4">
 <h2>Resultados: bons com todas as crianças; sem sopro é difícil</h2>
 <div class="corpo"><img class="central" src="figuras/08_curvas_roc.png" style="height:3.6in">
@@ -415,7 +417,7 @@
 <p class="mensagem">A <b>Random Forest</b> tem a maior AUC (0,948), mas a <b>regressão logística</b> fica só 0,006 atrás. Sem sopro, nenhum modelo passa de <b>0,71</b>.</p>
 </section>
 
-<!-- 13b: percentagem de acerto -->
+<!-- 15: percentagem de acerto -->
 <section class="slide" data-sec="4">
 <h2>Percentagem de acerto: sem sopro, engana</h2>
 <div class="corpo">
@@ -435,37 +437,28 @@
 <p class="mensagem">Sem sopro, dizer sempre "Normal" acerta <b>92%</b> e não apanha nenhum doente; a SVM acerta 88% mas só apanha 20%. Por isso comparámos pela <b>AUC</b> e pela <b>sensibilidade</b>.</p>
 </section>
 
-<!-- 14 -->
+<!-- 16 -->
 <section class="slide" data-sec="4">
 <h2>A árvore aprendida faz as perguntas do cardiologista: sopro, B2, FC</h2>
 <div class="corpo"><img class="central" src="figuras/06_arvore.png" style="height:3.7in"></div>
 <p class="mensagem">Com sopro, 96% são anormais. Sem sopro, a B2 alterada sobe o risco de 7% para cerca de dois terços. Árvore com 3 níveis, só para mostrar a lógica.</p>
 </section>
 
-<!-- 15 -->
-<section class="slide" data-sec="4">
-<h2>SHAP: a B2 alterada é rara, mas é o maior efeito individual</h2>
-<div class="corpo"><img class="central" src="figuras/07_shap.png" style="height:3.95in"></div>
-<p class="mensagem">Sem sopro, em média lideram o motivo e a FC. Mas nas 75 crianças com a <b>B2 alterada</b>, a B2 sobe a probabilidade de ser anormal em cerca de <b>40 pontos</b>.</p>
-</section>
-
-<!-- 16 -->
+<!-- 17 -->
 <section class="slide" data-sec="5">
-<h2>Os dados confirmam o fluxograma clínico</h2>
+<h2>Comparação com o fluxograma da consulta cardiológica</h2>
 <div class="corpo">
 <table class="fluxo">
-  <tr><th>O fluxograma pergunta</th><th>Nos dados</th></tr>
-  <tr><td>Qual o fator predominante (cianose, insuficiência cardíaca, só sopro)?</td><td>Motivo da consulta: 2.º lugar. Sintomas: importância moderada</td></tr>
-  <tr><td>Há sopro?</td><td><b>Sopro: a variável mais importante</b></td></tr>
-  <tr><td>Como é a B2?</td><td><b>B2: a mais importante nas crianças sem sopro</b></td></tr>
-  <tr><td>Como são os pulsos?</td><td>Raros; só contam nas crianças sem sopro</td></tr>
-  <tr><td>O que mostram o ECG e o raio-X?</td><td>Não existem nos dados: explica o teto de AUC 0,71 sem sopro</td></tr>
-  <tr><td class="vazio">(não aparece)</td><td>Frequência cardíaca: 3.º lugar, sinal conhecido de insuficiência cardíaca</td></tr>
+  <tr><th>Pergunta do fluxograma</th><th>O que mostram os dados</th></tr>
+  <tr><td><b>Qual o motivo da consulta?</b></td><td>O motivo fica entre as variáveis mais importantes; os sintomas têm importância moderada.</td></tr>
+  <tr><td><b>Há sopro?</b></td><td>É o sinal mais forte; 96% dos casos com sopro sistólico tinham diagnóstico anormal.</td></tr>
+  <tr><td><b>Sem sopro: como são a B2 e os pulsos?</b></td><td>A B2 e a frequência cardíaca ajudam; os pulsos alterados são raros.</td></tr>
+  <tr><td><b>O que mostram ECG e raio-X?</b></td><td>Não estão nos dados; sem sopro, a AUC máxima é 0,71.</td></tr>
 </table>
 </div>
 </section>
 
-<!-- 17 -->
+<!-- 18 -->
 <section class="slide" data-sec="5">
 <h2>O que concluímos</h2>
 <div class="cols corpo">
@@ -488,7 +481,7 @@
 </div>
 </section>
 
-<!-- 18 -->
+<!-- 19 -->
 <section class="slide capa fim">
   <div class="fim-texto"><p class="fim1">Obrigado</p><p class="fim2">Perguntas?</p></div>
   <svg class="traco" viewBox="0 0 1280 110" preserveAspectRatio="none"><path fill="none" stroke="#C44E52" stroke-width="2.4" stroke-linejoin="round" d="M0 70 L40 70 Q52 61 64 70 L78 70 L84 77 L92 12 L100 86 L106 70 L128 70 Q146 54 164 70 L213 70 L253 70 Q265 61 277 70 L291 70 L297 77 L305 12 L313 86 L319 70 L341 70 Q359 54 377 70 L426 70 L466 70 Q478 61 490 70 L504 70 L510 77 L518 12 L526 86 L532 70 L554 70 Q572 54 590 70 L639 70 L679 70 Q691 61 703 70 L717 70 L723 77 L731 12 L739 86 L745 70 L767 70 Q785 54 803 70 L852 70 L892 70 Q904 61 916 70 L930 70 L936 77 L944 12 L952 86 L958 70 L980 70 Q998 54 1016 70 L1065 70 L1105 70 Q1117 61 1129 70 L1143 70 L1149 77 L1157 12 L1165 86 L1171 70 L1193 70 Q1211 54 1229 70 L1278 70 L1318 70 Q1330 61 1342 70 L1356 70 L1362 77 L1370 12 L1378 86 L1384 70 L1406 70 Q1424 54 1442 70 L1491 70"/></svg>
