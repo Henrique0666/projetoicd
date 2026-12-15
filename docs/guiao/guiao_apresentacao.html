@@ -130,22 +130,22 @@
 </div>
 
 <div class="slide">
-<h3><span>8</span>Sem ver o diagnóstico, os grupos formam-se à volta do sopro</h3>
-<p class="dizer">Fizemos clustering sem usar o diagnóstico. Os 4 grupos são: com ou sem sopro, rapazes ou raparigas. Os grupos com sopro têm 95–97% de anormais; os sem sopro, 8–11%. A única divisão natural ligada à doença é o sopro.</p>
+<h3><span>8</span>O clustering encontra grupos apenas moderadamente separados</h3>
+<p class="dizer">Aplicámos clustering hierárquico com ligação completa e distância de Gower numa amostra estratificada de 3 500 registos. O diagnóstico não entrou na distância. O maior valor de silhueta no intervalo testado foi 0,38 (k = 8), mas a concordância com o diagnóstico foi baixa (ARI 0,16). Sem a variável sopro, o ARI foi 0,06.</p>
 <div class="qa"><p class="q">Porque a distância de Gower?</p>
 <p>Os dados misturam números e categorias, e têm valores em falta. Nas numéricas, Gower usa a diferença dividida pela amplitude; nas categóricas, 0 se iguais e 1 se diferentes; faz a média. Se faltar um valor, ignora essa variável nesse par. Assim não precisámos de preencher a tensão.</p></div>
-<div class="qa"><p class="q">Porque k-medoides e não k-means?</p>
-<p>O k-means precisa de médias e de distância euclidiana, que não existem para categorias. O k-medoides funciona com qualquer distância, e o centro de cada grupo é uma criança real.</p></div>
-<div class="qa"><p class="q">Como escolheram k = 4?</p>
-<p>Testámos k de 2 a 8. k = 4 tem a melhor silhueta (0,38) e o melhor ARI com o diagnóstico (0,35). Com k = 2, os grupos são só rapazes contra raparigas (ARI ≈ 0).</p></div>
-<div class="qa"><p class="q">Porque aparece o sexo, se não tem nada a ver com a doença?</p>
-<p>No Gower todas as variáveis pesam o mesmo, e numa categórica a diferença é 0 ou 1. O sexo é diferente em quase metade dos pares de crianças, por isso pesa muito na distância. As numéricas contribuem em média com 0,09 a 0,25; o sexo com 0,49. O sopro e o sexo dividem as crianças em dois blocos nítidos, e a forma mais fácil de fazer 4 grupos é cruzá-los. A taxa de anormais é igual nos dois sexos (34% e 36%).</p></div>
+<div class="qa"><p class="q">Porque clustering hierárquico com Gower?</p>
+<p>O Gower combina variáveis numéricas, categóricas e valores em falta. A ligação completa é uma opção de clustering hierárquico apresentada nas aulas e funciona sobre essa matriz de distâncias.</p></div>
+<div class="qa"><p class="q">Como escolheram k?</p>
+<p>Testámos k de 2 a 8 e escolhemos o maior valor de silhueta: k = 8, com 0,38. O ARI (0,16) foi usado apenas para avaliar a relação com o diagnóstico, não para escolher k.</p></div>
+<div class="qa"><p class="q">Porque aparece o sexo nos perfis dos grupos?</p>
+<p>No Gower todas as variáveis pesam o mesmo, e numa categórica a diferença é 0 ou 1. O sexo é diferente em quase metade dos pares de crianças, por isso pesa muito na distância. Os grupos também refletem o sopro e o motivo da consulta; não são segmentos clínicos nem reproduzem bem o diagnóstico.</p></div>
 <div class="qa"><p class="q">Porque não tiraram o sexo?</p>
 <p>Num método não supervisionado, escolher as variáveis a olhar para o diagnóstico seria orientar o resultado. Fica como limitação conhecida do Gower.</p></div>
 <div class="qa"><p class="q">Silhueta 0,38 é bom? E o que é o ARI?</p>
-<p>A silhueta vai de −1 a 1; 0,38 é moderada: há grupos, mas sobrepõem-se. O ARI compara duas partições, corrigido para o acaso: 0 é acaso, 1 é igual. Só o sopro, sozinho, dá ARI 0,75 com o diagnóstico; nenhum clustering chega lá.</p></div>
+<p>A silhueta vai de −1 a 1; 0,38 indica separação moderada. O ARI compara duas partições, corrigido para o acaso: 0 é acaso, 1 é igual. O ARI 0,16 mostra que os grupos não reproduzem bem o diagnóstico.</p></div>
 <div class="qa"><p class="q">Porque uma amostra de 3 500?</p>
-<p>A matriz de distâncias de todas as crianças teria 85 milhões de entradas. Encontrámos os medoides na amostra e depois juntámos cada uma das 9 231 crianças ao medoide mais próximo.</p></div>
+<p>A matriz de distâncias completa para os 9 231 registos teria cerca de 85 milhões de entradas. A análise hierárquica e os perfis reportados ficam limitados à amostra estratificada.</p></div>
 </div>
 
 <div class="slide">
@@ -164,29 +164,28 @@
 </div>
 
 <div class="slide">
-<h3><span>10</span>Avaliámos seis modelos da mesma forma</h3>
-<p class="dizer">Os modelos pedidos foram a árvore de decisão, a SVM e a rede bayesiana (fizemos Naive Bayes e TAN). Juntámos a regressão logística e a Random Forest para comparação, e a regra "tem sopro, é anormal" como referência. Todos foram avaliados com validação cruzada aninhada.</p>
+<h3><span>10</span>Avaliámos cinco modelos da mesma forma</h3>
+<p class="dizer">Os cinco classificadores foram a árvore de decisão, a SVM e o Naive Bayes, pedidos no trabalho, mais a regressão logística e a Random Forest para comparação. Usámos também a regra "tem sopro, é anormal" como referência. Todos foram avaliados com validação cruzada aninhada.</p>
 <div class="qa"><p class="q">O que é a validação cruzada aninhada?</p>
 <p>Dividimos os dados em 10 partes. Em cada volta, 9 treinam e 1 avalia. Dentro das 9 de treino fazemos outra validação com 3 partes, só para escolher os hiperparâmetros. Assim a parte que avalia nunca é usada para escolher nada, e o resultado não fica otimista. As partições são estratificadas: cada uma tem os mesmos 35% de anormais.</p></div>
 <div class="qa"><p class="q">Como trataram os valores em falta nos modelos?</p>
-<p>A árvore e a Random Forest aceitam-nos diretamente (aprendem para que lado os mandar). As redes bayesianas tratam a falta como mais um estado. A regressão logística e a SVM não aceitam: preenchemos com a mediana do grupo de idade (intervalos de 2 anos), calculada só no treino, dentro de um <code>Pipeline</code>, para não haver fuga de informação.</p></div>
+<p>A árvore e a Random Forest aceitam-nos diretamente (aprendem para que lado os mandar). O Naive Bayes trata a falta como mais um estado. A regressão logística e a SVM não aceitam: preenchemos com a mediana do grupo de idade (intervalos de 2 anos), calculada só no treino, dentro de um <code>Pipeline</code>, para não haver fuga de informação.</p></div>
 <div class="qa"><p class="q">Porque calculam a AUC sobre as previsões todas juntas e não a média das partições?</p>
 <p>Com classes desequilibradas, as métricas de cada partição pequena são instáveis e a média fica enviesada (Forman e Scholz, 2010). Cada criança é prevista uma vez por um modelo que não a viu, e calculamos tudo sobre essas 9 231 previsões.</p></div>
 <div class="qa"><p class="q">Que limiar usaram para dizer "anormal"?</p>
 <p>A prevalência do treino (35%), não 0,5. Pela teoria da decisão de Bayes, isso equivale a dizer que falhar um doente custa cerca de 1,8 vezes mais do que um falso alarme (11,5 vezes sem sopro). Num rastreio, falhar um doente é pior.</p></div>
-<div class="qa"><p class="q">O que é o TAN?</p>
-<p>No Naive Bayes, todas as variáveis dependem só do diagnóstico. No TAN, cada variável pode depender também de uma outra variável. Essas ligações formam uma árvore, escolhida pela informação mútua entre pares. Aqui o TAN não ganhou ao Naive Bayes.</p></div>
+
 <div class="qa"><p class="q">Que hiperparâmetros afinaram?</p>
-<p>Regressão logística: C. Árvore: profundidade, mínimo de casos por folha, poda. SVM: C e γ. Random Forest: variáveis por divisão e mínimo por folha. As redes bayesianas não têm hiperparâmetros afinados (prior BDeu fixo, tamanho 5).</p></div>
+<p>Regressão logística: C. Árvore: profundidade, mínimo de casos por folha, poda. SVM: C e γ. Random Forest: variáveis por divisão e mínimo por folha. O Naive Bayes não tem hiperparâmetros afinados (prior BDeu fixo, tamanho 5).</p></div>
 </div>
 
 <div class="slide">
 <h3><span>11</span>Bons resultados com todas as crianças; sem sopro é difícil</h3>
-<p class="dizer">Com todas as crianças, todos os modelos ficam entre 0,93 e 0,95 de AUC, perto da regra do sopro (0,91). A Random Forest é a melhor, mas a regressão logística fica só 0,006 atrás. Sem sopro, nenhum passa de 0,71.</p>
+<p class="dizer">Com todas as crianças, os modelos ficam entre 0,927 e 0,948 de AUC, perto da regra do sopro (0,91). A Random Forest tem a maior AUC, mas a regressão logística fica só 0,006 atrás. Sem sopro, nenhum passa de 0,71.</p>
 <div class="qa"><p class="q">O que é a AUC?</p>
 <p>A probabilidade de o modelo dar uma pontuação maior a uma criança doente do que a uma saudável, escolhidas ao acaso. 0,5 é o acaso, 1 é perfeito. Não depende do limiar.</p></div>
 <div class="qa"><p class="q">A Random Forest é mesmo melhor?</p>
-<p>Fizemos o teste t emparelhado com a correção de Nadeau e Bengio (as partições de treino partilham dados, por isso o t normal exagera) e ajustámos para comparações múltiplas com Holm. Com todas as crianças, sim, é significativamente melhor do que todos (contra a regressão logística, p = 0,021). Mas a diferença é 0,006 de AUC, e a sensibilidade e a especificidade são praticamente iguais. Sem sopro, só é melhor do que a SVM e o TAN.</p></div>
+<p>Tem a maior AUC observada, mas a diferença para a regressão logística é só 0,006. Não fizemos um teste de significância; tratamos esta diferença como descritiva e não como prova de superioridade clínica.</p></div>
 <div class="qa"><p class="q">Porque é que a SVM é a pior sem sopro?</p>
 <p>Só 8% são anormais, e a SVM com kernel RBF sobre muitas colunas one-hot dá probabilidades mal calibradas (escalamento de Platt). Tem a especificidade mais alta e a sensibilidade mais baixa.</p></div>
 <div class="qa"><p class="q">Que sensibilidade e especificidade conseguem?</p>
@@ -257,10 +256,10 @@
 <tr><td><b>3.1–3.3</b> Descrição</td><td>Sumários, histogramas, densidades e boxplots depois da limpeza; o efeito da idade no peso e na altura (z por idade); correlações; taxa de anormais por categoria.</td></tr>
 <tr><td><b>4.1</b> Bivariada</td><td>Mann-Whitney, χ², V de Cramér, ponto-bisserial, com Bonferroni; com todas as crianças e sem sopro; matriz de redundância entre variáveis.</td></tr>
 <tr><td><b>4.2.1</b> Informação mútua</td><td>Informação mútua normalizada (com e sem sopro), comparação com o acaso, mRMR.</td></tr>
-<tr><td><b>4.2.2</b> Clustering</td><td>Gower + k-medoides, k de 2 a 8, porque aparece o sexo, perfil dos 4 grupos, e o mesmo sem a variável sopro.</td></tr>
+<tr><td><b>4.2.2</b> Clustering</td><td>Gower + clustering hierárquico de ligação completa, k de 2 a 8, perfis da amostra e análise sem a variável sopro.</td></tr>
 <tr><td><b>4.3</b> Seleção</td><td>4.3.1 Random Forest (Gini e permutação); 4.3.2 wrapper forward; 4.3.3 consenso dos 5 métodos; 4.3.4 odds ratios.</td></tr>
-<tr><td><b>4.4</b> Modelos</td><td>4.4.1 protocolo (validação aninhada 10×3, valores em falta, limiar de Bayes, métricas); 4.4.2 resultados, teste de Nadeau-Bengio com Holm, curvas ROC e precisão-sensibilidade.</td></tr>
-<tr><td><b>4.5</b> Interpretação</td><td>4.5.1 árvore de decisão; 4.5.2 estrutura do TAN; 4.5.3 SHAP da Random Forest.</td></tr>
+<tr><td><b>4.4</b> Modelos</td><td>4.4.1 protocolo (validação aninhada 10×3, valores em falta, limiar de Bayes, métricas); 4.4.2 resultados descritivos, curvas ROC e precisão-sensibilidade.</td></tr>
+<tr><td><b>4.5</b> Interpretação</td><td>4.5.1 árvore de decisão; 4.5.2 SHAP da Random Forest.</td></tr>
 <tr><td><b>4.6</b> Resumo</td><td>Tabela com a posição de cada variável em cada análise.</td></tr>
 <tr><td><b>5</b> Discussão</td><td>5.1 variáveis importantes; 5.2 comparação com o fluxograma; 5.3 comparação curta com o Paper #2; 5.4 melhor modelo; 5.5 limitações; 5.6 conclusão; referências.</td></tr>
 </table>
@@ -272,10 +271,10 @@
 <dt>Fuga de informação (data leakage)</dt><dd>Usar informação dos dados de teste para treinar (por exemplo, calcular a mediana para preencher com todos os dados). Evitámos com o <code>Pipeline</code>, que só aprende com o treino de cada partição.</dd>
 <dt>Mann-Whitney U</dt><dd>Compara duas distribuições sem assumir normalidade. Ligado à AUC: AUC = U / (n₁ n₂).</dd>
 <dt>χ² e V de Cramér</dt><dd>O χ² testa se duas categóricas são independentes. O V de Cramér transforma isso numa medida entre 0 e 1 (0,1 fraco, 0,3 moderado, 0,5 forte).</dd>
-<dt>Bonferroni e Holm</dt><dd>Correções para muitos testes: sem elas, com 20 testes a 5%, esperamos um falso positivo. Bonferroni divide α pelo número de testes; Holm faz o mesmo passo a passo e é um pouco menos conservador.</dd>
+<dt>Bonferroni</dt><dd>Correção para muitos testes: divide α pelo número de testes para reduzir falsos positivos.</dd>
 <dt>Entropia e informação mútua</dt><dd>Entropia: quanta incerteza há (máxima quando é 50/50). Informação mútua: quanto essa incerteza baixa quando conhecemos outra variável.</dd>
 <dt>Distância de Gower</dt><dd>Média das diferenças variável a variável: numéricas pela amplitude, categóricas 0 ou 1. Aceita valores em falta.</dd>
-<dt>k-medoides</dt><dd>Como o k-means, mas o centro de cada grupo é um ponto real. Funciona com qualquer distância.</dd>
+<dt>Clustering hierárquico</dt><dd>Começa com cada observação num grupo e vai juntando os grupos mais próximos. A ligação completa mede a distância entre grupos pelo par de pontos mais afastado.</dd>
 <dt>Silhueta</dt><dd>Para cada ponto, compara a distância ao próprio grupo com a distância ao grupo mais próximo. Vai de −1 a 1; quanto maior, mais separados os grupos.</dd>
 <dt>ARI</dt><dd>Concordância entre duas divisões (aqui, grupos contra diagnóstico), corrigida para o acaso. 0 é acaso, 1 é igual.</dd>
 <dt>Importância de Gini e por permutação</dt><dd>Gini: quanto a variável limpa as divisões das árvores (no treino; favorece contínuas). Permutação: quanto cai a AUC no teste se baralharmos a variável.</dd>
@@ -284,8 +283,7 @@
 <dt>Sensibilidade, especificidade, precisão, F1</dt><dd>Sensibilidade: doentes apanhados. Especificidade: saudáveis bem classificados. Precisão: dos assinalados, quantos são doentes. F1: média harmónica de precisão e sensibilidade.</dd>
 <dt>Validação cruzada estratificada e aninhada</dt><dd>Estratificada: cada partição tem a mesma proporção de anormais. Aninhada: uma validação de fora para avaliar e uma de dentro para afinar.</dd>
 <dt>Limiar de Bayes</dt><dd>Escolher "anormal" quando a probabilidade passa a prevalência. Equivale a pesar os erros pelo custo.</dd>
-<dt>Correção de Nadeau e Bengio</dt><dd>As 10 partições de treino partilham dados, por isso as AUC não são independentes. A correção aumenta a variância no teste t para não dar falsos significativos.</dd>
-<dt>Naive Bayes, TAN, prior BDeu</dt><dd>Naive Bayes: variáveis independentes sabendo o diagnóstico. TAN: cada variável pode depender de mais uma. BDeu: um "contador inicial" pequeno em todas as combinações, para nenhuma probabilidade ficar a zero.</dd>
+<dt>Naive Bayes e prior BDeu</dt><dd>Naive Bayes: cada preditor é modelado como independente dos outros sabendo o diagnóstico. O prior BDeu evita probabilidades nulas para categorias raras.</dd>
 <dt>SHAP</dt><dd>Reparte cada previsão pelas variáveis, de forma justa (valores de Shapley). Na Random Forest, em pontos de probabilidade.</dd>
 <dt>Escalamento de Platt</dt><dd>A SVM dá distâncias à fronteira, não probabilidades. O Platt ajusta uma logística por cima para as transformar em probabilidades.</dd>
 </dl>
@@ -303,9 +301,9 @@
 <tr><td>Odds ratio: sopro sistólico / B2 hiperfonética / FC por dp</td><td>273 / 103 / 1,36</td></tr>
 <tr><td>Ranking (todas)</td><td>sopro, motivo, FC, B2</td></tr>
 <tr><td>Ranking (sem sopro)</td><td>B2, FC, motivo</td></tr>
-<tr><td>Clustering k = 4: silhueta / ARI / só o sopro</td><td>0,38 / 0,35 / 0,75</td></tr>
-<tr><td>AUC (todas): RF / reg. logística / NB / árvore / TAN / SVM / regra do sopro</td><td>0,948 / 0,942 / 0,939 / 0,939 / 0,937 / 0,927 / 0,912</td></tr>
-<tr><td>AUC (sem sopro): RF / reg. logística / NB / árvore / TAN / SVM</td><td>0,709 / 0,692 / 0,678 / 0,662 / 0,642 / 0,575</td></tr>
+<tr><td>Clustering hierárquico, k = 8: silhueta / ARI</td><td>0,38 / 0,16</td></tr>
+<tr><td>AUC (todas): RF / reg. logística / NB / árvore / SVM / regra do sopro</td><td>0,948 / 0,942 / 0,939 / 0,939 / 0,927 / 0,912</td></tr>
+<tr><td>AUC (sem sopro): RF / reg. logística / NB / árvore / SVM</td><td>0,709 / 0,692 / 0,678 / 0,662 / 0,575</td></tr>
 <tr><td>Wrapper: AUC só com o sopro / com 4 variáveis</td><td>0,909 / 0,940</td></tr>
 <tr><td>SHAP da B2 alterada (sem sopro)</td><td>cerca de +40 pontos percentuais</td></tr>
 </table>
@@ -317,12 +315,12 @@
 <tr><th style="width:30%">Retirado</th><th>O que dava, e porque saiu</th></tr>
 <tr><td>Gradient Boosting</td><td>AUC 0,946, igual à Random Forest. Não era pedido e não acrescentava nada.</td></tr>
 <tr><td>3.º cenário: todas as crianças sem a variável sopro</td><td>Servia para comparar com a SVM do Paper #2 (dava resultados muito parecidos). O cenário "só crianças sem sopro" é o clinicamente relevante.</td></tr>
-<tr><td>Rede bayesiana aprendida por Hill Climbing (e a sua manta de Markov com bootstrap)</td><td>Classificava pior do que o Naive Bayes e o TAN, e a estrutura não era única. A parte estável era sopro, B2 e motivo, que já sai do ranking.</td></tr>
+<tr><td>Rede bayesiana aprendida por Hill Climbing e manta de Markov com bootstrap</td><td>A estrutura não era estável entre amostras e não acrescentava conclusões ao ranking. Foi preferido o Naive Bayes, mais simples.</td></tr>
 <tr><td>Regressão L1 (Lasso) no ranking</td><td>Concordava com os outros métodos. O consenso passou de 6 para 5 métodos, com o mesmo grupo de topo.</td></tr>
-<tr><td>Outros clusterings (FAMD com k-means e Ward, hierárquico average, estatística de Hopkins, estabilidade entre amostras)</td><td>Nenhum chegava perto do sopro sozinho; o average dava um grupo com 98% das crianças. Ficou o k-medoides com Gower, o mais adequado a dados mistos.</td></tr>
+<tr><td>Outras variantes de clustering (FAMD, K-means/Ward, ligação média, Hopkins e estabilidade entre amostras)</td><td>Foram retiradas para reduzir a análise a uma abordagem compatível com os tópicos das aulas: Gower e clustering hierárquico com ligação completa.</td></tr>
 <tr><td>Informação mútua por vizinhos mais próximos (kNN)</td><td>Verificação de robustez: a FC continuava a numérica mais informativa.</td></tr>
 <tr><td>Tabela de hiperparâmetros escolhidos e secção sobre escolher o limiar</td><td>Detalhe técnico. O limiar de Bayes continua explicado em 4.4.1.</td></tr>
-<tr><td>Análise dos menores de 2 anos (comparação com o grupo excluído e ranking com todas as idades)</td><td>Os bebés têm mais patologia (54% de anormais, contra 35%) e mais sopros, e quase não têm tensão registada. Com todas as idades, o ranking das variáveis mudava pouco (correlação de Spearman 0,92 com o ranking dos 2 aos 19 anos). Saiu porque obrigava a uma segunda limpeza só para um grupo que não entra nos modelos. As conclusões valem só dos 2 aos 19 anos, como no Paper #2.</td></tr>
+<tr><td>Análise exploratória de menores de 2 anos (fora do notebook final)</td><td>Esta comparação foi feita numa versão exploratória anterior: 54% de anormais contra 35% nos restantes; o ranking com todas as idades tinha correlação de Spearman 0,92 com o ranking dos 2–19 anos. Não integra os resultados finais nem os modelos, que incluem apenas registos dos 2 aos 19 anos.</td></tr>
 </table>
 
 <h2>6. Entrega (Moodle)</h2>

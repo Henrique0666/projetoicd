@@ -107,7 +107,7 @@ fig.savefig(OUT / "04_informacao_mutua.png"); plt.close(fig)
 res = {}
 n_sem_sopro = int(df["SOPRO"].eq("Ausente").sum())
 MODELOS = ["Regressão logística", "Árvore de decisão", "SVM (RBF)", "Rede bayesiana (Naive Bayes)",
-           "Rede bayesiana (TAN)", "Random Forest"]
+           "Random Forest"]
 for f in sorted(glob.glob(str(RAIZ / "data/cache/joblib/*/validacao_cruzada_aninhada/*/output.pkl")), key=os.path.getmtime):
     r = joblib.load(f)
     if set(r["oof"]) - {"Baseline: regra do sopro", "Baseline: classe maioritária"} != set(MODELOS):
@@ -121,7 +121,7 @@ fig, axes = plt.subplots(1, 2, figsize=(13, 5.2), sharey=True)
 for ax, k, tit, lim in [(axes[0], "todos", "Todas as crianças", (0.88, 0.96)),
                         (axes[1], "sem_sopro", "Só crianças sem sopro", (0.55, 0.75))]:
     s = auc[k].reindex(MODELOS)
-    cores = [VERMELHO if m in ("Árvore de decisão", "SVM (RBF)", "Rede bayesiana (Naive Bayes)", "Rede bayesiana (TAN)") else CINZA
+    cores = [VERMELHO if m in ("Árvore de decisão", "SVM (RBF)", "Rede bayesiana (Naive Bayes)") else CINZA
              for m in MODELOS]
     ax.barh(MODELOS, s.values, color=cores)
     for i, v in enumerate(s.values):
