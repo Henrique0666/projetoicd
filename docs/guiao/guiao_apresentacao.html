@@ -223,6 +223,7 @@
 <dt>Tipos de variável</dt><dd>Nominal: categorias sem ordem (sexo). Ordinal: categorias com ordem (PPA). Binária: duas categorias (normal/anormal). Intervalar: diferenças fazem sentido, mas o zero não é ausência (datas). Rácio: há zero verdadeiro (peso, FC).</dd>
 <dt>Valores em falta: MCAR, MAR, MNAR</dt><dd>MCAR: faltam ao acaso. MAR: faltam por causa de outra variável conhecida (a tensão falta nos mais novos). MNAR: faltam por causa do próprio valor ou de algo que não vemos.</dd>
 <dt>Regra 3×IQR</dt><dd>O IQR é a distância entre o 1.º e o 3.º quartil. Um valor a mais de 3 IQR dos quartis é considerado erro. Aplicámo-la dentro de cada idade, porque 150 cm é normal aos 14 anos mas impossível aos 4.</dd>
+<dt>Normalização e padronização</dt><dd>Normalização: pôr os valores entre 0 e 1 com (x − mín)/(máx − mín); um outlier esmaga os outros valores. Padronização (z-score): (x − média)/desvio-padrão. Usámos a padronização, só na regressão logística e na SVM, dentro do pipeline.</dd>
 <dt>Percentis (IMC e tensão)</dt><dd>Nas crianças, o mesmo valor pode ser normal numa idade e anormal noutra. Por isso classificámos o IMC pelas curvas da DGS e a tensão pelas tabelas pediátricas (Fourth Report), conforme a idade, o sexo e a altura.</dd>
 <dt>z por idade</dt><dd>Quantos desvios-padrão uma criança está acima ou abaixo da média das crianças da mesma idade. Serve para comparar normais e anormais sem o efeito da idade.</dd>
 </dl>
@@ -270,6 +271,7 @@
 <dl class="gloss">
 <dt>Validação cruzada estratificada e aninhada</dt><dd>Estratificada: cada partição tem a mesma proporção de anormais. Aninhada: uma validação de fora (10 partes) para avaliar e outra de dentro (3 partes) para escolher os hiperparâmetros.</dd>
 <dt>Fuga de informação e Pipeline</dt><dd>Fuga: usar dados de teste no treino (por exemplo, calcular a mediana com todos os dados). O Pipeline do scikit-learn faz o preenchimento e a normalização só com o treino de cada partição.</dd>
+<dt>Taxa de erro e exatidão</dt><dd>Exatidão: a percentagem de acertos; taxa de erro: 1 − exatidão. Com classes desequilibradas enganam: dizer sempre "Normal" acerta 65% e não apanha nenhum doente. Por isso usamos a AUC, a sensibilidade e a especificidade.</dd>
 <dt>Sensibilidade, especificidade, precisão, F1</dt><dd>Sensibilidade: dos doentes, quantos apanhamos. Especificidade: dos saudáveis, quantos acertamos. Precisão: dos assinalados, quantos são doentes. F1: combina precisão e sensibilidade.</dd>
 <dt>Curva ROC e AUC</dt><dd>A curva ROC mostra sensibilidade contra falsos alarmes para todos os limiares. A AUC é a área: a probabilidade de pôr um doente à frente de um saudável (0,5 acaso, 1 perfeito).</dd>
 <dt>Curva precisão-sensibilidade e AUC-PR</dt><dd>Mais exigente quando há poucos doentes, como sem sopro (8%): aí a AUC-PR é só 0,24.</dd>
@@ -305,6 +307,7 @@
 <tr><td>Clustering hierárquico, dataset completo: k / silhueta / ARI</td><td>4 / 0,289 / 0,265</td></tr>
 <tr><td>AUC com todas: RF / reg. logística / NB / árvore / SVM / regra do sopro</td><td>0,948 / 0,942 / 0,939 / 0,939 / 0,927 / 0,912</td></tr>
 <tr><td>AUC sem sopro: RF / reg. logística / NB / árvore / SVM</td><td>0,709 / 0,692 / 0,678 / 0,662 / 0,575</td></tr>
+<tr><td>Funil da limpeza</td><td>17 873 → 16 705 → 16 430 → 15 655 → 11 974 → 9 231</td></tr>
 <tr><td>Wrapper: AUC só com sopro / com 4 variáveis</td><td>0,909 / 0,940</td></tr>
 <tr><td>SHAP da B2 alterada (sem sopro)</td><td>cerca de +40 pontos</td></tr>
 </table>
