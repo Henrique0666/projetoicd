@@ -92,11 +92,9 @@
 
 <div class="slide">
 <h3><span>6</span>Transformações para uma avaliação pediátrica</h3>
-<p class="dizer">O enunciado pede intervalos usados em cardiologia pediátrica. Recalculámos o IMC, criámos faixas etárias, classificámos o IMC por percentil (curvas da DGS) e a tensão por percentil (tabelas pediátricas), e calculámos a pressão de pulso. Numa criança não se podem usar os limites fixos dos adultos.</p>
+<p class="dizer">Recalculámos o IMC e classificámos o IMC e a pressão arterial com referências pediátricas. A idade agrupada serve apenas para análises categóricas; nos restantes modelos mantém-se a idade contínua. Também calculámos a pressão de pulso.</p>
 <div class="qa"><p class="q">Porque por percentil?</p>
 <p>Numa criança, os valores normais mudam com a idade e o sexo: um IMC de 18 pode ser normal aos 12 anos e obesidade aos 4. Na tensão conta também a altura.</p></div>
-<div class="qa"><p class="q">Normalizaram ou padronizaram?</p>
-<p>Padronizámos (z-score) só para a regressão logística e a SVM, dentro do pipeline e só com o treino. A árvore e a Random Forest não precisam.</p></div>
 </div>
 
 <div class="slide">
@@ -168,6 +166,8 @@
 <p>10 partes: 9 treinam, 1 avalia. Dentro das 9 de treino, outra validação com 3 partes escolhe os hiperparâmetros. A parte que avalia nunca é usada para escolher nada.</p></div>
 <div class="qa"><p class="q">E os valores em falta?</p>
 <p>A árvore, a Random Forest e o Naive Bayes aceitam-nos sem preenchimento. Na regressão logística e na SVM preenchemos com a mediana do grupo de idade, calculada só no treino.</p></div>
+<div class="qa"><p class="q">Porque normalizaram ou padronizaram?</p>
+<p>Padronizámos (z-score) só para a regressão logística e a SVM, dentro do pipeline e usando apenas os dados de treino. A árvore e a Random Forest não precisam.</p></div>
 <div class="qa"><p class="q">Porque calculam a AUC com as previsões todas juntas?</p>
 <p>O artigo "apples to apples" (Forman e Scholz) mostra que a média das partições é instável. Cada criança é prevista uma vez, por um modelo que não a viu.</p></div>
 </div>
