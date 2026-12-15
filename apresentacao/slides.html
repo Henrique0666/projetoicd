@@ -106,21 +106,26 @@
   ol.ranking li.fraco::before { content: ""; }
   .metodos p { font-size: 16pt; margin: 0 0 0.16in 0; }
 
-  /* esquema da validação cruzada aninhada */
-  .cv { margin-bottom: 0.25in; }
-  .cv-linha { display: flex; align-items: center; gap: 0.2in; }
-  .cv-rot { width: 1.75in; font-size: 13pt; color: var(--cinza); text-align: right; }
-  .cv-blocos { display: flex; gap: 4px; flex: 1; }
-  .cv-blocos i { flex: 1; height: 0.4in; background: #D5DEEC; border-radius: 2px; }
-  .cv-blocos i.teste { background: var(--vermelho); }
-  .cv-blocos.tres { flex: 0.62; }
-  .cv-blocos.tres i { background: #B4C4DE; }
-  .cv-legenda { margin: 0.06in 0 0.16in 1.95in; font-size: 12pt; color: var(--cinza); }
-  .cv-legenda .q { display: inline-block; width: 0.16in; height: 0.16in; background: #D5DEEC; vertical-align: -2px; border-radius: 2px; }
-  .cv-legenda .q.teste { background: var(--vermelho); }
-  .modelos p { font-size: 18pt; margin: 0 0 0.05in 0; line-height: 1.5; }
-  .modelos h3 { margin-top: 0.18in; }
-  .modelos h3:first-child { margin-top: 0; }
+  /* diapositivo 12: como comparámos os modelos */
+  .lead { font-size: 15pt; color: var(--cinza); margin: -0.14in 0 0.26in 0; max-width: 11.2in; }
+  .lista-modelos { display: flex; gap: 0.5in; margin-bottom: 0.32in; }
+  .lista-modelos .rot { display: block; font-size: 12.5pt; color: var(--cinza); margin-bottom: 0.07in; }
+  .lista-modelos .chips { display: flex; gap: 0.12in; }
+  .modelo { font-size: 15pt; font-weight: 500; padding: 0.07in 0.2in; border-radius: 0.3in; border: 1.5px solid var(--tinta); white-space: nowrap; }
+  .modelo.pedido { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+  .etapas { display: flex; gap: 0.4in; }
+  .etapa { flex: 1; border-top: 4px solid var(--tinta); padding-top: 0.16in; }
+  .etapa .cab { display: flex; align-items: center; gap: 0.14in; margin-bottom: 0.12in; }
+  .etapa .numero { flex: 0 0 0.42in; height: 0.42in; border-radius: 50%; background: var(--vermelho); color: #fff;
+                   font-weight: 600; font-size: 15pt; text-align: center; line-height: 0.42in; }
+  .etapa h3 { font-size: 18pt; margin: 0; }
+  .etapa p { font-size: 14.5pt; line-height: 1.38; margin: 0; }
+  .mini { display: flex; gap: 3px; margin: 0 0 0.12in 0; }
+  .mini i { flex: 1; height: 0.24in; background: #D5DEEC; border-radius: 2px; }
+  .mini i.teste { background: var(--vermelho); }
+  .mini.tres { width: 40%; }
+  .mini.tres i { background: #B4C4DE; }
+  .referencia { font-size: 13.5pt; color: var(--cinza); margin: 0.18in 0 0.16in 0; }
 
   .limites { border-left: 3px solid var(--linha); padding-left: 0.35in; }
   .limites p { font-size: 14.5pt; margin: 0 0 0.1in 0; color: var(--cinza); }
@@ -371,29 +376,23 @@
 
 <!-- 12 -->
 <section class="slide" data-sec="4">
-<h2>Modelos: os três pedidos e dois de comparação, avaliados da mesma forma</h2>
-<div class="cols corpo">
-  <div class="estreita modelos">
-    <h3>Pedidos no enunciado</h3>
-    <p>Árvore de decisão<br>SVM (kernel RBF)<br>Rede bayesiana (Naive Bayes)</p>
-    <h3>De comparação</h3>
-    <p>Regressão logística<br>Random Forest<br>Regra "tem sopro, é anormal"</p>
-  </div>
-  <div class="larga">
-    <div class="cv">
-      <div class="cv-linha"><span class="cv-rot">10 partições</span>
-        <div class="cv-blocos"><i></i><i></i><i></i><i class="teste"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="cv-legenda"><span class="q teste"></span> avaliar &nbsp;&nbsp; <span class="q"></span> treinar</div>
-      <div class="cv-linha"><span class="cv-rot">dentro do treino</span>
-        <div class="cv-blocos tres"><i></i><i></i><i></i></div></div>
-      <div class="cv-legenda">3 partições só para escolher os hiperparâmetros</div>
-    </div>
-    <ul class="notas">
-      <li><b>Estratificada</b> e sem fuga de informação: preencher e padronizar só com o treino</li>
-      <li><b>Métricas:</b> AUC, sensibilidade e especificidade</li>
-    </ul>
-  </div>
+<h2>Como comparámos os modelos?</h2>
+<p class="lead">Validação cruzada aninhada e estratificada: cada partição mantém a proporção de normais e anormais.</p>
+<div class="lista-modelos">
+  <div><span class="rot">Pedidos no enunciado</span><div class="chips"><span class="modelo pedido">Árvore de decisão</span><span class="modelo pedido">SVM (RBF)</span><span class="modelo pedido">Rede bayesiana (Naive Bayes)</span></div></div>
+  <div><span class="rot">De comparação</span><div class="chips"><span class="modelo">Regressão logística</span><span class="modelo">Random Forest</span></div></div>
 </div>
+<div class="etapas">
+  <div class="etapa"><div class="cab"><div class="numero">1</div><h3>Reservar um teste</h3></div>
+    <div class="mini"><i></i><i></i><i></i><i class="teste"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p>Dividimos os dados em 10 partes. Em cada ronda, 9 treinam e a décima fica de fora para testar.</p></div>
+  <div class="etapa"><div class="cab"><div class="numero">2</div><h3>Afinar só no treino</h3></div>
+    <div class="mini tres"><i></i><i></i><i></i></div>
+    <p>Dentro das 9 partes de treino, 3 partições internas escolhem os hiperparâmetros. Omissos e padronização também só usam o treino.</p></div>
+  <div class="etapa"><div class="cab"><div class="numero">3</div><h3>Juntar as previsões</h3></div>
+    <p>Cada criança é prevista uma vez, por um modelo que não a viu. Calculamos AUC, sensibilidade, especificidade, precisão e F1.</p></div>
+</div>
+<p class="referencia">A regra "tem sopro, é anormal" entra como referência simples, não como um sexto modelo afinado.</p>
 <p class="mensagem">Porque não a taxa de erro? Com 65% de normais, dizer sempre "Normal" acerta 65% e <b>falha todos os doentes</b>.</p>
 </section>
 
