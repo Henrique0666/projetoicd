@@ -135,6 +135,31 @@ for ax, k, tit, lim in [(axes[0], "todos", "Todas as crianças", (0.88, 0.96)),
 fig.tight_layout()
 fig.savefig(OUT / "05_auc_modelos.png"); plt.close(fig)
 
+# 5b. Curvas ROC (mesmas previsões da validação cruzada aninhada), com a AUC na legenda
+from sklearn.metrics import roc_curve
+ESTILO = {"Árvore de decisão": dict(color=VERMELHO, lw=2.4),
+          "SVM (RBF)": dict(color=LARANJA, lw=2.4),
+          "Rede bayesiana (Naive Bayes)": dict(color="#8172B3", lw=2.4),
+          "Random Forest": dict(color="#333333", lw=1.8, ls="--"),
+          "Regressão logística": dict(color=CINZA, lw=1.8, ls=":")}
+fig, axes = plt.subplots(1, 2, figsize=(13, 5.6))
+for ax, k, tit in [(axes[0], "todos", "Todas as crianças"), (axes[1], "sem_sopro", "Só crianças sem sopro")]:
+    r = res[k]
+    for m in sorted(MODELOS, key=lambda m: -auc.loc[m, k]):
+        fpr, tpr, _ = roc_curve(r["y"], r["oof"][m])
+        ax.plot(fpr, tpr, label=f"{m}: {auc.loc[m, k]:.3f}".replace(".", ","), **ESTILO[m])
+    if "Baseline: regra do sopro" in r["oof"]:
+        pr, yy = np.asarray(r["oof"]["Baseline: regra do sopro"]), np.asarray(r["y"])
+        ax.scatter(((pr == 1) & (yy == 0)).sum() / (yy == 0).sum(), ((pr == 1) & (yy == 1)).sum() / yy.sum(),
+                   color="black", marker="X", s=110, zorder=5, label="regra do sopro")
+    ax.plot([0, 1], [0, 1], color="#BBBBBB", lw=1, ls="--", label="acaso: 0,5")
+    ax.set(xlim=(0, 1), ylim=(0, 1.01), xlabel="1 − especificidade (falsos alarmes)", ylabel="sensibilidade", title=tit)
+    ax.legend(loc="lower right", fontsize=13, title="AUC", title_fontsize=13)
+    for eixo in (ax.xaxis, ax.yaxis):
+        eixo.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
+fig.tight_layout()
+fig.savefig(OUT / "08_curvas_roc.png"); plt.close(fig)
+
 # 6. Árvore de decisão simplificada (3 níveis) para o diapositivo
 X = pd.DataFrame({"tem sopro": df["SOPRO"].ne("Ausente").astype(int),
                   "B2 alterada": df["B2"].fillna("Normal").ne("Normal").astype(int),

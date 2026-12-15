@@ -167,7 +167,9 @@
 
 <div class="slide">
 <h3><span>13</span>Resultados: bons com todas as crianças; sem sopro é difícil</h3>
-<p class="dizer">Com todas as crianças, os modelos ficam entre 0,93 e 0,95 de AUC, perto da regra do sopro (0,91), com sensibilidade perto de 0,85 e especificidade perto de 0,97. A Random Forest tem a maior AUC, mas a regressão logística fica só 0,006 atrás. Sem sopro, nenhum passa de 0,71.</p>
+<p class="dizer">São as curvas ROC: cada ponto é um limiar, com a sensibilidade contra os falsos alarmes; quanto mais perto do canto superior esquerdo, melhor. Com todas as crianças, as curvas quase se sobrepõem e passam pelo ponto da regra do sopro: os modelos ficam entre 0,93 e 0,95 de AUC (a regra dá 0,91), com sensibilidade perto de 0,85 e especificidade perto de 0,97. A Random Forest tem a maior AUC, mas a regressão logística fica só 0,006 atrás. Sem sopro, nenhum passa de 0,71.</p>
+<div class="qa"><p class="q">E as curvas precisão–sensibilidade?</p>
+<p>Estão no relatório (Figura 12). Sem sopro, com 8% de doentes, a precisão cai depressa: no limiar escolhido só 13 a 15% dos assinalados são doentes.</p></div>
 <div class="qa"><p class="q">O que é a AUC?</p>
 <p>A probabilidade de o modelo pôr uma criança doente à frente de uma saudável. 0,5 é acaso, 1 é perfeito. Não depende do limiar.</p></div>
 <div class="qa"><p class="q">A Random Forest é mesmo melhor?</p>
