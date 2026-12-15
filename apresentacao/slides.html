@@ -112,7 +112,6 @@
   .lista-modelos .rot { display: block; font-size: 12.5pt; color: var(--cinza); margin-bottom: 0.07in; }
   .lista-modelos .chips { display: flex; gap: 0.12in; }
   .modelo { font-size: 15pt; font-weight: 500; padding: 0.07in 0.2in; border-radius: 0.3in; border: 1.5px solid var(--tinta); white-space: nowrap; }
-  .modelo.pedido { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
   .etapas { display: flex; gap: 0.4in; }
   .etapa { flex: 1; border-top: 4px solid var(--tinta); padding-top: 0.16in; }
   .etapa .cab { display: flex; align-items: center; gap: 0.14in; margin-bottom: 0.12in; }
@@ -379,8 +378,7 @@
 <h2>Como comparámos os modelos?</h2>
 <p class="lead">Validação cruzada aninhada e estratificada: cada partição mantém a proporção de normais e anormais.</p>
 <div class="lista-modelos">
-  <div><span class="rot">Pedidos no enunciado</span><div class="chips"><span class="modelo pedido">Árvore de decisão</span><span class="modelo pedido">SVM (RBF)</span><span class="modelo pedido">Rede bayesiana (Naive Bayes)</span></div></div>
-  <div><span class="rot">De comparação</span><div class="chips"><span class="modelo">Regressão logística</span><span class="modelo">Random Forest</span></div></div>
+  <div><span class="rot">Cinco modelos, todos avaliados da mesma forma</span><div class="chips"><span class="modelo">Árvore de decisão</span><span class="modelo">SVM (RBF)</span><span class="modelo">Rede bayesiana (Naive Bayes)</span><span class="modelo">Regressão logística</span><span class="modelo">Random Forest</span></div></div>
 </div>
 <div class="etapas">
   <div class="etapa"><div class="cab"><div class="numero">1</div><h3>Reservar um teste</h3></div>
@@ -400,7 +398,7 @@
 <section class="slide" data-sec="4">
 <h2>Resultados: bons com todas as crianças; sem sopro é difícil</h2>
 <div class="corpo"><img class="central" src="figuras/08_curvas_roc.png" style="height:3.75in">
-<p class="leve" style="text-align:center">Curvas ROC com as previsões da validação cruzada aninhada. A cheio, os modelos pedidos no enunciado; o × é a regra do sopro. Com todas as crianças, todos têm sensibilidade ≈ 0,85 e especificidade ≈ 0,97.</p></div>
+<p class="leve" style="text-align:center">Curvas ROC com as previsões da validação cruzada aninhada; o × é a regra do sopro. Com todas as crianças, todos têm sensibilidade ≈ 0,85 e especificidade ≈ 0,97.</p></div>
 <p class="mensagem">A <b>Random Forest</b> tem a maior AUC (0,948), mas a <b>regressão logística</b> fica só 0,006 atrás. Sem sopro, nenhum modelo passa de <b>0,71</b>.</p>
 </section>
 

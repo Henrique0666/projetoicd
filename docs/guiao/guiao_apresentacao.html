@@ -154,7 +154,7 @@
 
 <div class="slide">
 <h3><span>12</span>Como comparámos os modelos?</h3>
-<p class="dizer">Os modelos pedidos são a árvore de decisão, a SVM e a rede bayesiana (Naive Bayes). Juntámos a regressão logística e a Random Forest para comparação, e a regra "tem sopro, é anormal" como referência. Todos com a mesma validação cruzada aninhada e estratificada, em três passos: reservar uma parte para testar, afinar os hiperparâmetros só no treino, e juntar as previsões de todas as partes para calcular as métricas. Não usamos a taxa de erro: com 65% de normais, dizer sempre "Normal" acerta 65% e falha todos os doentes. Usamos a AUC, a sensibilidade e a especificidade.</p>
+<p class="dizer">Comparámos cinco modelos: árvore de decisão, SVM, rede bayesiana (Naive Bayes), regressão logística e Random Forest, e a regra "tem sopro, é anormal" como referência. Todos com a mesma validação cruzada aninhada e estratificada, em três passos: reservar uma parte para testar, afinar os hiperparâmetros só no treino, e juntar as previsões de todas as partes para calcular as métricas. Não usamos a taxa de erro: com 65% de normais, dizer sempre "Normal" acerta 65% e falha todos os doentes. Usamos a AUC, a sensibilidade e a especificidade.</p>
 <div class="qa"><p class="q">O Naive Bayes é uma rede bayesiana?</p>
 <p>Sim, a mais simples: o diagnóstico liga a todas as variáveis, e as variáveis são independentes entre si sabendo o diagnóstico.</p></div>
 <div class="qa"><p class="q">O que é a validação cruzada aninhada?</p>

@@ -137,11 +137,11 @@ fig.savefig(OUT / "05_auc_modelos.png"); plt.close(fig)
 
 # 5b. Curvas ROC (mesmas previsões da validação cruzada aninhada), com a AUC na legenda
 from sklearn.metrics import roc_curve
-ESTILO = {"Árvore de decisão": dict(color=VERMELHO, lw=2.4),
-          "SVM (RBF)": dict(color=LARANJA, lw=2.4),
-          "Rede bayesiana (Naive Bayes)": dict(color="#8172B3", lw=2.4),
-          "Random Forest": dict(color="#333333", lw=1.8, ls="--"),
-          "Regressão logística": dict(color=CINZA, lw=1.8, ls=":")}
+ESTILO = {"Árvore de decisão": dict(color=VERMELHO, lw=2.2),
+          "SVM (RBF)": dict(color=LARANJA, lw=2.2),
+          "Rede bayesiana (Naive Bayes)": dict(color="#8172B3", lw=2.2),
+          "Random Forest": dict(color="#55A868", lw=2.2),
+          "Regressão logística": dict(color=AZUL, lw=2.2)}
 fig, axes = plt.subplots(1, 2, figsize=(13, 5.6))
 for ax, k, tit in [(axes[0], "todos", "Todas as crianças"), (axes[1], "sem_sopro", "Só crianças sem sopro")]:
     r = res[k]
