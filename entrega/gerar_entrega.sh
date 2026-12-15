@@ -11,9 +11,16 @@ fi
 T=$(mktemp -d); D="$T/grupoG"
 mkdir -p "$D/notebooks" "$D/apresentacao" "$D/data/raw"
 cp notebooks/projeto_icd_cardiopatias.ipynb "$D/notebooks/"
-./venv/bin/jupyter nbconvert --to html --no-input notebooks/projeto_icd_cardiopatias.ipynb --output-dir "$D" --output relatorio_grupoG
+./venv/bin/python relatorio/extrair_figuras.py
+if [ -n "$CHROME" ]; then
+  CHROME_BIN="$CHROME" ./venv/bin/python relatorio/gerar_pdf.py relatorio/relatorio_grupoG.pdf
+else
+  echo "Aviso: sem Chrome, o relatório PDF não foi gerado de novo (usa-se relatorio/relatorio_grupoG.pdf)." >&2
+fi
+cp relatorio/relatorio_grupoG.pdf "$D/"
 ./venv/bin/jupyter nbconvert --to html notebooks/projeto_icd_cardiopatias.ipynb --output-dir "$D/notebooks" --output projeto_icd_cardiopatias_com_codigo
 cp apresentacao/gerar_figuras.py "$D/apresentacao/"
+mkdir -p "$D/relatorio" && cp -r relatorio/relatorio.html relatorio/extrair_figuras.py relatorio/gerar_pdf.py relatorio/figuras "$D/relatorio/"
 cp "data/raw/UCMF(5).xls" "$D/data/raw/"
 cp requirements.txt "$D/"
 cp entrega/LEIA-ME.md "$D/"

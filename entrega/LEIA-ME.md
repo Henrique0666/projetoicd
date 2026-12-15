@@ -4,10 +4,11 @@ Gonçalo Bexiga e Henrique Oliveira, Introdução à Ciência de Dados, FCUP 202
 
 ## Como ler
 
-* **`relatorio_grupoG.html`:** o relatório. É o notebook com o texto, as tabelas e os gráficos, **sem o código**, para se poder seguir o raciocínio sem os detalhes de implementação. Abre em qualquer navegador.
-* **`notebooks/projeto_icd_cardiopatias.ipynb`:** o mesmo relatório **com o código** (já executado). A secção e a ordem das células são as mesmas do HTML, por isso qualquer tabela ou gráfico do relatório pode ser encontrado aqui junto do código que o produz.
+* **`relatorio_grupoG.pdf`:** o relatório final (capa, índice, secções numeradas, tabelas e figuras com legenda). Segue a mesma numeração de secções do notebook.
+* **`notebooks/projeto_icd_cardiopatias.ipynb`:** o notebook **com o código** (já executado), com a mesma numeração de secções do relatório: qualquer tabela ou gráfico do relatório pode ser encontrado aqui junto do código que o produz.
 * `notebooks/projeto_icd_cardiopatias_com_codigo.html`: a versão com código, em HTML, para consultar sem Jupyter.
 * `apresentacao/gerar_figuras.py`: script que gera as figuras dos diapositivos (a apresentação em PDF é submetida em separado).
+* `relatorio/`: o relatório em HTML, as figuras e os scripts que geram o PDF (`extrair_figuras.py`, `gerar_pdf.py`).
 
 ## Como executar
 

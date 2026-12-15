@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Previsão de Patologias Cardíacas em Crianças — Grupo G</title>
+<style>
+@page { size: A4; margin: 22mm 21mm 20mm 21mm;
+  @bottom-left { content: counter(page); font: 9pt "Fira Sans", sans-serif; color: #8a8a8a; } }
+@page :first { @bottom-left { content: none; } }
+* { box-sizing: border-box; }
+html { font-family: "Fira Sans", "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; color: #1d1d1d; }
+body { margin: 0; line-height: 1.45; }
+p { margin: 0 0 7pt; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+li { margin: 0 0 3pt; text-align: justify; hyphens: auto; }
+b, strong { font-weight: 600; }
+code, .v { font-family: "Fira Sans", sans-serif; font-weight: 500; color: #163a5f; }
+
+/* capa e índice */
+.capa { height: 250mm; display: flex; flex-direction: column; break-after: page; }
+.capa .meio { margin-top: 78mm; text-align: center; }
+.capa h1 { break-before: auto; font-size: 25pt; line-height: 1.2; margin: 0 0 6pt; border: 0; padding: 0; font-weight: 600; }
+.capa .en { font-size: 12pt; color: #555; font-style: italic; margin-bottom: 26pt; }
+.capa .curso { font-size: 11pt; margin: 2pt 0; }
+.capa .uc { font-size: 11.5pt; font-weight: 600; margin: 2pt 0; }
+.capa .fim { margin-top: auto; font-size: 10.5pt; line-height: 1.6; }
+.capa .fim b { font-weight: 600; }
+.indice { break-after: page; }
+.indice h2 { margin-top: 0; }
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; align-items: baseline; margin: 0 0 5pt; text-align: left; }
+.toc li .t { flex: 0 1 auto; }
+.toc li .d { flex: 1 1 auto; border-bottom: 1px dotted #aaa; margin: 0 5pt; transform: translateY(-3pt); }
+.toc li .n { flex: 0 0 auto; }
+.toc li.n1 { font-weight: 600; margin-top: 7pt; }
+.toc li.n2 { padding-left: 14pt; }
+.toc li.n3 { padding-left: 28pt; color: #333; }
+
+/* títulos */
+h1 { font-size: 17pt; font-weight: 600; margin: 0 0 10pt; padding-bottom: 5pt; border-bottom: 1.2pt solid #1f4e79; break-before: page; }
+h2 { font-size: 13pt; font-weight: 600; margin: 14pt 0 6pt; break-after: avoid; }
+h3 { font-size: 11pt; font-weight: 600; margin: 11pt 0 4pt; break-after: avoid; }
+h2 + p, h3 + p { break-before: avoid; }
+
+/* tabelas */
+.tab { margin: 8pt 0 12pt; break-inside: avoid; }
+.tab .leg { font-size: 9pt; font-style: italic; font-weight: 600; margin-bottom: 3pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.6pt; line-height: 1.3; }
+th { background: #1f4e79; color: #fff; font-weight: 600; text-align: left; padding: 4pt 5pt; vertical-align: bottom; }
+td { padding: 3pt 5pt; border-bottom: 0.6pt solid #d4dbe3; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f5f8fb; }
+tbody tr:last-child td { border-bottom: 1pt solid #1f4e79; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+tr.sep td { border-top: 1pt solid #1f4e79; }
+.tab .nota { font-size: 8pt; color: #555; margin-top: 3pt; text-align: left; }
+
+/* figuras */
+.fig { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+.fig img { max-width: 100%; }
+.fig .leg { font-size: 9pt; font-style: italic; margin-top: 4pt; text-align: center; }
+.w90 img { width: 90%; } .w80 img { width: 80%; } .w70 img { width: 70%; } .w60 img { width: 60%; } .w50 img { width: 50%; }
+
+.destaque { border-left: 3pt solid #1f4e79; background: #f2f6fa; padding: 7pt 10pt; margin: 8pt 0 12pt; break-inside: avoid; }
+.destaque p:last-child, .destaque ul:last-child { margin-bottom: 0; }
+.ref p { text-align: left; padding-left: 14pt; text-indent: -14pt; font-size: 9.5pt; margin-bottom: 5pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================== CAPA ============================== -->
+<section class="capa">
+  <div class="meio">
+    <h1>Previsão de Patologias Cardíacas<br>em Crianças</h1>
+    <div class="en">Predicting Cardiac Diseases in Children</div>
+    <div class="curso">Mestrado em Inteligência Artificial</div>
+    <div class="uc">Introdução à Ciência de Dados (ICD)</div>
+    <div class="curso">FCUP / FEUP, Universidade do Porto</div>
+  </div>
+  <div class="fim">
+    <b>Grupo G</b><br>
+    Gonçalo Bexiga<br>
+    Henrique Oliveira<br>
+    <span style="color:#666">Dezembro de 2026</span>
+  </div>
+</section>
+
+<!-- ============================== ÍNDICE ============================== -->
+<section class="indice">
+  <h2>Índice</h2>
+  <ul class="toc" id="toc"></ul>
+</section>
+
+<!-- ============================== INTRODUÇÃO ============================== -->
+<h1 id="intro">Introdução</h1>
+<p>Neste trabalho analisámos um conjunto de dados de consultas de cardiologia pediátrica do Real Hospital Português, no Recife (Brasil), recolhido entre 2003 e 2010. Cada registo corresponde a uma consulta de uma criança ou de um adolescente e indica, no fim, se foi encontrada uma patologia cardíaca (<i>Anormal</i>) ou não (<i>Normal</i>).</p>
+<p>O objetivo principal é perceber <b>que variáveis clínicas ajudam a distinguir as crianças com patologia cardíaca</b> e, em segundo lugar, construir e comparar modelos que façam essa distinção. Como os dados vieram diretamente do registo hospitalar, com muitas falhas de preenchimento, datas mal escritas e valores impossíveis, uma parte importante do trabalho foi inspecionar os dados em bruto e limpá-los com cuidado.</p>
+<p>O relatório segue a estrutura pedida no enunciado. A <b>Secção 1</b> descreve os dados em bruto e os problemas encontrados; a <b>Secção 2</b> explica o pré-processamento; a <b>Secção 3</b> descreve os dados já limpos; a <b>Secção 4</b> apresenta a análise bivariada e multivariada, a seleção de variáveis e os modelos preditivos (árvore de decisão, SVM e rede bayesiana, comparados com a regressão logística e a Random Forest); a <b>Secção 5</b> discute os resultados e compara-os com o fluxograma clínico de diagnóstico. Todo o código está no notebook <span class="v">projeto_icd_cardiopatias.ipynb</span>, que segue a mesma numeração de secções.</p>
+
+<div class="destaque">
+<p><b>Principais resultados</b></p>
+<ul>
+<li>Depois da limpeza ficaram <b>9 231 registos de crianças dos 2 aos 19 anos</b>, 35,1% com patologia.</li>
+<li><b>O sopro domina o diagnóstico:</b> explica 62% da incerteza do diagnóstico (informação mútua normalizada) e, sozinho, dá uma AUC de 0,91.</li>
+<li>Seguem-se o <b>motivo da consulta</b>, a <b>frequência cardíaca</b> e a <b>segunda bulha (B2)</b>. Nas crianças sem sopro, a B2 passa a ser o sinal mais importante. O peso e a altura só parecem importantes por causa da idade; o sexo, o IMC e a tensão arterial quase não contam.</li>
+<li>Com todas as crianças, a Random Forest tem a maior AUC (0,948), com a regressão logística a 0,006. Nas crianças sem sopro nenhum modelo passa de AUC 0,71.</li>
+<li>As variáveis mais importantes são as que o fluxograma clínico pergunta primeiro: o sopro e a B2.</li>
+</ul>
+</div>
+
+<!-- ============================== 1. DADOS EM BRUTO ============================== -->
+<h1 id="s1">1. Dados em Bruto</h1>
+<p>O ficheiro original <span class="v">UCMF(5).xls</span> (folha <span class="v">UCMF_CORRIGIDO</span>) tem <b>17 873 registos e 21 colunas</b>, apresentadas na Tabela 1 tal como foram recebidas. Começámos por classificar cada coluna pela sua escala de medida, porque é a escala que decide que estatísticas, testes e algoritmos lhe podemos aplicar. Algumas variáveis mudam de escala com a limpeza: o <span class="v">SEXO</span>, por exemplo, vem com seis grafias e o valor <i>Indeterminado</i>, mas depois de uniformizado passa a ser binário.</p>
+
+<h2 id="s1-1">1.1 Classificação das Variáveis</h2>
+<div class="tab"><div class="leg">Tabela 1 — Classificação das 21 variáveis originais</div>
+<table>
+<thead><tr><th>Variável</th><th>Descrição</th><th>Tipo no ficheiro</th><th>Escala</th></tr></thead>
+<tbody>
+<tr><td>ID</td><td>Identificador anonimizado do registo</td><td>numérico</td><td>Nominal (identificador)</td></tr>
+<tr><td>Peso</td><td>Peso (kg)</td><td>numérico</td><td>Rácio</td></tr>
+<tr><td>Altura</td><td>Altura ou comprimento (cm)</td><td>numérico</td><td>Rácio</td></tr>
+<tr><td>IMC</td><td>Índice de massa corporal (kg/m²)</td><td>numérico</td><td>Rácio</td></tr>
+<tr><td>Atendimento</td><td>Data da consulta</td><td>texto e número de série do Excel</td><td>Intervalar</td></tr>
+<tr><td>DN</td><td>Data de nascimento</td><td>texto e número de série do Excel</td><td>Intervalar</td></tr>
+<tr><td>IDADE</td><td>Idade na data da consulta (anos)</td><td>texto (com erros)</td><td>Rácio</td></tr>
+<tr><td>Convenio</td><td>Seguro ou subsistema de saúde</td><td>texto</td><td>Nominal</td></tr>
+<tr><td>PULSOS</td><td>Avaliação dos pulsos periféricos e femorais</td><td>texto</td><td>Nominal</td></tr>
+<tr><td>PA SISTOLICA</td><td>Tensão arterial sistólica (mmHg)</td><td>numérico</td><td>Rácio</td></tr>
+<tr><td>PA DIASTOLICA</td><td>Tensão arterial diastólica (mmHg)</td><td>numérico</td><td>Rácio</td></tr>
+<tr><td>PPA</td><td>Classificação da tensão arterial</td><td>texto</td><td>Ordinal (Normal &lt; Pré-hipertensão &lt; HAS-1 &lt; HAS-2)</td></tr>
+<tr><td><b>NORMAL X ANORMAL</b></td><td><b>Variável alvo:</b> tem ou não patologia cardíaca</td><td>texto</td><td>Binária</td></tr>
+<tr><td>B2</td><td>Segunda bulha cardíaca</td><td>texto</td><td>Nominal</td></tr>
+<tr><td>SOPRO</td><td>Presença e tipo de sopro</td><td>texto</td><td>Nominal</td></tr>
+<tr><td>FC</td><td>Frequência cardíaca (batimentos por minuto)</td><td>texto (com erros)</td><td>Rácio</td></tr>
+<tr><td>HDA 1</td><td>História da doença atual (queixa principal)</td><td>texto</td><td>Nominal</td></tr>
+<tr><td>HDA2</td><td>História da doença atual (segunda queixa)</td><td>texto</td><td>Nominal</td></tr>
+<tr><td>SEXO</td><td>Sexo</td><td>texto</td><td>Nominal em bruto; binária depois da limpeza</td></tr>
+<tr><td>MOTIVO1</td><td>Motivo principal do encaminhamento</td><td>texto</td><td>Nominal</td></tr>
+<tr><td>MOTIVO2</td><td>Motivo secundário do encaminhamento</td><td>texto</td><td>Nominal</td></tr>
+</tbody></table></div>
+
+<h2 id="s1-2">1.2 Sumário Estatístico e Primeiros Problemas</h2>
+<p>O sumário das variáveis numéricas (Tabela 2) e os <i>boxplots</i> (Figura 1) mostraram logo que os dados não podiam ser analisados sem limpeza. Encontrámos quatro tipos de problemas:</p>
+<ol>
+<li><b>Tipos errados e formatos misturados.</b> A <span class="v">IDADE</span> e a <span class="v">FC</span> vieram como texto: a idade tem erros de fórmula (<span class="v">#VALUE!</span>) e a FC tem intervalos escritos à mão (<i>“80-90”</i>, <i>“156 a 168”</i>). As datas misturam o formato <i>dd/mm/aa</i> com números de série do Excel (397 datas de consulta e 188 datas de nascimento).</li>
+<li><b>Zeros que querem dizer “não medido” e valores impossíveis.</b> Há 2 610 pesos ≤ 0 (incluindo −40 kg), 4 460 alturas iguais a 0, idades até −113 anos, PAS de 990 mmHg, FC de 9 288 bpm e um IMC de 848.</li>
+<li><b>Muitos valores em falta.</b> A <span class="v">HDA2</span> falta em 96% dos registos, a tensão arterial em 43%, a <span class="v">HDA 1</span> e o <span class="v">Convenio</span> em 30%, o <span class="v">MOTIVO2</span> em 27% e o <span class="v">IMC</span> em 26%.</li>
+<li><b>A mesma categoria escrita de várias formas.</b> O <span class="v">SEXO</span> aparece como <i>M</i>, <i>Masculino</i>, <i>masculino</i>, <i>F</i>, <i>Feminino</i> e <i>Indeterminado</i>; o mesmo acontece no alvo, nos <span class="v">PULSOS</span>, no <span class="v">SOPRO</span> e no <span class="v">Convenio</span> (439 categorias).</li>
+</ol>
+
+<div class="tab"><div class="leg">Tabela 2 — Estatísticas descritivas das variáveis numéricas nos dados em bruto</div>
+<table>
+<thead><tr><th>Variável</th><th class="r">N</th><th class="r">Média</th><th class="r">Mediana</th><th class="r">Desvio-padrão</th><th class="r">Mínimo</th><th class="r">Máximo</th><th class="r">IQR</th></tr></thead>
+<tbody>
+<tr><td>Peso (kg)</td><td class="r">17 555</td><td class="r">21,16</td><td class="r">18,00</td><td class="r">18,06</td><td class="r">−40,00</td><td class="r">157,00</td><td class="r">24,40</td></tr>
+<tr><td>Altura (cm)</td><td class="r">17 873</td><td class="r">83,87</td><td class="r">99,00</td><td class="r">56,58</td><td class="r">0,00</td><td class="r">198,00</td><td class="r">94,00</td></tr>
+<tr><td>IMC (kg/m²)</td><td class="r">13 146</td><td class="r">17,81</td><td class="r">17,00</td><td class="r">12,07</td><td class="r">0,00</td><td class="r">848,00</td><td class="r">4,00</td></tr>
+<tr><td>IDADE (anos)</td><td class="r">16 377</td><td class="r">6,01</td><td class="r">5,64</td><td class="r">7,83</td><td class="r">−113,18</td><td class="r">71,81</td><td class="r">7,79</td></tr>
+<tr><td>FC (bpm)</td><td class="r">15 816</td><td class="r">93,80</td><td class="r">90,00</td><td class="r">100,43</td><td class="r">8,00</td><td class="r">9 288,00</td><td class="r">20,00</td></tr>
+<tr><td>PA SISTOLICA (mmHg)</td><td class="r">10 143</td><td class="r">101,31</td><td class="r">100,00</td><td class="r">15,51</td><td class="r">10,00</td><td class="r">990,00</td><td class="r">20,00</td></tr>
+<tr><td>PA DIASTOLICA (mmHg)</td><td class="r">10 133</td><td class="r">62,30</td><td class="r">60,00</td><td class="r">8,89</td><td class="r">6,00</td><td class="r">120,00</td><td class="r">10,00</td></tr>
+</tbody></table></div>
+
+<div class="fig"><img src="figuras/bruto_boxplots.png" alt="Boxplots dos dados em bruto e percentagem de omissos">
+<div class="leg">Figura 1 — <i>Boxplots</i> das variáveis numéricas e percentagem de valores em falta por variável, nos dados em bruto.</div></div>
+
+<h2 id="s1-3">1.3 Auditoria da Qualidade dos Dados</h2>
+<p>Antes de corrigir, tentámos perceber de onde vem cada problema, porque é isso que decide o tratamento: um zero que quer dizer “não medido” não se trata como um valor extremo, e um omisso que depende da idade não se preenche com a média de todas as crianças.</p>
+
+<h3>Valores em falta</h3>
+<p>Os valores em falta raramente aparecem ao acaso. <b>773 registos não têm nenhuma variável clínica</b> (alvo, sopro, B2, pulsos e motivo): são consultas sem exame registado. Ao todo, <b>1 168 registos não têm a variável alvo</b> e não servem para aprendizagem supervisionada. A tensão arterial falta em 43% dos registos, mas isso depende muito da idade (Figura 2): falta em 95% dos bebés com menos de 1 ano e em menos de 10% a partir dos 10 anos. Na classificação de Rubin (1976), estes omissos são <b>MAR</b>, porque dependem de uma variável que conhecemos; preenchê-los com a média global daria a um bebé a tensão de um adolescente.</p>
+<div class="fig w60"><img src="figuras/bruto_omissao_pas.png" alt="Omissão da PAS por idade">
+<div class="leg">Figura 2 — Percentagem de registos sem pressão arterial sistólica, por faixa etária.</div></div>
+
+<h3>Datas e idade</h3>
+<p>As datas vieram com o ano em dois dígitos e algumas como número de série do Excel (dias desde 30/12/1899). Com dois dígitos é fácil errar o século (o <span class="v">pandas</span> lê “66” como 2066). Usámos as datas para verificar a coluna <span class="v">IDADE</span> e encontrámos um erro sistemático: a idade registada está <b>sempre cerca de 3,8% acima</b> da idade calculada pelas datas (Figura 3). A razão entre as duas é quase constante (mediana 1,0377, IQR 1,0373–1,0380), o que não é um erro de medição, que seria aleatório, mas um erro de fórmula no Excel (por exemplo, dividir os dias por ≈ 352 em vez de 365,25). Há ainda 122 idades negativas, 94 acima dos 19 anos e 73 nascimentos depois da consulta. <b>Decisão:</b> recalcular sempre a idade a partir das datas.</p>
+<div class="fig w90"><img src="figuras/bruto_idade.png" alt="Idade registada vs calculada">
+<div class="leg">Figura 3 — Idade registada contra a idade calculada pelas datas (esquerda) e distribuição da razão entre as duas (direita).</div></div>
+
+<h3>Valores impossíveis, categorias inconsistentes e duplicados</h3>
+<p>A Tabela 3 resume os valores fisiologicamente impossíveis. Os zeros no peso e na altura são omissos disfarçados: se os tratássemos como números, a média do peso descia e aparecia um falso grupo de crianças com 0 kg. Os restantes casos (peso negativo, PAS de 990 mmHg, FC de 9 288 bpm) são erros de digitação evidentes. O <span class="v">IMC</span> registado bate certo com Peso/Altura² sempre que ambos existem, mas está arredondado às unidades e falta quase sempre porque o peso ou a altura são zero (4 460 dos 4 727 omissos); vale mais recalculá-lo.</p>
+<div class="tab"><div class="leg">Tabela 3 — Valores impossíveis encontrados nos dados em bruto</div>
+<table>
+<thead><tr><th>Regra</th><th class="r">Registos</th><th>Regra</th><th class="r">Registos</th></tr></thead>
+<tbody>
+<tr><td>Peso ≤ 0</td><td class="r">2 610</td><td>PAS &lt; 50 ou &gt; 200 mmHg</td><td class="r">3</td></tr>
+<tr><td>Altura = 0</td><td class="r">4 460</td><td>PAD &lt; 20 mmHg</td><td class="r">3</td></tr>
+<tr><td>Altura entre 0 e 40 cm</td><td class="r">12</td><td>PAD ≥ PAS</td><td class="r">2</td></tr>
+<tr><td>IMC = 0 ou &gt; 60</td><td class="r">119</td><td>FC &lt; 40 bpm</td><td class="r">7</td></tr>
+<tr><td>IDADE &lt; 0 ou &gt; 19 anos</td><td class="r">216</td><td>FC &gt; 220 bpm</td><td class="r">11</td></tr>
+</tbody></table></div>
+
+<p>As inconsistências nas categorias estão na Tabela 4. Mais de metade dos <i>Indeterminado</i> do <span class="v">SEXO</span> (748 de 1 417) está em registos sem variável alvo: parece ser o valor que o formulário põe por omissão, e não um sexo indeterminado, por isso tratamo-lo como sexo desconhecido. Na <span class="v">PPA</span>, <i>Não Calculado</i> aparece também em 2 495 registos que têm PAS, e <span class="v">#VALUE!</span> em 352; como a PPA original foi calculada com a idade errada, decidimos recalculá-la para todos.</p>
+<div class="tab"><div class="leg">Tabela 4 — Categorias inconsistentes</div>
+<table>
+<thead><tr><th>Variável</th><th>Problema</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td>NORMAL X ANORMAL</td><td>grafias diferentes para a mesma classe</td><td>Anormal / anormal; Normal / Normais</td></tr>
+<tr><td>SEXO</td><td>grafias diferentes; categoria <i>Indeterminado</i> (1 417)</td><td>M / Masculino / masculino</td></tr>
+<tr><td>SOPRO</td><td>maiúsculas, minúsculas e acentos</td><td>Sistólico / sistólico; Contínuo / contínuo</td></tr>
+<tr><td>PULSOS</td><td>maiúsculas e minúsculas</td><td>Normais / NORMAIS; Amplos / AMPLOS</td></tr>
+<tr><td>PPA</td><td>erro do Excel e categoria “não calculado”</td><td>#VALUE! (1 496), Não Calculado (9 081)</td></tr>
+<tr><td>MOTIVO2</td><td>o código numérico repete o do MOTIVO1</td><td>“5 - Cirurgia” é um sub-motivo de “5 - Parecer cardiológico”</td></tr>
+</tbody></table></div>
+
+<p>O <span class="v">ID</span> é diferente em todas as linhas, mas, ignorando-o, <b>1 020 linhas repetem outra por inteiro</b>, incluindo as datas de nascimento e de consulta. 747 são registos quase vazios, que saem ao tirar os registos sem alvo; os restantes devem ser a mesma consulta introduzida duas vezes. Os duplicados dão peso a mais aos casos repetidos e, se uma cópia ficar no treino e outra no teste, a avaliação fica otimista.</p>
+
+<h3>Primeira relação com o alvo</h3>
+<p>Ainda antes da limpeza, a relação entre o <span class="v">SOPRO</span> e o alvo é muito forte: <b>com sopro sistólico, 96% das crianças têm patologia; sem sopro, só 9%</b>. O sopro vai ser, quase de certeza, a variável mais importante. Mas como é detetado na própria consulta de cardiologia, decidimos analisar também, na Secção 4, as crianças <b>sem</b> sopro, que são o caso clinicamente difícil.</p>
+
+<h2 id="s1-4">1.4 Alterações Necessárias</h2>
+<p>A Tabela 5 lista as alterações que a análise dos dados em bruto tornou necessárias. A Secção 2 aplica-as pela mesma ordem.</p>
+<div class="tab"><div class="leg">Tabela 5 — Lista de alterações necessárias ao dataset</div>
+<table>
+<thead><tr><th class="c">#</th><th>Problema</th><th>Alteração</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>ID é só um identificador; HDA2 falta em 96%; MOTIVO2 repete o MOTIVO1</td><td>Remover ID, HDA2 e MOTIVO2</td></tr>
+<tr><td class="c">2</td><td>1 168 registos sem variável alvo</td><td>Remover</td></tr>
+<tr><td class="c">3</td><td>Grafias diferentes no alvo, SEXO, SOPRO, PULSOS; SEXO = Indeterminado</td><td>Uniformizar as categorias; Indeterminado passa a omisso</td></tr>
+<tr><td class="c">4</td><td>1 020 linhas repetidas (ignorando o ID)</td><td>Remover duplicados depois de uniformizar as categorias</td></tr>
+<tr><td class="c">5</td><td>Datas em texto dd/mm/aa e em número de série do Excel</td><td>Converter os dois formatos e corrigir o século</td></tr>
+<tr><td class="c">6</td><td>IDADE sempre ~3,8% acima; #VALUE!, negativas e acima dos 19 anos</td><td>Recalcular a idade pelas datas; remover registos sem idade válida</td></tr>
+<tr><td class="c">7</td><td>Curvas de IMC e tabelas de tensão só a partir dos 2 anos; tensão em falta em quase todos os bebés</td><td>Critério de inclusão: 2 ≤ IDADE &lt; 20</td></tr>
+<tr><td class="c">8</td><td>FC com intervalos em texto (“80-90”)</td><td>Usar o ponto médio do intervalo</td></tr>
+<tr><td class="c">9</td><td>Zeros no peso, altura e IMC; valores impossíveis</td><td>Limites fisiológicos, PAS &gt; PAD e regra 3 × IQR por idade; o que falhar passa a omisso</td></tr>
+<tr><td class="c">10</td><td>Registos sem peso ou sem altura válidos (~23%)</td><td>Remover (indicação da docente)</td></tr>
+<tr><td class="c">11</td><td>IMC arredondado e em falta quando o peso ou a altura são 0</td><td>Recalcular e classificar pelos percentis da DGS</td></tr>
+<tr><td class="c">12</td><td>PPA com #VALUE!, Não Calculado e calculada com a idade errada</td><td>Recalcular para todos os registos</td></tr>
+<tr><td class="c">13</td><td>Convenio com 439 categorias, informação administrativa</td><td>Remover</td></tr>
+<tr><td class="c">14</td><td>A clínica usa faixas etárias e a pressão de pulso</td><td>Criar FAIXA_ETARIA e PRESSAO_PULSO</td></tr>
+</tbody></table></div>
+
+<!-- ============================== 2. PRÉ-PROCESSAMENTO ============================== -->
+<h1 id="s2">2. Dados Pré-processados</h1>
+<p>A limpeza foi feita passo a passo, verificando depois de cada passo quantos registos ficavam (Tabela 7), para controlar o impacto de cada remoção.</p>
+
+<h2 id="s2-1">2.1 Limpeza, Idade e Critério de Inclusão</h2>
+<p><b>Colunas e registos sem alvo.</b> Começámos por retirar o <span class="v">ID</span>, a <span class="v">HDA2</span> e o <span class="v">MOTIVO2</span>, e os 1 168 registos sem diagnóstico (ficam 16 705). O <span class="v">MOTIVO2</span> saiu por indicação da docente: é um sub-motivo do <span class="v">MOTIVO1</span> e algumas categorias quase dão a resposta (<i>6 - sopro</i> tem 72% de anormais, porque é o próprio sopro que levou ao encaminhamento). Com ele, os modelos teriam um atalho sem interesse clínico.</p>
+<p><b>Categorias e duplicados.</b> Uniformizámos as grafias (por exemplo, <i>Masculino</i> passa a <i>M</i> e <i>Normais</i> a <i>Normal</i>) e só depois removemos os duplicados, porque <i>M</i> e <i>Masculino</i> só são reconhecidos como iguais depois de uniformizados. Saíram 275 duplicados (ficam 16 430). <i>SEXO = Indeterminado</i> passou a valor em falta.</p>
+<p><b>Datas e idade.</b> Convertemos os números de série do Excel a partir de 30/12/1899 e recuámos um século os anos de dois dígitos que davam depois de 2025. A idade passou a ser sempre (Atendimento − DN) / 365,25. A <span class="v">IDADE</span> original não acrescenta nada: está sempre ~3,8% acima e, quando as datas não permitem calcular a idade, também falta ou é inválida.</p>
+<p><b>Critério de inclusão.</b> Ficam os registos dos <b>2 aos 19 anos</b> (2 ≤ IDADE &lt; 20), como no Paper #2. As curvas de IMC da DGS só começam nos 2 anos e a tensão arterial falta em ~95% dos bebés. Saíram 775 registos sem idade válida (sem datas, nascimento depois da consulta ou idade ≥ 20) e 3 681 registos de crianças com menos de 2 anos, que não são usados nas análises seguintes.</p>
+<p><b>Limpeza fisiológica.</b> Os valores inválidos passaram a omissos, mantendo o registo (Tabela 6). Usámos limites absolutos largos de propósito (peso 8–200 kg, altura 70–220 cm, FC 40–210 bpm, PAS 60–220 e PAD 30–140 mmHg), que apanham os zeros e os erros de digitação; exigimos PAS &gt; PAD; e aplicámos a <b>regra 3 × IQR dentro de cada grupo de 2 anos de idade</b> à altura e ao peso, para apanhar valores normais num adulto mas impossíveis para a idade. Usámos 3 × IQR, e não o 1,5 × IQR do <i>boxplot</i>, para não retirar crianças que são apenas muito altas ou obesas. Por fim recalculámos o IMC e, se ficasse fora de [10, 65] kg/m², anulámos o peso, a altura e o IMC, porque não sabemos qual das medições está errada.</p>
+<div class="tab"><div class="leg">Tabela 6 — Valores anulados pela limpeza fisiológica (registos dos 2 aos 19 anos)</div>
+<table>
+<thead><tr><th>Variável</th><th>Regra</th><th class="r">Valores anulados</th></tr></thead>
+<tbody>
+<tr><td>Peso</td><td>fora de [8, 200] kg</td><td class="r">1 261</td></tr>
+<tr><td>Altura</td><td>fora de [70, 220] cm</td><td class="r">2 393</td></tr>
+<tr><td>FC</td><td>fora de [40, 210] bpm</td><td class="r">10</td></tr>
+<tr><td>PA SISTOLICA / PA DIASTOLICA</td><td>fora de [60, 220] / [30, 140] mmHg</td><td class="r">2 / 4</td></tr>
+<tr><td>PA SISTOLICA + PA DIASTOLICA</td><td>PAS ≤ PAD</td><td class="r">1</td></tr>
+<tr><td>Altura / Peso</td><td>3 × IQR dentro do grupo de idade</td><td class="r">55 / 42</td></tr>
+<tr><td>Peso + Altura + IMC</td><td>IMC &lt; 10 ou &gt; 65 kg/m²</td><td class="r">13</td></tr>
+</tbody></table></div>
+<p><b>Registos sem peso ou sem altura.</b> Por indicação da docente, não imputámos o peso nem a altura: removemos os <b>2 743 registos (22,9%)</b> em que faltava um deles. Sem estas medidas não há IMC nem percentil de altura para classificar a tensão arterial, e preenchê-las seria pouco fiável, porque dependem muito da idade e do sexo. A remoção não enviesa o alvo: há 37,0% de anormais nos registos removidos e 35,1% nos que ficam.</p>
+
+<h2 id="s2-2">2.2 Novas Variáveis Clínicas</h2>
+<ul>
+<li><b>Faixa etária (<span class="v">FAIXA_ETARIA</span>):</b> as quatro faixas do Paper #2: pré-escolar [2, 6[, escolar [6, 10[, pré-adolescente [10, 14[ e adolescente [14, 20[.</li>
+<li><b>IMC por percentil (<span class="v">IMC_CAT</span>):</b> curvas da DGS para os 2–20 anos, por idade e sexo: baixo peso (&lt; P5), normal (P5–P85), excesso de peso (P85–P95) e obesidade (&gt; P95). Numa criança, um IMC de 18 pode ser normal aos 12 anos e obesidade aos 4.</li>
+<li><b>Tensão arterial (<span class="v">PPA_CAT</span>), recalculada para todos</b> com as tabelas do <i>Fourth Report</i>, que dão os limites por idade, sexo e percentil de altura (este vem das curvas de estatura da DGS). Pré-hipertensão a partir do P90 (ou de 120/80 mmHg), HAS-1 a partir do P95 e HAS-2 acima de P99 + 5 mmHg; basta a PAS ou a PAD estar alta. A nova classificação concorda com a PPA original em 90% dos casos; a maioria das diferenças são adolescentes com PA ≥ 120/80 que a original não apanhava, ou efeitos da idade corrigida e do critério P99 + 5.</li>
+<li><b>Pressão de pulso (<span class="v">PRESSAO_PULSO</span> = PAS − PAD):</b> tem significado clínico próprio; uma pressão de pulso larga associa-se, por exemplo, ao canal arterial patente.</li>
+<li><b>Colunas removidas:</b> <span class="v">Convenio</span> (administrativa, com centenas de categorias), a <span class="v">PPA</span> original (substituída pela <span class="v">PPA_CAT</span>) e as datas, já usadas para calcular a idade.</li>
+</ul>
+<p>Mantivemos as categorias raras de <span class="v">PULSOS</span>, <span class="v">B2</span> e <span class="v">SOPRO</span>, porque são clinicamente diferentes e muito informativas (pulsos femorais diminuídos dão 100% de anormais). A <span class="v">HDA 1</span> em falta ficou em falta, porque não é o mesmo que <i>Assintomático</i>. O dataset limpo foi exportado para <span class="v">data/processed/ucmf_cleaned.csv</span>.</p>
+
+<h2 id="s2-3">2.3 Resumo do Pré-processamento</h2>
+<div class="tab"><div class="leg">Tabela 7 — Passos do pré-processamento e registos restantes</div>
+<table>
+<thead><tr><th>Passo</th><th class="r">Removidos</th><th class="r">Ficam</th><th class="r">Colunas</th></tr></thead>
+<tbody>
+<tr><td>Dados em bruto</td><td class="r"></td><td class="r">17 873</td><td class="r">21</td></tr>
+<tr><td>Remover ID, HDA2, MOTIVO2 e registos sem variável alvo</td><td class="r">1 168</td><td class="r">16 705</td><td class="r">18</td></tr>
+<tr><td>Uniformizar categorias e remover duplicados</td><td class="r">275</td><td class="r">16 430</td><td class="r">18</td></tr>
+<tr><td>Sem idade válida (sem datas, nascimento depois da consulta, ≥ 20 anos)</td><td class="r">775</td><td class="r">15 655</td><td class="r"></td></tr>
+<tr><td>Menores de 2 anos excluídos</td><td class="r">3 681</td><td class="r">11 974</td><td class="r"></td></tr>
+<tr><td>Sem peso ou sem altura válidos</td><td class="r">2 743</td><td class="r">9 231</td><td class="r"></td></tr>
+<tr><td><b>Novas variáveis; remover Convenio, PPA original e datas</b></td><td class="r"></td><td class="r"><b>9 231</b></td><td class="r"><b>18</b></td></tr>
+</tbody></table></div>
+<p>A variável alvo fica com <b>5 987 normais (64,9%) e 3 244 anormais (35,1%)</b>. Ainda faltam valores na <span class="v">HDA 1</span> (23,3%), na tensão arterial e na pressão de pulso (21,0%), na <span class="v">PPA_CAT</span> (22,0%), na <span class="v">FC</span> (4,4%) e no <span class="v">SEXO</span> e na <span class="v">IMC_CAT</span> (1,2%). <b>Não preenchemos nada nesta fase.</b> Os modelos que aceitam valores em falta (árvore de decisão, Random Forest e Naive Bayes) recebem-nos tal como estão; a regressão logística e a SVM preenchem-nos dentro de um <span class="v">Pipeline</span>, só com os dados de treino, para não haver fuga de informação (<i>data leakage</i>).</p>
+
+<!-- ============================== 3. DESCRIÇÃO ============================== -->
+<h1 id="s3">3. Descrição Básica dos Dados Limpos</h1>
+<p>Depois da limpeza voltámos a calcular as estatísticas descritivas e os gráficos, sobre os 9 231 registos e só com os valores realmente observados (sem preenchimento), para confirmar que as distribuições fazem sentido e ter uma primeira ideia da relação de cada variável com o alvo.</p>
+
+<h2 id="s3-1">3.1 Variáveis Numéricas</h2>
+<div class="tab"><div class="leg">Tabela 8 — Estatísticas descritivas das variáveis numéricas depois da limpeza</div>
+<table>
+<thead><tr><th>Variável</th><th class="r">N</th><th class="r">Omissos</th><th class="r">Média</th><th class="r">Desvio</th><th class="r">Mín.</th><th class="r">Q1</th><th class="r">Mediana</th><th class="r">Q3</th><th class="r">Máx.</th><th class="r">Assimetria</th></tr></thead>
+<tbody>
+<tr><td>IDADE (anos)</td><td class="r">9 231</td><td class="r">0,0%</td><td class="r">7,79</td><td class="r">3,82</td><td class="r">2,00</td><td class="r">4,46</td><td class="r">7,32</td><td class="r">10,74</td><td class="r">19,91</td><td class="r">0,43</td></tr>
+<tr><td>Peso (kg)</td><td class="r">9 231</td><td class="r">0,0%</td><td class="r">30,39</td><td class="r">15,40</td><td class="r">9,00</td><td class="r">18,00</td><td class="r">26,00</td><td class="r">39,05</td><td class="r">109,00</td><td class="r">1,16</td></tr>
+<tr><td>Altura (cm)</td><td class="r">9 231</td><td class="r">0,0%</td><td class="r">125,58</td><td class="r">23,09</td><td class="r">70,00</td><td class="r">106,00</td><td class="r">124,00</td><td class="r">143,00</td><td class="r">198,00</td><td class="r">0,20</td></tr>
+<tr><td>IMC (kg/m²)</td><td class="r">9 231</td><td class="r">0,0%</td><td class="r">18,06</td><td class="r">3,59</td><td class="r">10,04</td><td class="r">15,54</td><td class="r">17,16</td><td class="r">19,78</td><td class="r">41,64</td><td class="r">1,35</td></tr>
+<tr><td>FC (bpm)</td><td class="r">8 828</td><td class="r">4,4%</td><td class="r">86,73</td><td class="r">11,60</td><td class="r">48,00</td><td class="r">80,00</td><td class="r">88,00</td><td class="r">92,00</td><td class="r">192,00</td><td class="r">0,98</td></tr>
+<tr><td>PA SISTOLICA (mmHg)</td><td class="r">7 296</td><td class="r">21,0%</td><td class="r">101,14</td><td class="r">10,96</td><td class="r">70,00</td><td class="r">90,00</td><td class="r">100,00</td><td class="r">110,00</td><td class="r">190,00</td><td class="r">1,22</td></tr>
+<tr><td>PA DIASTOLICA (mmHg)</td><td class="r">7 292</td><td class="r">21,0%</td><td class="r">62,22</td><td class="r">8,61</td><td class="r">35,00</td><td class="r">60,00</td><td class="r">60,00</td><td class="r">70,00</td><td class="r">120,00</td><td class="r">0,75</td></tr>
+<tr><td>PRESSAO_PULSO (mmHg)</td><td class="r">7 289</td><td class="r">21,0%</td><td class="r">38,90</td><td class="r">7,58</td><td class="r">5,00</td><td class="r">35,00</td><td class="r">40,00</td><td class="r">40,00</td><td class="r">130,00</td><td class="r">0,92</td></tr>
+</tbody></table></div>
+<p>Os valores da Tabela 8 já são todos plausíveis. A limpeza corrigiu as distorções do bruto: o desvio-padrão da FC passou de 100 para 11,6 bpm e o do IMC de 12 para 3,6. O peso, o IMC, a FC e a tensão arterial têm <b>assimetria positiva</b>, e a FC e a pressão de pulso têm curtose alta. Por isso, para comparar as classes, usámos testes não paramétricos e a correlação de Spearman. Mantivemos os valores altos que restam, porque correspondem a crianças reais (adolescentes, obesidade) e não a erros. A tensão arterial mostra <b>preferência por certos dígitos</b> (a maioria das medições acaba em 0), o que explica os picos dos histogramas da Figura 4.</p>
+<div class="fig w80"><img src="figuras/limpo_numericas.png" alt="Histogramas e boxplots por classe">
+<div class="leg">Figura 4 — Distribuição das variáveis numéricas depois da limpeza, por classe (Normal / Anormal): histogramas com densidade e <i>boxplots</i>.</div></div>
+
+<h3>A idade confunde o peso e a altura</h3>
+<p>Na Figura 4, as crianças anormais são mais novas e, por isso, também mais leves e mais baixas. Para saber se isto é efeito da doença ou só da idade, comparámos as classes dentro de cada ano de idade (Figura 5 e Tabela 9). <b>Comparando crianças com a mesma idade, a altura dos anormais é igual à dos normais (z = 0,00)</b> e o peso fica só ligeiramente abaixo (z = −0,09). Pelo contrário, <b>a FC continua mais alta nos anormais (z = +0,18)</b>: esse efeito é da própria FC. Isto é importante para a Secção 4: se o peso ou a altura parecerem importantes, parte dessa importância é a idade disfarçada.</p>
+<div class="fig w80"><img src="figuras/03_confundimento_idade.png" alt="Altura por classe e por idade">
+<div class="leg">Figura 5 — Altura por classe (esquerda) e altura mediana por idade em cada classe (direita).</div></div>
+<div class="tab"><div class="leg">Tabela 9 — Diferenças entre classes antes e depois de ajustar pela idade</div>
+<table>
+<thead><tr><th>Variável</th><th class="r">Mediana Normal</th><th class="r">Mediana Anormal</th><th class="r">z por idade (Normal)</th><th class="r">z por idade (Anormal)</th></tr></thead>
+<tbody>
+<tr><td>Peso (kg)</td><td class="r">28,0</td><td class="r">23,0</td><td class="r">0,00</td><td class="r">−0,09</td></tr>
+<tr><td>Altura (cm)</td><td class="r">128,0</td><td class="r">119,0</td><td class="r">0,00</td><td class="r">0,00</td></tr>
+<tr><td>IMC (kg/m²)</td><td class="r">17,4</td><td class="r">16,8</td><td class="r">0,02</td><td class="r">−0,05</td></tr>
+<tr><td>FC (bpm)</td><td class="r">84,0</td><td class="r">90,0</td><td class="r">0,00</td><td class="r">+0,18</td></tr>
+<tr><td>PA SISTOLICA / DIASTOLICA</td><td class="r">100 / 60</td><td class="r">100 / 60</td><td class="r">0,00</td><td class="r">0,00</td></tr>
+</tbody></table>
+<div class="nota">z por idade: número de desvios-padrão de cada criança em relação à média das crianças da mesma idade.</div></div>
+<p>As variáveis de tamanho estão <b>muito correlacionadas entre si</b> (Spearman: idade–altura 0,96, peso–altura 0,95, idade–peso 0,90), e a FC desce com a idade (−0,47), como se vê na Figura 6. Esta redundância reparte a importância entre variáveis que dizem o mesmo, o que tivemos em conta na seleção de variáveis.</p>
+<div class="fig w60"><img src="figuras/limpo_spearman.png" alt="Correlação de Spearman">
+<div class="leg">Figura 6 — Matriz de correlação de Spearman entre as variáveis numéricas.</div></div>
+
+<h2 id="s3-2">3.2 Variáveis Categóricas</h2>
+<p>O <span class="v">SOPRO</span> é de longe a variável que mais separa as classes (Figura 7): com sopro sistólico há <b>96% de anormais</b>, sem sopro só 8%. Uma <span class="v">B2</span> ou uns <span class="v">PULSOS</span> alterados também dão taxas muito altas (86–100% na maioria das categorias), mas são raros (cerca de 2,6% e 0,4% das crianças): quando aparecem dizem muito, só que aparecem pouco. No <b>motivo da consulta</b>, <i>cardiopatia já estabelecida</i> (65%) e <i>suspeita de cardiopatia</i> (51%) ficam acima da taxa global, e <i>check-up</i> e <i>parecer cardiológico</i> abaixo (23–24%). Nos sintomas (<span class="v">HDA 1</span>), no IMC, na tensão arterial e no sexo as diferenças são pequenas: a maioria das crianças com patologia não tem sintomas e tem IMC e tensão normais. A taxa de anormais desce com a idade: 41% no pré-escolar, 35% no escolar, 28% no pré-adolescente e 24% no adolescente.</p>
+<div class="fig w70"><img src="figuras/02_exame_fisico.png" alt="Percentagem de anormais por categoria do exame físico">
+<div class="leg">Figura 7 — Percentagem de crianças com patologia em cada categoria do exame físico (a linha a tracejado é a taxa global, 35%).</div></div>
+
+<h2 id="s3-3">3.3 Valores em Falta, Desequilíbrio do Alvo e Escolha de Métricas</h2>
+<p>Depois da limpeza, o que mais falta é a <span class="v">HDA 1</span> (23%) e a tensão arterial (21%). A falta da tensão continua concentrada nas crianças mais novas (40% no pré-escolar, menos de 12% a partir dos 6 anos): é <b>MAR</b>. Na maioria das variáveis, a taxa de anormais é quase igual com e sem o valor, com duas exceções: os 108 registos sem <span class="v">SEXO</span> têm só 6,5% de anormais (contra 35,5%), um artefacto de registo; e a <span class="v">HDA 1</span> em falta tem 27,2% de anormais contra 37,6%, porque a história clínica é registada mais vezes quando há queixas. Como esta falta diz alguma coisa (MNAR), na Secção 4 a <span class="v">HDA 1</span> em falta fica como categoria própria (<i>Omisso</i>).</p>
+<p>O alvo tem <b>64,9% de normais e 35,1% de anormais</b>, um rácio de 1,85 para 1. Não é um desequilíbrio extremo, mas chega para a exatidão (<i>accuracy</i>) sozinha ser enganadora: um modelo que respondesse sempre <i>Normal</i> acertaria 64,9% e falharia todas as crianças doentes. Nas crianças sem sopro o desequilíbrio é muito maior (8,0% de anormais). Por isso usámos validação cruzada <b>estratificada</b> e avaliámos os modelos com a <b>AUC-ROC</b>, a <b>AUC-PR</b>, a <b>sensibilidade</b> (fundamental em medicina, para reduzir os falsos negativos), a especificidade, a precisão, o F1 e a exatidão equilibrada.</p>
+
+<!-- ============================== 4. ANÁLISE ============================== -->
+<h1 id="s4">4. Análise e Modelação</h1>
+<p>A análise vai da mais simples para a mais completa: primeiro cada variável sozinha contra o alvo (4.1), depois a informação mútua e o <i>clustering</i> (4.2), a seleção e importância de variáveis (4.3) e, por fim, os modelos preditivos (4.4) e a sua interpretação (4.5). Fizemos quase tudo em <b>dois cenários</b>: com todas as crianças e só com as crianças <b>sem sopro</b> (6 378 registos, 8,0% de anormais). O sopro domina tudo o resto, e interessa-nos saber o que distingue as crianças doentes quando não há sopro, porque é aí que o diagnóstico é difícil.</p>
+
+<h2 id="s4-1">4.1 Análise Bivariada</h2>
+<p>Comparámos cada variável com o alvo usando o teste e a medida de efeito adequados à sua escala: para as <b>numéricas</b>, o teste de Mann–Whitney (não paramétrico, porque as distribuições são assimétricas) e a correlação ponto-bisserial <i>r</i><sub>pb</sub>; para as <b>categóricas</b>, o teste do χ² de independência e o V de Cramér (com correção de viés). Como fizemos 17 testes, usámos a correção de Bonferroni (α = 0,05/17). Com cerca de 9 000 registos quase tudo sai “significativo”, por isso ordenámos as variáveis pela <b>medida de efeito</b>, que diz o tamanho da associação, e não pelo valor-p.</p>
+<div class="tab"><div class="leg">Tabela 10 — Associação de cada variável com o alvo, com todas as crianças e só sem sopro</div>
+<table>
+<thead><tr><th>Variável</th><th>Teste</th><th class="r">p-valor (todas)</th><th>Medida de efeito</th><th class="r">Efeito (todas)</th><th class="r">Efeito (sem sopro)</th></tr></thead>
+<tbody>
+<tr><td><b>SOPRO</b></td><td>χ² (gl = 4)</td><td class="r">&lt; 10⁻³⁰⁰</td><td>V de Cramér</td><td class="r"><b>0,852</b></td><td class="r">—</td></tr>
+<tr><td>MOTIVO1</td><td>χ² (gl = 4)</td><td class="r">9,5 × 10⁻¹⁷⁵</td><td>V de Cramér</td><td class="r">0,297</td><td class="r">0,123</td></tr>
+<tr><td>B2</td><td>χ² (gl = 4)</td><td class="r">7,6 × 10⁻⁶⁷</td><td>V de Cramér</td><td class="r">0,184</td><td class="r"><b>0,245</b></td></tr>
+<tr><td>FC</td><td>Mann–Whitney</td><td class="r">3,6 × 10⁻⁶³</td><td><i>r</i><sub>pb</sub></td><td class="r">+0,165</td><td class="r">0,092</td></tr>
+<tr><td>Altura</td><td>Mann–Whitney</td><td class="r">4,6 × 10⁻³⁸</td><td><i>r</i><sub>pb</sub></td><td class="r">−0,134</td><td class="r">0,047</td></tr>
+<tr><td>Peso</td><td>Mann–Whitney</td><td class="r">2,0 × 10⁻⁴²</td><td><i>r</i><sub>pb</sub></td><td class="r">−0,130</td><td class="r">0,019</td></tr>
+<tr><td>IDADE</td><td>Mann–Whitney</td><td class="r">1,7 × 10⁻³²</td><td><i>r</i><sub>pb</sub></td><td class="r">−0,124</td><td class="r">0,043</td></tr>
+<tr><td>FAIXA_ETARIA</td><td>χ² (gl = 3)</td><td class="r">1,4 × 10⁻²⁹</td><td>V de Cramér</td><td class="r">0,121</td><td class="r">0,033</td></tr>
+<tr><td>HDA 1</td><td>χ² (gl = 8)</td><td class="r">3,9 × 10⁻²⁵</td><td>V de Cramér</td><td class="r">0,117</td><td class="r">0,047</td></tr>
+<tr><td>IMC</td><td>Mann–Whitney</td><td class="r">1,1 × 10⁻²¹</td><td><i>r</i><sub>pb</sub></td><td class="r">−0,088</td><td class="r">0,018</td></tr>
+<tr><td>PULSOS</td><td>χ² (gl = 4)</td><td class="r">2,7 × 10⁻⁸</td><td>V de Cramér</td><td class="r">0,063</td><td class="r">0,070</td></tr>
+<tr><td>PPA_CAT</td><td>χ² (gl = 3)</td><td class="r">3,3 × 10⁻⁴</td><td>V de Cramér</td><td class="r">0,047</td><td class="r">0,089</td></tr>
+<tr><td>IMC_CAT</td><td>χ² (gl = 3)</td><td class="r">1,6 × 10⁻⁴</td><td>V de Cramér</td><td class="r">0,043</td><td class="r">0,056</td></tr>
+<tr><td>PRESSAO_PULSO</td><td>Mann–Whitney</td><td class="r">0,55</td><td><i>r</i><sub>pb</sub></td><td class="r">+0,028</td><td class="r">0,020</td></tr>
+<tr><td>PA DIASTOLICA</td><td>Mann–Whitney</td><td class="r">7,8 × 10⁻³</td><td><i>r</i><sub>pb</sub></td><td class="r">−0,023</td><td class="r">0,034</td></tr>
+<tr><td>PA SISTOLICA</td><td>Mann–Whitney</td><td class="r">0,14</td><td><i>r</i><sub>pb</sub></td><td class="r">+0,002</td><td class="r">0,046</td></tr>
+<tr><td>SEXO</td><td>χ² (gl = 1)</td><td class="r">0,64</td><td>V de Cramér</td><td class="r">0,000</td><td class="r">0,000</td></tr>
+</tbody></table>
+<div class="nota">Na coluna “sem sopro” mostra-se o efeito em valor absoluto.</div></div>
+<p><b>Com todas as crianças</b>, o <span class="v">SOPRO</span> domina, com V de Cramér = 0,85 (a partir de 0,5 já se considera um efeito forte), seguido do motivo da consulta (0,30) e da B2 (0,18). Entre as numéricas, a mais associada é a <b>FC</b>, mais alta nos anormais; depois vêm a altura, o peso e a idade, todas menores nos anormais, e que medem praticamente a mesma coisa: a idade. O sexo e a tensão arterial não têm associação relevante, e a <span class="v">IMC_CAT</span> e a <span class="v">PPA_CAT</span> são “significativas” mas com efeitos desprezáveis. O <span class="v">SOPRO</span> e os <span class="v">PULSOS</span> não cumprem a regra de Cochran (frequências esperadas abaixo de 5); repetimos o teste com as categorias raras agrupadas e a conclusão manteve-se.</p>
+<p><b>Sem sopro</b> o panorama muda (Figura 8). A <b>B2 passa a ser a variável mais associada</b> (V = 0,25): sem sopro, uma segunda bulha alterada é o principal sinal de cardiopatia no exame. O motivo da consulta perde cerca de 60% do efeito, porque grande parte da sua associação vinha de refletir um sopro já conhecido. A FC continua a ser a numérica mais associada, e o peso e o IMC deixam de ter associação relevante: com todas as crianças a associação era indireta (as crianças com sopro são mais novas e, por isso, mais leves).</p>
+<div class="fig w70"><img src="figuras/bivariada_efeitos.png" alt="Efeito de cada variável com e sem sopro">
+<div class="leg">Figura 8 — Tamanho do efeito de cada variável sobre o alvo: todas as crianças contra só as crianças sem sopro.</div></div>
+<p><b>Redundância entre preditores.</b> Calculámos também a associação entre preditores (Spearman entre numéricas, razão de correlação η entre numérica e categórica, V de Cramér entre categóricas). A idade, a altura, o peso e a faixa etária estão associados entre si acima de 0,8, e as variáveis derivadas estão associadas às de origem (<span class="v">IMC_CAT</span>–IMC 0,73; <span class="v">PPA_CAT</span>–PAS 0,65). Nenhum preditor substitui o sopro: a sua associação mais forte é com o motivo (V = 0,16), que é fraca.</p>
+
+<h2 id="s4-2">4.2 Análise Multivariada</h2>
+<h3 id="s4-2-1">Informação mútua</h3>
+<p>A informação mútua I(X;Y) = H(Y) − H(Y|X) mede quanto diminui a incerteza sobre o diagnóstico quando conhecemos X e, ao contrário da correlação, apanha relações não lineares. Dividimos pela entropia do alvo, H(Y), para ler o resultado como a <b>fração da incerteza do diagnóstico explicada pela variável</b>, como no Paper #2. As numéricas foram divididas em 10 intervalos com o mesmo número de crianças, e os valores em falta contam como uma categoria (<i>Omisso</i>). Para confirmar que os valores não são um artefacto do número de categorias, estimámos a informação mútua esperada ao acaso baralhando o alvo: no máximo 0,001.</p>
+<div class="fig"><img src="figuras/04_informacao_mutua.png" alt="Informação mútua">
+<div class="leg">Figura 9 — Informação mútua normalizada de cada variável com o alvo (10 mais altas): todas as crianças e só sem sopro.</div></div>
+<p><b>O sopro explica 62% da incerteza do diagnóstico</b> (0,625), praticamente o valor do Paper #2 (0,61); nenhuma outra variável chega aos 7%. Com todas as crianças, a ordem é sopro ≫ motivo &gt; FC ≈ B2 &gt; peso &gt; altura &gt; idade. <b>Sem sopro, a B2 passa a ser a mais informativa</b> (0,050), seguida do motivo e da FC (0,023 cada), e sobem o IMC e a tensão arterial.</p>
+<p>A informação mútua de cada variável sozinha não vê a redundância. Por isso usámos também o critério <b>mRMR</b> (<i>minimum Redundancy, Maximum Relevance</i>), que escolhe as variáveis uma a uma, maximizando a informação sobre o alvo menos a redundância média com as já escolhidas. Com todas as crianças, depois do sopro só a B2, o motivo e a FC têm <i>score</i> positivo: a partir daí, a redundância com as variáveis já escolhidas é maior do que a informação nova. Sem sopro, só a B2 e o motivo têm <i>score</i> claramente positivo.</p>
+
+<h3 id="s4-2-2">Clustering</h3>
+<p>Quisemos saber se há grupos naturais de crianças nos dados e se coincidem com o diagnóstico. O diagnóstico <b>não entra</b> na construção dos grupos; é usado apenas para os avaliar. Como as variáveis são mistas (5 numéricas: idade, IMC, FC, PAS e PAD; 6 categóricas: sexo, sopro, B2, pulsos, HDA 1 e motivo), usámos a <b>distância de Gower</b>, que combina números e categorias e ignora valores em falta no par de observações, e <b>clustering hierárquico aglomerativo com ligação completa</b>, sobre os 9 231 registos. Deixámos de fora o peso e a altura, por repetirem a idade. Escolhemos o número de grupos <i>k</i> pela <b>silhueta</b>; o <b>ARI</b> (<i>Adjusted Rand Index</i>) com o diagnóstico serve só como avaliação externa.</p>
+<div class="tab"><div class="leg">Tabela 11 — Silhueta e concordância com o diagnóstico (ARI) para cada número de grupos</div>
+<table>
+<thead><tr><th class="c">k</th><th class="r">2</th><th class="r">3</th><th class="r">4</th><th class="r">5</th><th class="r">6</th><th class="r">7</th><th class="r">8</th></tr></thead>
+<tbody>
+<tr><td class="c">Silhueta</td><td class="r">0,257</td><td class="r">0,256</td><td class="r"><b>0,289</b></td><td class="r">0,222</td><td class="r">0,221</td><td class="r">0,223</td><td class="r">0,223</td></tr>
+<tr><td class="c">ARI</td><td class="r">0,057</td><td class="r">0,062</td><td class="r"><b>0,265</b></td><td class="r">0,221</td><td class="r">0,221</td><td class="r">0,218</td><td class="r">0,217</td></tr>
+</tbody></table></div>
+<p>A maior silhueta ocorre em <b>k = 4 (0,289)</b>, o que indica uma separação limitada. Com k = 4, o ARI é <b>0,265</b>, muito abaixo da referência de separar as crianças só pelo sopro (ARI = 0,743). A Tabela 12 descreve os quatro grupos: um grupo pequeno (33 registos) tem 100% de anormais, e os restantes separam-se sobretudo pelo <b>sopro</b> e pelo <b>sexo</b>. Ou seja, os grupos não reproduzem o diagnóstico de forma consistente.</p>
+<div class="tab"><div class="leg">Tabela 12 — Perfil dos quatro grupos obtidos (Gower, ligação completa, k = 4)</div>
+<table>
+<thead><tr><th>Grupo</th><th class="r">Registos</th><th class="r">% Anormal</th><th class="r">Idade (mediana)</th><th class="r">FC (mediana)</th><th>Sopro</th><th>Sexo</th><th>Motivo mais frequente</th></tr></thead>
+<tbody>
+<tr><td>A</td><td class="r">33</td><td class="r">100,0</td><td class="r">9,6</td><td class="r">90</td><td>Sistólico (94%)</td><td>M (79%)</td><td>cardiopatia já estabelecida (55%)</td></tr>
+<tr><td>B</td><td class="r">2 093</td><td class="r">94,6</td><td class="r">6,7</td><td class="r">90</td><td>Sistólico (97%)</td><td>F (56%)</td><td>parecer cardiológico (46%)</td></tr>
+<tr><td>C</td><td class="r">4 454</td><td class="r">21,8</td><td class="r">7,3</td><td class="r">88</td><td>Ausente (84%)</td><td>M (100%)</td><td>parecer cardiológico (55%)</td></tr>
+<tr><td>D</td><td class="r">2 651</td><td class="r">9,8</td><td class="r">8,0</td><td class="r">84</td><td>Ausente (98%)</td><td>F (100%)</td><td>parecer cardiológico (60%)</td></tr>
+</tbody></table></div>
+<p>Como análise de sensibilidade, repetimos o <i>clustering</i> <b>sem o sopro</b> na distância. A maior silhueta passa a 0,409 em k = 2, mas o ARI é praticamente nulo (0,001): os dois grupos são, quase exatamente, rapazes e raparigas. Sem o sopro, a estrutura natural dos dados não tem relação com o diagnóstico.</p>
+
+<h2 id="s4-3">4.3 Seleção e Importância de Variáveis</h2>
+<p>O objetivo principal do trabalho é ordenar as variáveis pela sua importância para o diagnóstico. Cada método mede “importância” de forma diferente, por isso usámos as três famílias dadas nas aulas e procurámos as variáveis bem colocadas em todas:</p>
+<div class="tab"><div class="leg">Tabela 13 — Métodos de seleção e importância de variáveis</div>
+<table>
+<thead><tr><th>Família</th><th>Método</th><th>O que mede</th></tr></thead>
+<tbody>
+<tr><td><b>Filtro</b></td><td>Informação mútua (4.2) e V de Cramér / <i>r</i><sub>pb</sub> (4.1)</td><td>associação de cada variável sozinha, sem modelo</td></tr>
+<tr><td><b>Embedded</b></td><td>Random Forest: redução média de Gini e importância por permutação</td><td>o que a variável vale dentro de um modelo não linear, com interações</td></tr>
+<tr><td><b>Wrapper</b></td><td>Seleção sequencial <i>forward</i> com regressão logística</td><td>quantas variáveis são realmente precisas</td></tr>
+</tbody></table></div>
+<p>Usámos 16 variáveis (8 numéricas e 8 categóricas; a <span class="v">FAIXA_ETARIA</span> fica de fora por repetir a idade). Tudo o que aprende com os dados (preenchimento de omissos, padronização, codificação <i>one-hot</i>) está dentro de um <span class="v">Pipeline</span> ajustado só com os dados de treino de cada partição. Nas categóricas, os valores em falta passam a uma categoria própria (<i>Omisso</i>).</p>
+
+<h3 id="s4-3-1">Embedded: Random Forest</h3>
+<p>Treinámos uma Random Forest com 300 árvores em validação cruzada com 5 partições e calculámos duas importâncias: a de <b>Gini</b> (redução média da impureza, a usada no Paper #2) e a <b>importância por permutação</b>, que mede quanto cai a AUC, nos dados de teste, quando baralhamos os valores de uma variável. Demos mais peso à permutação, porque a de Gini favorece as variáveis contínuas e com muitas categorias (Strobl et al., 2007).</p>
+<div class="fig"><img src="figuras/rf_permutacao.png" alt="Importância por permutação">
+<div class="leg">Figura 10 — Importância por permutação na Random Forest (queda da AUC ao baralhar cada variável): todas as crianças e sem sopro.</div></div>
+<p>Baralhar o sopro faz a AUC cair 0,34, mais de 40 vezes o efeito de qualquer outra variável. Seguem-se o motivo, a FC, a B2 e a HDA 1. A importância de Gini mostra o enviesamento esperado: o IMC é 5.º no Gini e só 10.º na permutação. <b>Sem sopro</b>, a ordem é FC &gt; motivo ≈ B2 &gt; altura ≈ IMC &gt; PAS. O sexo, os pulsos e a <span class="v">IMC_CAT</span> têm importância nula ou negativa: baralhá-los não piora o modelo.</p>
+
+<h3 id="s4-3-2">Wrapper: seleção sequencial forward</h3>
+<p>Começámos sem variáveis e, em cada passo, juntámos a que mais aumentava a AUC de uma regressão logística, em validação cruzada com 5 partições (Figura 11).</p>
+<div class="fig"><img src="figuras/wrapper.png" alt="Seleção forward">
+<div class="leg">Figura 11 — AUC em validação cruzada à medida que se juntam variáveis (seleção <i>forward</i>): todas as crianças e sem sopro.</div></div>
+<p><b>Com todas as crianças, só o sopro já dá AUC 0,909.</b> Juntando a FC, o motivo e a B2 chega-se a 0,940, e a partir da 6.ª variável cada uma acrescenta menos de 0,001: <b>quatro variáveis chegam</b>. Sem sopro o problema é muito mais difícil: a AUC sobe de 0,59 (só o motivo) para cerca de 0,70 com 6 a 8 variáveis (motivo, FC, B2, <span class="v">PPA_CAT</span>, altura, <span class="v">IMC_CAT</span>) e depois desce. Sem sopro, o <i>wrapper</i> escolhe o motivo antes da B2: a B2 alterada diz muito, mas é rara (cerca de 1% das crianças sem sopro), enquanto o motivo divide todas as crianças em grupos de risco diferente.</p>
+
+<h3 id="s4-3-3">Ranking de consenso</h3>
+<p>Juntámos os cinco rankings (informação mútua, efeito bivariado, Gini, permutação e ordem do <i>wrapper</i>) pela <b>posição média</b>. Uma variável é importante de forma robusta quando fica bem colocada em todos os métodos, e não só num.</p>
+<div class="tab"><div class="leg">Tabela 14 — Ranking de consenso (posição média nos cinco métodos)</div>
+<table>
+<thead><tr><th class="c">Posição</th><th>Todas as crianças</th><th class="r">Posição média</th><th>Sem sopro</th><th class="r">Posição média</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td><b>SOPRO</b></td><td class="r">1,0</td><td><b>B2</b></td><td class="r">1,8</td></tr>
+<tr><td class="c">2</td><td><b>MOTIVO1</b></td><td class="r">2,2</td><td><b>FC</b></td><td class="r">2,6</td></tr>
+<tr><td class="c">3</td><td><b>FC</b></td><td class="r">3,0</td><td><b>MOTIVO1</b></td><td class="r">2,8</td></tr>
+<tr><td class="c">4</td><td><b>B2</b></td><td class="r">3,8</td><td>Altura</td><td class="r">6,6</td></tr>
+<tr><td class="c">5</td><td>Altura</td><td class="r">6,8</td><td>IMC</td><td class="r">6,8</td></tr>
+<tr><td class="c">6</td><td>Peso</td><td class="r">7,2</td><td>PPA_CAT</td><td class="r">7,2</td></tr>
+<tr><td class="c">últimos</td><td>PA SISTOLICA, SEXO, PULSOS</td><td class="r">12,4–13,6</td><td>HDA 1, SEXO</td><td class="r">11,6–13,8</td></tr>
+</tbody></table></div>
+<p>Há um <b>grupo de topo estável: sopro, motivo, FC e B2</b>. Com todas as crianças ficam nos primeiros lugares em todos os métodos (desvio-padrão da posição ≤ 0,7), com um salto claro para o 5.º lugar. Daí para baixo os métodos discordam mais, o que é o esperado em variáveis fracas e correlacionadas. Os <b>pulsos</b> são um caso à parte: os pulsos alterados são raríssimos (0,4%) mas quase sempre patológicos. Valem muito para o doente individual e pouco para o conjunto. Pouco importante no conjunto não quer dizer clinicamente irrelevante.</p>
+
+<h3 id="s4-3-4">Odds ratios</h3>
+<p>Os rankings dizem que variáveis importam, mas não em que sentido nem quanto. Para isso ajustámos uma regressão logística com as variáveis do topo e calculámos os <i>odds ratios</i> (OR), como no Paper #2. As categorias raras com 100% de anormais foram agrupadas (para evitar OR infinitos), as numéricas entram por desvio-padrão e a idade entra como controlo.</p>
+<div class="tab"><div class="leg">Tabela 15 — Odds ratios ajustados (regressão logística) e intervalos de confiança a 95%</div>
+<table>
+<thead><tr><th>Variável (referência)</th><th class="r">OR todas</th><th class="r">IC95% todas</th><th class="r">OR sem sopro</th><th class="r">IC95% sem sopro</th></tr></thead>
+<tbody>
+<tr><td>SOPRO = Sistólico (Ausente)</td><td class="r"><b>273,5</b></td><td class="r">219,7–340,5</td><td class="r">—</td><td class="r"></td></tr>
+<tr><td>SOPRO = Outro (Ausente)</td><td class="r">7,8</td><td class="r">2,9–21,2</td><td class="r">—</td><td class="r"></td></tr>
+<tr><td>B2 = Hiperfonética (Normal)</td><td class="r"><b>102,6</b></td><td class="r">23,6–446,6</td><td class="r"><b>116,6</b></td><td class="r">26,3–518,3</td></tr>
+<tr><td>B2 = Desdobramento fixo (Normal)</td><td class="r">15,6</td><td class="r">7,1–34,2</td><td class="r">20,7</td><td class="r">9,2–46,7</td></tr>
+<tr><td>B2 = Outra alteração (Normal)</td><td class="r">10,0</td><td class="r">4,5–22,2</td><td class="r">16,2</td><td class="r">7,1–37,0</td></tr>
+<tr><td>PULSOS = Alterados (Normais)</td><td class="r">0,88</td><td class="r">0,27–2,80</td><td class="r">4,5</td><td class="r">1,5–14,0</td></tr>
+<tr><td>MOTIVO1 = cardiopatia já estabelecida (parecer)</td><td class="r">3,1</td><td class="r">2,2–4,3</td><td class="r">3,1</td><td class="r">2,1–4,5</td></tr>
+<tr><td>MOTIVO1 = suspeita de cardiopatia (parecer)</td><td class="r">1,46</td><td class="r">1,20–1,77</td><td class="r">1,76</td><td class="r">1,42–2,19</td></tr>
+<tr><td>MOTIVO1 = check-up (parecer)</td><td class="r">0,79</td><td class="r">0,55–1,15</td><td class="r">0,64</td><td class="r">0,40–1,03</td></tr>
+<tr><td>FC (+1 desvio-padrão)</td><td class="r"><b>1,36</b></td><td class="r">1,25–1,48</td><td class="r">1,28</td><td class="r">1,17–1,40</td></tr>
+<tr><td>IDADE (+1 desvio-padrão)</td><td class="r">0,97</td><td class="r">0,88–1,06</td><td class="r">0,79</td><td class="r">0,70–0,89</td></tr>
+<tr><td>PA SISTOLICA (+1 desvio-padrão)</td><td class="r">—</td><td class="r"></td><td class="r">1,25</td><td class="r">1,13–1,38</td></tr>
+</tbody></table>
+<div class="nota">Pseudo-R² de McFadden: 0,648 com todas as crianças e 0,089 sem sopro.</div></div>
+<p>Com todas as crianças, uma criança com <b>sopro sistólico tem um <i>odds</i> de patologia 273 vezes maior</b> do que uma sem sopro, com as outras variáveis fixas; a <b>B2 hiperfonética</b> tem OR ≈ 103. Cada desvio-padrão a mais de FC (cerca de 12 bpm) aumenta o <i>odds</i> em 36%, e a <b>idade deixa de ter efeito</b> quando a ajustamos (OR 0,97, p = 0,47). Sem sopro, os efeitos da B2 são ainda maiores, os pulsos alterados passam a ter efeito (OR 4,5) e a idade e a PAS ganham efeito próprio. O pseudo-R² mostra bem a diferença entre os dois cenários: <b>0,65 com todas as crianças e só 0,09 sem sopro</b>. Os intervalos largos vêm do pequeno número de casos nessas categorias.</p>
+
+<h2 id="s4-4">4.4 Modelos Preditivos</h2>
+<h3 id="s4-4-1">Metodologia</h3>
+<p>Comparámos os três modelos pedidos no enunciado (<b>árvore de decisão, SVM e rede bayesiana</b>) com dois modelos de comparação e dois <i>baselines</i>, todos avaliados exatamente da mesma forma (Tabela 16).</p>
+<div class="tab"><div class="leg">Tabela 16 — Modelos comparados</div>
+<table>
+<thead><tr><th>Modelo</th><th>Porquê</th><th>Hiperparâmetros afinados</th></tr></thead>
+<tbody>
+<tr><td><i>Baseline</i>: classe maioritária</td><td>AUC = 0,5, o mínimo a bater</td><td></td></tr>
+<tr><td><i>Baseline</i>: regra “tem sopro, é anormal”</td><td>o que um clínico faria só com o sopro</td><td></td></tr>
+<tr><td><b>Árvore de decisão</b> (CART)</td><td>regras legíveis, como as do fluxograma clínico</td><td>profundidade, mínimo por folha, poda</td></tr>
+<tr><td><b>SVM</b> (<i>kernel</i> RBF)</td><td>fronteiras não lineares</td><td>C, γ</td></tr>
+<tr><td><b>Rede bayesiana (Naive Bayes)</b></td><td>variáveis independentes, sabendo o diagnóstico</td><td></td></tr>
+<tr><td>Regressão logística</td><td>modelo linear e interpretável (<i>odds ratios</i>)</td><td>C</td></tr>
+<tr><td>Random Forest</td><td>muitas árvores em conjunto (<i>bagging</i>)</td><td>variáveis por divisão, mínimo por folha</td></tr>
+</tbody></table></div>
+<p>A comparação foi feita com os seguintes cuidados, para ser justa (<i>“apples to apples”</i>, Forman e Scholz, 2010):</p>
+<ul>
+<li><b>Validação cruzada aninhada:</b> 10 partições estratificadas externas para avaliar e, dentro de cada uma, os hiperparâmetros escolhidos por uma validação cruzada interna de 3 partições, só com os dados de treino. Escolher os hiperparâmetros com os mesmos dados usados para medir o desempenho daria resultados otimistas.</li>
+<li><b>Sem fuga de informação:</b> o preenchimento, a padronização e a codificação estão dentro de um <span class="v">Pipeline</span> ajustado só no treino. A árvore e a Random Forest recebem os valores em falta tal como estão; a regressão logística e a SVM preenchem-nos com a mediana do grupo de idade (a falta da tensão depende da idade).</li>
+<li><b>Naive Bayes:</b> trabalha com variáveis discretas, por isso usa a <span class="v">FAIXA_ETARIA</span>, a <span class="v">IMC_CAT</span>, a <span class="v">PPA_CAT</span> e a FC em quartis calculados no treino. Um valor em falta é um estado próprio da variável, e as probabilidades usam um <i>prior</i> BDeu para não haver probabilidades nulas nas categorias raras.</li>
+<li><b>Métricas sobre as previsões juntas:</b> cada criança é prevista uma vez, por um modelo que não a viu no treino, e as métricas são calculadas sobre todas essas previsões, e não como média das 10 partições, que seria instável com classes desequilibradas.</li>
+<li><b>Limiar de decisão:</b> classificamos como <i>Anormal</i> quando P(Anormal | x) é maior do que a prevalência no treino, e não do que 0,5. Pela teoria da decisão de Bayes, isto equivale a considerar que falhar um doente custa cerca de 1,8 vezes mais do que um falso alarme (11,5 vezes sem sopro).</li>
+</ul>
+
+<h3 id="s4-4-2">Resultados</h3>
+<div class="tab"><div class="leg">Tabela 17 — Resultados da validação cruzada aninhada (10 × 3): todas as crianças (9 231; 35,1% anormais)</div>
+<table>
+<thead><tr><th>Modelo</th><th class="r">AUC-ROC</th><th class="r">dp</th><th class="r">AUC-PR</th><th class="r">Sensib.</th><th class="r">Especif.</th><th class="r">Precisão</th><th class="r">F1</th><th class="r">Exatidão equil.</th></tr></thead>
+<tbody>
+<tr><td><b>Random Forest</b></td><td class="r"><b>0,948</b></td><td class="r">0,008</td><td class="r"><b>0,937</b></td><td class="r">0,855</td><td class="r">0,976</td><td class="r">0,951</td><td class="r"><b>0,901</b></td><td class="r"><b>0,916</b></td></tr>
+<tr><td>Regressão logística</td><td class="r">0,942</td><td class="r">0,009</td><td class="r">0,929</td><td class="r">0,853</td><td class="r">0,977</td><td class="r">0,952</td><td class="r">0,900</td><td class="r">0,915</td></tr>
+<tr><td>Rede bayesiana (Naive Bayes)</td><td class="r">0,939</td><td class="r">0,008</td><td class="r">0,926</td><td class="r">0,856</td><td class="r">0,973</td><td class="r">0,946</td><td class="r">0,899</td><td class="r">0,915</td></tr>
+<tr><td>Árvore de decisão</td><td class="r">0,939</td><td class="r">0,007</td><td class="r">0,925</td><td class="r"><b>0,862</b></td><td class="r">0,964</td><td class="r">0,929</td><td class="r">0,894</td><td class="r">0,913</td></tr>
+<tr><td>SVM (RBF)</td><td class="r">0,927</td><td class="r">0,009</td><td class="r">0,911</td><td class="r">0,843</td><td class="r">0,980</td><td class="r">0,958</td><td class="r">0,897</td><td class="r">0,911</td></tr>
+<tr class="sep"><td><i>Baseline</i>: regra do sopro</td><td class="r">0,912</td><td class="r">0,010</td><td class="r">0,864</td><td class="r">0,842</td><td class="r">0,981</td><td class="r">0,960</td><td class="r">0,898</td><td class="r">0,912</td></tr>
+<tr><td><i>Baseline</i>: classe maioritária</td><td class="r">0,499</td><td class="r">0,000</td><td class="r">0,351</td><td class="r">0,000</td><td class="r">1,000</td><td class="r">—</td><td class="r">0,000</td><td class="r">0,500</td></tr>
+</tbody></table></div>
+<div class="tab"><div class="leg">Tabela 18 — Resultados da validação cruzada aninhada (10 × 3): crianças sem sopro (6 378; 8,0% anormais)</div>
+<table>
+<thead><tr><th>Modelo</th><th class="r">AUC-ROC</th><th class="r">dp</th><th class="r">AUC-PR</th><th class="r">Sensib.</th><th class="r">Especif.</th><th class="r">Precisão</th><th class="r">F1</th><th class="r">Exatidão equil.</th></tr></thead>
+<tbody>
+<tr><td><b>Random Forest</b></td><td class="r"><b>0,709</b></td><td class="r">0,055</td><td class="r"><b>0,243</b></td><td class="r"><b>0,663</b></td><td class="r">0,619</td><td class="r">0,131</td><td class="r">0,219</td><td class="r"><b>0,641</b></td></tr>
+<tr><td>Regressão logística</td><td class="r">0,692</td><td class="r">0,055</td><td class="r">0,229</td><td class="r">0,598</td><td class="r">0,679</td><td class="r">0,139</td><td class="r">0,226</td><td class="r">0,639</td></tr>
+<tr><td>Rede bayesiana (Naive Bayes)</td><td class="r">0,678</td><td class="r">0,041</td><td class="r">0,230</td><td class="r">0,529</td><td class="r">0,710</td><td class="r">0,137</td><td class="r">0,218</td><td class="r">0,620</td></tr>
+<tr><td>Árvore de decisão</td><td class="r">0,662</td><td class="r">0,037</td><td class="r">0,227</td><td class="r">0,482</td><td class="r">0,761</td><td class="r">0,149</td><td class="r"><b>0,228</b></td><td class="r">0,622</td></tr>
+<tr><td>SVM (RBF)</td><td class="r">0,575</td><td class="r">0,033</td><td class="r">0,192</td><td class="r">0,196</td><td class="r">0,938</td><td class="r">0,216</td><td class="r">0,206</td><td class="r">0,567</td></tr>
+<tr class="sep"><td><i>Baseline</i>: classe maioritária</td><td class="r">0,500</td><td class="r">0,000</td><td class="r">0,080</td><td class="r">0,000</td><td class="r">1,000</td><td class="r">—</td><td class="r">0,000</td><td class="r">0,500</td></tr>
+</tbody></table></div>
+<p><b>Com todas as crianças</b>, os cinco modelos ficam muito próximos (AUC entre 0,927 e 0,948) e todos perto da regra “tem sopro, é anormal” (0,912). A Random Forest tem a maior AUC, mas a regressão logística fica só 0,006 atrás, com sensibilidade e especificidade praticamente iguais. As curvas ROC quase se sobrepõem (Figura 12) e só se distinguem na zona de sensibilidade acima de 0,85, onde é preciso apanhar doentes <b>sem</b> sopro.</p>
+<p><b>Sem sopro</b>, a tarefa é muito mais difícil: nenhum modelo passa de <b>AUC 0,71</b>. Com 8% de prevalência, no limiar de Bayes a precisão dos melhores modelos é de só 13 a 15%: cerca de 1 doente em cada 7 crianças assinaladas. A SVM é o modelo mais fraco neste cenário, porque as suas probabilidades lidam mal com o forte desequilíbrio entre classes. As diferenças de AUC entre modelos são descritivas: não fizemos testes de significância, por isso uma diferença pequena não demonstra superioridade.</p>
+<div class="fig w90"><img src="figuras/curvas_roc_pr.png" alt="Curvas ROC e precisão-sensibilidade">
+<div class="leg">Figura 12 — Curvas ROC e precisão–sensibilidade dos modelos (previsões da validação cruzada aninhada): todas as crianças (em cima) e sem sopro (em baixo).</div></div>
+
+<h2 id="s4-5">4.5 Interpretação dos Modelos</h2>
+<h3 id="s4-5-1">Árvore de decisão</h3>
+<p>Para perceber <b>como</b> os modelos decidem, ajustámos a árvore de decisão a todos os dados. A Figura 13 mostra uma versão com 3 níveis, que resume a lógica principal. A <b>primeira pergunta é o sopro</b>: com sopro, 96% das crianças são anormais. <b>Sem sopro, a pergunta seguinte é a B2</b>: com a B2 alterada, a proporção de anormais sobe de 7% para cerca de dois terços (com a B2 hiperfonética, 21 em 23). Com a B2 normal, a árvore olha para a <b>FC</b> (acima de cerca de 95 bpm, o risco sobe). Na árvore das crianças sem sopro, a B2 concentra 54% da importância, seguida da FC (14%), do motivo (11%) e do IMC (10%).</p>
+<div class="fig"><img src="figuras/06_arvore.png" alt="Árvore de decisão">
+<div class="leg">Figura 13 — Árvore de decisão com 3 níveis (ilustrativa): primeiro o sopro, depois a B2, depois a FC. A árvore usada nos resultados é mais funda.</div></div>
+
+<h3 id="s4-5-2">SHAP</h3>
+<p>Os valores SHAP (Lundberg e Lee, 2017) repartem a previsão de cada criança pelas variáveis, usando os valores de Shapley da teoria dos jogos. Aplicámo-los à Random Forest, o modelo com maior AUC, com o explicador exato para árvores, em <b>todas as crianças</b> de cada cenário (9 231 e 6 378). Os valores estão em pontos de probabilidade: um SHAP de +0,10 quer dizer que a variável sobe 10 pontos percentuais a probabilidade de a criança ser anormal.</p>
+<div class="fig"><img src="figuras/07_shap.png" alt="Importância global SHAP">
+<div class="leg">Figura 14 — Importância global SHAP (média de |SHAP|) na Random Forest: todas as crianças e sem sopro.</div></div>
+<p>Com todas as crianças, o <b>sopro muda em média a probabilidade em 36 pontos percentuais</b>, mais de 10 vezes a 2.ª variável (motivo, 2,6 pontos; FC, 1,8). Sem sopro, o motivo e a FC ficam empatados à frente (1,6 pontos). O caso da <b>B2</b> mostra a diferença entre importância média e individual (Figura 15): sem sopro, em média é só a 4.ª variável, porque está alterada em apenas 75 das 6 378 crianças (1,2%). Mas, quando está alterada, o seu SHAP vai de <b>+0,29 a +0,44</b> (mediana +0,40): sobe cerca de <b>40 pontos percentuais</b> a probabilidade de ser anormal, num grupo cuja taxa base é de 8%. É de longe o maior efeito individual do modelo.</p>
+<div class="fig w70"><img src="figuras/shap_sem_sopro.png" alt="SHAP sem sopro">
+<div class="leg">Figura 15 — Valores SHAP de cada criança sem sopro. Cada ponto é uma criança; a cor indica o valor da variável. A B2 alterada (azul, B2_Normal = 0) dá os maiores efeitos.</div></div>
+
+<h2 id="s4-6">4.6 Resumo da Análise</h2>
+<div class="tab"><div class="leg">Tabela 19 — Importância das variáveis segundo os vários métodos</div>
+<table>
+<thead><tr><th>Variável</th><th class="c">Bivariada</th><th class="c">Inf. mútua</th><th class="c">Consenso</th><th class="c">SHAP</th><th>Conclusão</th></tr></thead>
+<tbody>
+<tr><td><b>SOPRO</b></td><td class="c">1.º</td><td class="c">1.º (0,62)</td><td class="c">1.º</td><td class="c">1.º</td><td><b>dominante</b>; OR ≈ 273</td></tr>
+<tr><td><b>MOTIVO1</b></td><td class="c">2.º</td><td class="c">2.º</td><td class="c">2.º</td><td class="c">2.º</td><td>relevante; parte da informação é o sopro já suspeitado</td></tr>
+<tr><td><b>FC</b></td><td class="c">4.º</td><td class="c">3.º</td><td class="c">3.º</td><td class="c">3.º</td><td>efeito próprio, mesmo na mesma idade (OR 1,36 por dp)</td></tr>
+<tr><td><b>B2</b></td><td class="c">3.º (1.º sem sopro)</td><td class="c">4.º (1.º sem sopro)</td><td class="c">4.º (1.º sem sopro)</td><td class="c">5.º (maior efeito individual)</td><td><b>o sinal mais importante sem sopro</b>; OR 10–103</td></tr>
+<tr><td>HDA 1</td><td class="c">9.º</td><td class="c">9.º</td><td class="c">7.º–8.º</td><td class="c">4.º</td><td>moderada, sobretudo pela falta informativa</td></tr>
+<tr><td>PULSOS</td><td class="c">baixo</td><td class="c">baixo</td><td class="c">último</td><td class="c">último</td><td>raros; só têm efeito próprio sem sopro (OR 4,5)</td></tr>
+<tr><td>Idade, altura, peso, IMC</td><td class="c">médio</td><td class="c">médio</td><td class="c">5.º–9.º</td><td class="c">médio</td><td>sobretudo efeito da idade; redundantes entre si</td></tr>
+<tr><td>Tensão arterial, PPA_CAT, IMC_CAT, SEXO</td><td class="c">nulo ou baixo</td><td class="c">baixo</td><td class="c">últimos</td><td class="c">baixo</td><td>pouca ou nenhuma importância</td></tr>
+</tbody></table></div>
+
+<!-- ============================== 5. DISCUSSÃO ============================== -->
+<h1 id="s5">5. Discussão e Conclusões Principais</h1>
+<h2 id="s5-1">5.1 Variáveis Mais Importantes para o Diagnóstico</h2>
+<p>Todos os métodos usados (testes bivariados, informação mútua e mRMR, importância por permutação, seleção <i>wrapper</i>, <i>odds ratios</i> e SHAP) apontam no mesmo sentido:</p>
+<ol>
+<li><b>Sopro.</b> De longe o fator mais importante: explica 62% da incerteza do diagnóstico, tem OR ≈ 273 e, sozinho, dá AUC 0,91.</li>
+<li><b>Motivo da consulta.</b> Uma cardiopatia já conhecida ou uma suspeita de cardiopatia aumentam o risco; parte desta informação é o próprio sopro, que levou à suspeita.</li>
+<li><b>Frequência cardíaca.</b> É mais alta nos doentes, e o efeito mantém-se quando comparamos crianças da mesma idade.</li>
+<li><b>Segunda bulha (B2) alterada.</b> É rara (2,6%), mas quase sempre indica doença. <b>É o sinal mais importante nas crianças sem sopro.</b></li>
+</ol>
+<p>O sexo, o IMC e a tensão arterial têm pouca ou nenhuma importância. A idade, o peso e a altura parecem importantes sobretudo por causa da <b>idade</b>: as cardiopatias são diagnosticadas mais cedo, por isso as crianças doentes são mais novas e, logo, mais pequenas. O <i>clustering</i> confirma que, sem olhar para o diagnóstico, as crianças se agrupam sobretudo pelo sopro e pelo sexo, e não pela doença.</p>
+
+<h2 id="s5-2">5.2 Comparação com o Fluxograma Clínico</h2>
+<p>O fluxograma de diagnóstico cardiológico pediátrico começa pelo fator predominante (cianose, insuficiência cardíaca, só sopro) e depois pergunta pelos <b>sopros</b>, pelos <b>ruídos cardíacos (B2 única, hiperfonética ou com desdobramento)</b>, pelo ECG, pelo raio-X e pelos <b>pulsos</b>.</p>
+<ul>
+<li>As duas variáveis do exame cardíaco no topo do nosso ranking, <b>o sopro e a B2, são as primeiras perguntas do fluxograma</b>, e a árvore de decisão aprendida segue a mesma ordem. Os pulsos, também presentes no fluxograma, são raros nos dados e só contam sem sopro.</li>
+<li>A <b>FC</b> não aparece no fluxograma, mas é um sinal conhecido de insuficiência cardíaca (taquicardia). É um contributo dos dados.</li>
+<li>O <b>motivo de encaminhamento</b> também não está no fluxograma, que começa já dentro da consulta: resume o que viu o médico que encaminhou a criança, muitas vezes o próprio sopro.</li>
+<li>O ECG e o raio-X, centrais no fluxograma, <b>não existem nos dados</b>. Isto explica, em parte, o teto de desempenho sem sopro (AUC 0,71): falta precisamente a informação que o cardiologista usaria a seguir.</li>
+</ul>
+<p>Comparando com o Paper #2 (Ferreira et al., 2013), que usou dados do mesmo hospital, os resultados principais coincidem: o sopro explica cerca de 61% da incerteza no artigo e 62% aqui, e o OR do sopro sistólico é da mesma ordem de grandeza (cerca de 320 no artigo, 273 aqui). A diferença maior está no peso e na altura, que o artigo punha entre as variáveis mais importantes e que aqui perdem importância, porque mostrámos que o seu efeito vem sobretudo da idade e usámos medidas que não favorecem as variáveis contínuas.</p>
+
+<h2 id="s5-3">5.3 Escolha do Melhor Modelo</h2>
+<p>Pelo desempenho, a <b>Random Forest</b> tem a maior AUC nos dois cenários (0,948 e 0,709). Para uso clínico, porém, recomendamos a <b>regressão logística</b>: perde só 0,006 de AUC, tem sensibilidade e especificidade praticamente iguais (0,853 e 0,977, contra 0,855 e 0,976) e dá <i>odds ratios</i> que se explicam a um médico. A <b>árvore de decisão</b> é ligeiramente pior em AUC, mas tem a maior sensibilidade com todas as crianças (0,862) e dá regras que se comparam diretamente com o fluxograma. O <b>Naive Bayes</b> fica a meio (AUC 0,939) e aceita valores em falta sem preenchimento. A <b>SVM</b> foi o modelo mais fraco, sobretudo sem sopro. Em medicina, onde as decisões têm de ser justificadas, a regressão logística, com a árvore para explicar as regras e a Random Forest com SHAP como verificação, parece-nos a escolha mais equilibrada.</p>
+
+<h2 id="s5-4">5.4 Limitações</h2>
+<ul>
+<li><b>Um só hospital e dados retrospetivos</b> (Recife, 2003–2010): não sabemos se os resultados se generalizam.</li>
+<li><b>A variável alvo</b> não distingue tipos nem gravidade das cardiopatias, e não sabemos como foi confirmada.</li>
+<li><b>Registos, não crianças:</b> não há identificador do doente, por isso a mesma criança pode ter várias consultas em partições diferentes da validação cruzada, o que torna a avaliação ligeiramente otimista.</li>
+<li><b>Informação clínica em falta:</b> não há ECG, raio-X nem ecocardiograma; a tensão arterial falta em 21% dos registos e está arredondada nos restantes.</li>
+<li><b>Registos removidos:</b> a remoção dos registos sem peso ou altura (23%) não alterou a proporção de anormais, mas reduziu a amostra; e as conclusões aplicam-se só a crianças dos 2 aos 19 anos.</li>
+<li><b>Associação não é causalidade:</b> todas as medidas de importância descrevem associações nos dados, não mecanismos.</li>
+</ul>
+
+<h2 id="s5-5">5.5 Conclusão</h2>
+<p>Nesta população, o diagnóstico na consulta de cardiologia pediátrica depende sobretudo do <b>exame cardíaco</b> (o sopro e a segunda bulha) e da <b>frequência cardíaca</b>, com a ajuda do <b>motivo de encaminhamento</b>. O tamanho da criança e a tensão arterial acrescentam pouco. Quando há sopro, o diagnóstico fica quase decidido por ele; quando não há, os dados só permitem <b>estimar o risco</b> (AUC 0,71), e os sinais a valorizar são a B2 e a FC. Estes resultados coincidem com o fluxograma clínico.</p>
+
+<h2 id="ref">Referências</h2>
+<div class="ref">
+<p>Bergsma, W. (2013). A bias-correction for Cramér’s V and Tschuprow’s T. <i>Journal of the Korean Statistical Society</i>, 42(3), 323–328.</p>
+<p>Direção-Geral da Saúde (2006). <i>Actualização das curvas de crescimento</i>. Circular Normativa n.º 05/DSMIA.</p>
+<p>Ferreira, P., Vinhoza, T. T. V., Castro, A., Mourato, F., Tavares, T., Mattos, S., Dutra, I., &amp; Coimbra, M. (2013). Knowledge on heart condition of children based on demographic and physiological features. <i>Proc. 26th IEEE CBMS</i>, 314–319.</p>
+<p>Forman, G., &amp; Scholz, M. (2010). Apples-to-apples in cross-validation studies: pitfalls in classifier performance measurement. <i>ACM SIGKDD Explorations</i>, 12(1), 49–57.</p>
+<p>Gower, J. C. (1971). A general coefficient of similarity and some of its properties. <i>Biometrics</i>, 27(4), 857–871.</p>
+<p>Lundberg, S. M., &amp; Lee, S.-I. (2017). A unified approach to interpreting model predictions. <i>NeurIPS</i>.</p>
+<p>National High Blood Pressure Education Program Working Group on High Blood Pressure in Children and Adolescents (2004). The fourth report on the diagnosis, evaluation, and treatment of high blood pressure in children and adolescents. <i>Pediatrics</i>, 114(2), 555–576.</p>
+<p>Peng, H., Long, F., &amp; Ding, C. (2005). Feature selection based on mutual information: criteria of max-dependency, max-relevance, and min-redundancy. <i>IEEE TPAMI</i>, 27(8), 1226–1238.</p>
+<p>Rubin, D. B. (1976). Inference and missing data. <i>Biometrika</i>, 63(3), 581–592.</p>
+<p>Strobl, C., Boulesteix, A.-L., Zeileis, A., &amp; Hothorn, T. (2007). Bias in random forest variable importance measures. <i>BMC Bioinformatics</i>, 8, 25.</p>
+<p>Tan, P.-N., Steinbach, M., Karpatne, A., &amp; Kumar, V. (2019). <i>Introduction to Data Mining</i> (2.ª ed.). Pearson.</p>
+<p>Documentos clínicos fornecidos com o enunciado: fluxograma de diagnóstico cardiológico pediátrico, curvas de crescimento da DGS e tabelas pediátricas de tensão arterial.</p>
+</div>
+
+<script>
+// Índice gerado a partir dos títulos; os números de página são preenchidos por gerar_pdf.py
+(function () {
+  const pags = window.PAGINAS || {};
+  const toc = document.getElementById('toc');
+  document.querySelectorAll('h1[id], h2[id]').forEach(h => {
+    if (h.closest('.indice')) return;
+    const nivel = h.tagName === 'H1' ? 1 : (h.tagName === 'H2' ? 2 : 3);
+    const li = document.createElement('li'); li.className = 'n' + nivel;
+    li.innerHTML = '<span class="t"></span><span class="d"></span><span class="n"></span>';
+    li.querySelector('.t').textContent = h.textContent;
+    li.querySelector('.n').textContent = pags[h.id] || '';
+    toc.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
