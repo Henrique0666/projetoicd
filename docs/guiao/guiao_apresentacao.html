@@ -110,13 +110,13 @@
 
 <div class="slide">
 <h3><span>8</span>O clustering não encontra grupos clínicos nítidos</h3>
-<p class="dizer">Agrupámos as crianças sem usar o diagnóstico: distância de Gower e clustering hierárquico com ligação completa, numa amostra de 3 500. A melhor silhueta foi 0,38 (k = 8), mas os grupos pouco coincidem com o diagnóstico (ARI 0,16). Alguns grupos com sopro têm muitos doentes, mas os grupos misturam sobretudo sexo e motivo.</p>
+<p class="dizer">Aplicámos clustering hierárquico com ligação completa e distância de Gower aos 9 231 registos. O diagnóstico não entrou na distância. A maior silhueta testada foi 0,289 (k = 4), mas a concordância com o diagnóstico foi limitada (ARI 0,265). Sem a variável sopro, o ARI foi praticamente nulo (0,001).</p>
 <div class="qa"><p class="q">Porque Gower?</p>
 <p>Os dados misturam números e categorias e têm valores em falta. O Gower trata cada tipo à sua maneira (numéricas pela diferença relativa, categóricas 0 ou 1) e ignora os valores em falta.</p></div>
 <div class="qa"><p class="q">Como escolheram k? E o que são a silhueta e o ARI?</p>
-<p>Testámos k de 2 a 8 e escolhemos a maior silhueta. A silhueta (−1 a 1) diz se os grupos estão bem separados; 0,38 é moderado. O ARI compara os grupos com o diagnóstico: 0 é acaso, 1 é igual. Só o usámos para avaliar, não para escolher k.</p></div>
-<div class="qa"><p class="q">Porque uma amostra?</p>
-<p>Com os 9 231 registos, a matriz de distâncias teria 85 milhões de entradas.</p></div>
+<p>Testámos k de 2 a 8 e escolhemos a maior silhueta: k = 4, com 0,289. A silhueta vai de −1 a 1; este valor indica separação limitada. O ARI (0,265) compara os grupos com o diagnóstico: 0 é acaso, 1 é igual. Só o usámos para avaliar, não para escolher k.</p></div>
+<div class="qa"><p class="q">Porque usaram o dataset completo?</p>
+<p>Assim descrevemos todos os registos incluídos no estudo e evitamos que os resultados dependam de uma amostra. A matriz quadrada contém cerca de 85 milhões de posições, correspondentes a 42,6 milhões de pares distintos.</p></div>
 </div>
 
 <div class="slide">
@@ -281,7 +281,7 @@
 <tr><td>Sopro: V de Cramér / informação mútua / AUC sozinho</td><td>0,85 / 62% / 0,91</td></tr>
 <tr><td>Odds ratio: sopro sistólico / B2 hiperfonética / FC (12 bpm)</td><td>273 / 103 / 1,36</td></tr>
 <tr><td>Ranking com todas / sem sopro</td><td>sopro, motivo, FC, B2 / B2, FC, motivo</td></tr>
-<tr><td>Clustering (k = 8): silhueta / ARI</td><td>0,38 / 0,16</td></tr>
+<tr><td>Clustering hierárquico, dataset completo: k / silhueta / ARI</td><td>4 / 0,289 / 0,265</td></tr>
 <tr><td>AUC com todas: RF / reg. logística / NB / árvore / SVM / regra do sopro</td><td>0,948 / 0,942 / 0,939 / 0,939 / 0,927 / 0,912</td></tr>
 <tr><td>AUC sem sopro: RF / reg. logística / NB / árvore / SVM</td><td>0,709 / 0,692 / 0,678 / 0,662 / 0,575</td></tr>
 <tr><td>Wrapper: AUC só com sopro / com 4 variáveis</td><td>0,909 / 0,940</td></tr>

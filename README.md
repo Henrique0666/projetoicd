@@ -63,7 +63,7 @@ Identificar as variáveis mais importantes para distinguir crianças com patolog
 1. **Dados em bruto:** tipos de variáveis (escala de medida), auditoria de qualidade (omissos e o seu mecanismo, erro sistemático da IDADE, valores impossíveis, categorias inconsistentes, duplicados) e lista de alterações.
 2. **Pré-processamento:** idade recalculada pelas datas, critério de inclusão (≥ 2 anos), faixas etárias do Paper #2, limpeza fisiológica (limites + regra 3×IQR por idade), remoção do `MOTIVO2` e dos registos sem peso ou altura, IMC por percentis da DGS e tensão arterial pelo *Fourth Report*.
 3. **Descrição dos dados limpos:** distribuições por classe, confundimento pela idade e correlações.
-4. **Análise:** bivariada (testes e medidas de efeito), informação mútua (univariada e mRMR), *clustering* hierárquico com distância de Gower e ligação completa, seleção de variáveis (filtro, *embedded*, *wrapper*, consenso, *odds ratios*), modelos preditivos com validação cruzada aninhada, interpretação (árvore e SHAP).
+4. **Análise:** bivariada (testes e medidas de efeito), informação mútua (univariada e mRMR), *clustering* hierárquico com distância de Gower e ligação completa nos 9 231 registos, seleção de variáveis (filtro, *embedded*, *wrapper*, consenso, *odds ratios*), modelos preditivos com validação cruzada aninhada, interpretação (árvore e SHAP).
 5. **Discussão e conclusões:** comparação com o fluxograma clínico e com o Paper #2, escolha do modelo, limitações e referências.
 
 ## Organização do trabalho no git
